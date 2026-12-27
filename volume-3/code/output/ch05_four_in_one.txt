@@ -1,0 +1,8 @@
+grade 0: 8.197
+         div E: true
+grade 1: -11.741 e1 + 21.747 e2 - 10.788 e3
+         dE/dt - curl B: true
+grade 2: -32.395 e12 - 24.307 e13 - 7.819 e23
+         dB/dt + curl E, as an area: true
+grade 3: -27.261 e123
+         div B, as a volume: true

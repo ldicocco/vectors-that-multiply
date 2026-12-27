@@ -1,0 +1,17 @@
+at rest     speed 0.5             speed 0.99
+  angle     angle  frequency      angle  frequency
+     0°      0.0°      1.732      0.0°     14.107
+    30°     17.6°      1.655      2.2°     13.167
+    60°     36.9°      1.443      4.7°     10.598
+    90°     60.0°      1.155      8.1°      7.089
+   120°     90.0°      0.866     14.0°      3.580
+   150°    130.2°      0.655     29.6°      1.011
+   180°    180.0°      0.577    180.0°      0.071
+
+stars within 30° of the direction of the flight, of 10000
+speed 0.00:   677
+speed 0.50:  1785
+speed 0.90:  5801
+speed 0.99:  9346
+
+the Earth's motion moves a star by 20.5 arc seconds

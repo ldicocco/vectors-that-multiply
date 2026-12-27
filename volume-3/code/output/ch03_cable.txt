@@ -1,0 +1,12 @@
+points     relaxation   conjugate gradients
+  16²        88 steps              16 steps
+  32²       338 steps              35 steps
+  64²      1252 steps              69 steps
+ 128²      4553 steps             133 steps
+
+           square    round    (formula)   impedance of the square
+  16²     10.4622    7.755      9.065          36.01 Ω
+  32²     10.3219    8.262      9.065          36.50 Ω
+  64²     10.2684    8.619      9.065          36.69 Ω
+ 128²     10.2476    8.845      9.065          36.76 Ω
+ 256²     10.2394    8.953      9.065          36.79 Ω

@@ -1,0 +1,17 @@
+after 2000 steps
+  largest component of the field      4
+  magnetic charge   below 1e-11: true
+  change of charge  below 1e-11: true
+
+largest component after   50 steps   100 steps   200 steps
+  dt = 0.50                       5           5           4
+  dt = 0.57                       7           6           7
+  dt = 0.58                     6e3         8e7        2e16
+  dt = 0.60                    2e11        3e23        5e47
+
+speed of a wave   along the grid   diagonal
+  4 cells long             0.9202     0.9428
+  8 cells long             0.9805     0.9868
+ 16 cells long             0.9952     0.9968
+ 32 cells long             0.9988     0.9992
+ 64 cells long             0.9997     0.9998

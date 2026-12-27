@@ -1,0 +1,5 @@
+of 1000   columns                       even elements
+   1000   matrix of γ_k times column    γ_k ψ γ0
+   1000   i times column                ψ γ2 γ1
+   1000   four numbers ψ̄ γ^k ψ          flow ψ γ0 ψ̃
+   1000   the number ψ̄ ψ                number in ψ ψ̃

@@ -1,0 +1,23 @@
+angle   counted   cos²(θ/2)
+   0°     1.000       1.000
+  30°     0.933       0.933
+  60°     0.746       0.750
+  90°     0.506       0.500
+ 120°     0.256       0.250
+ 180°     0.000       0.000
+
+magnets                     of 10000 atoms, always on the upper way
+z                            4932
+z, z                         5048
+z, x                         2584
+z, x, z                      1279
+z, -z                           0
+z, x, -z                     1223
+z, then nine steps to x      4737
+
+turn of one half   brightness
+              0°        1.000
+            180°        0.500
+            360°        0.000
+            540°        0.500
+            720°        1.000

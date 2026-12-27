@@ -1,4 +1,4 @@
-//! Derivatives of curves and fields (Volume 1, Chapter 21).
+//! Derivatives of curves and fields (Volume 1, Chapter 21, and Volume 3, Chapter 1).
 
 use crate::algebra::{Algebra, blades};
 use crate::dual::Dual;
@@ -78,6 +78,33 @@ pub fn vector_derivative<A: Nondegenerate>(
 }
 // ANCHOR_END: nabla
 
+// ANCHOR: laplacian
+/// The vector derivative applied twice, `∇²F`.
+///
+/// `∇²` behaves like a number: it does not mix the parts of the field. In a space with
+/// negative squares it is the operator of the wave equation.
+pub fn laplacian<A: Nondegenerate>(
+    field: impl Fn(Multivector<A, Dual<Dual>>) -> Multivector<A, Dual<Dual>>,
+    at: Multivector<A>,
+) -> Multivector<A> {
+    (0..)
+        .take(A::BASIS.len())
+        .map(Multivector::<A>::basis)
+        .fold(Multivector::zero(), |sum, e| {
+            // The value and the slope both have the slope `e`.
+            let start = at.terms().zip(e.terms()).map(|((blade, x), (_, slope))| {
+                let value = Dual { value: x, slope };
+                let slope = Dual::constant(slope);
+                (blade, Dual { value, slope })
+            });
+            let value = field(start.collect());
+            let second = value.terms().map(|(blade, x)| (blade, x.slope.slope));
+            let second: Multivector<A> = second.collect();
+            sum + second * (e * e).scalar()
+        })
+}
+// ANCHOR_END: laplacian
+
 // ANCHOR: constant
 /// An element that does not change, with coefficients that could.
 pub fn constant<A: Algebra>(element: Multivector<A>) -> Multivector<A, Dual> {
@@ -87,6 +114,17 @@ pub fn constant<A: Algebra>(element: Multivector<A>) -> Multivector<A, Dual> {
         .collect()
 }
 // ANCHOR_END: constant
+
+// ANCHOR: value
+/// The value of a field at a point, without its derivatives.
+pub fn value_at<A: Algebra>(
+    field: impl Fn(Multivector<A, Dual>) -> Multivector<A, Dual>,
+    at: Multivector<A>,
+) -> Multivector<A> {
+    let value = field(constant(at));
+    value.terms().map(|(blade, x)| (blade, x.value)).collect()
+}
+// ANCHOR_END: value
 
 // ANCHOR: multivector
 /// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small `dX`.
@@ -190,6 +228,37 @@ mod tests {
             let far = at + M::basis(0) * 5.0;
             assert_close!(vector_derivative(gravity, far), M::zero());
         }
+    }
+
+    #[test]
+    fn the_laplacian_is_the_derivative_of_the_derivative() {
+        let mut random = Random::new(104);
+        for _ in 0..20 {
+            let at = M::from(random.vector3() / 5.0) + M::basis(1) * 4.0;
+            // ∇² x² = 6, and ∇² (x² x) = 10 x.
+            assert_close!(laplacian(|x| x * x, at), M::from(6.0));
+            assert_close!(laplacian(|x| x * x * x, at), at * 10.0);
+            // The potential of a charge.
+            let potential = |x: Multivector<G3, Dual<Dual>>| {
+                let r = (x * x).scalar().sqrt();
+                Multivector::from(Dual::from(1.0) / r)
+            };
+            assert_close!(laplacian(potential, at), M::zero());
+        }
+        // A wave in spacetime that runs along e1 with the speed of light.
+        let at = Multivector::<Sta>::basis(0) * 0.4 + Multivector::basis(1) * 1.1;
+        let e = [0, 1].map(Multivector::<Sta, Dual<Dual>>::basis);
+        let wave = |x: Multivector<Sta, Dual<Dual>>| {
+            let phase = x.scalar_product(e[0]) + x.scalar_product(e[1]);
+            Multivector::from(phase.sin())
+        };
+        assert_close!(laplacian(wave, at), Multivector::zero());
+    }
+
+    #[test]
+    fn a_field_has_the_same_value_with_and_without_slopes() {
+        let at = M::basis(0) * 2.0 + M::basis(2);
+        assert_eq!(value_at(|x| x * x * D::basis(1), at), M::basis(1) * 5.0);
     }
 
     #[test]

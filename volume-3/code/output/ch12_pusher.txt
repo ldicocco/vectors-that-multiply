@@ -1,0 +1,15 @@
+volts   diameter of the beam (cm)
+  100   8.7
+  200   12.4
+  300   15.7
+
+largest error of the energy in ten turns, in percent
+method        turns 1-10    91-100    991-1000
+Runge-Kutta        0.015     0.167       1.284
+Boris              0.045     0.045       0.045
+rotor              0.124     0.124       0.124
+
+    γ    spin ahead of the momentum after one turn   360° a γ
+ 1.001                 0.4202°                           0.4202°
+10.000                 4.1978°                           4.1976°
+29.300                12.3033°                          12.2990°

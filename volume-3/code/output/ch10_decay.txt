@@ -1,0 +1,19 @@
+pion at rest: a muon with 109.78 MeV and a neutrino with 29.79 MeV
+
+light with 662 keV on an electron
+   0°   662.0 keV
+  45°   479.9 keV
+  90°   288.4 keV
+ 180°   184.3 keV
+
+mass of the pair in MeV, 5000 decays
+489 to 491     7  
+491 to 493    81  ##
+493 to 495   523  #############
+495 to 497  1303  ################################
+497 to 499  1744  ###########################################
+499 to 501  1003  #########################
+501 to 503   303  #######
+503 to 505    35  
+505 to 507     1  
+mean 497.6, the mass of a kaon is 497.6

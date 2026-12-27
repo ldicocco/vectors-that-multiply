@@ -1,0 +1,5 @@
+change of the action, divided by the square of the disturbance
+size      light     sheets   current 10% off    gauge
+  0.1     -0.148     -0.148             1.085    0.000
+ 0.01     -0.148     -0.148            12.189    0.000
+0.001     -0.148     -0.148           123.222    0.000

@@ -1,7 +1,8 @@
 //! Multivectors of any geometric algebra (Volume 1, Chapters 12 and 13).
 
 use std::fmt;
-use std::ops::{Add, AddAssign, Index, Mul, Neg, Sub};
+use std::iter::{Product, Sum};
+use std::ops::{Add, AddAssign, Div, Index, Mul, Neg, Sub};
 
 use crate::algebra::{Algebra, G2, G3, blade_name, blades};
 use crate::approx::Approx;
@@ -124,6 +125,26 @@ impl<A: Algebra, T: Scalar> Multivector<A, T> {
 impl<A: Algebra, T: Scalar> AddAssign for Multivector<A, T> {
     fn add_assign(&mut self, rhs: Self) {
         *self = *self + rhs;
+    }
+}
+
+impl<A: Algebra, T: Scalar> Sum for Multivector<A, T> {
+    fn sum<I: Iterator<Item = Self>>(terms: I) -> Self {
+        terms.fold(Self::zero(), Add::add)
+    }
+}
+
+impl<A: Algebra, T: Scalar> Product for Multivector<A, T> {
+    fn product<I: Iterator<Item = Self>>(factors: I) -> Self {
+        factors.fold(T::ONE.into(), Mul::mul)
+    }
+}
+
+impl<A: Algebra, T: Scalar + Div<Output = T>> Div<T> for Multivector<A, T> {
+    type Output = Self;
+
+    fn div(self, divisor: T) -> Self {
+        self.map(|_, coefficient| coefficient / divisor)
     }
 }
 

@@ -8,8 +8,7 @@ first.
 ## Units
 
 Chapters 1 to 7 use Heaviside–Lorentz units with $c = 1$: no $\varepsilon_0$, no $\mu_0$,
-and the factor $4\pi$ appears where a sphere does. Chapters 8 to 20 keep them, and Chapters
-13 to 15 add $\hbar = 1$ unless they say otherwise.
+and the factor $4\pi$ appears where a sphere does. Chapters 8 to 20 keep them. From Chapter 13 on, $\hbar = 1$ as well, except in the few formulas that show it.
 
 With $c = 1$ a time and a length have the same unit. You may read "one second" as the
 distance light covers in it, 299 792 458 meters, or "one meter" as the time light needs for
@@ -52,9 +51,7 @@ The single equation in the algebra of space, with all constants:
 | cyclotron frequency | $qB/m$ | $qB/m$ | $qB/mc$ |
 | fine-structure constant | $e^2/4\pi\hbar$ | $e^2/4\pi\varepsilon_0\hbar c$ | $e^2/\hbar c$ |
 
-A field of 1 tesla corresponds to $cB \approx 3 \times 10^8$ volts per meter. That is why
-magnetic forces on electrons in laboratory magnets are so much stronger than those of
-laboratory voltages. One tesla is $10^4$ gauss.
+A field of 1 tesla corresponds to $cB \approx 3 \times 10^8$ volts per meter. That is why, for fast electrons, the forces of ordinary magnets are so much stronger than those of ordinary voltages. One tesla is $10^4$ gauss.
 
 ## The signature of spacetime
 
@@ -163,6 +160,11 @@ $\gamma$; this volume does not, since that letter has two other jobs already.
 | $\gamma^\mu$ with an upper index | reciprocal basis vector: $\gamma^0 = \gamma_0$, $\gamma^k = -\gamma_k$ |
 | $\gamma$ without an index | Lorentz factor, $\gamma = 1/\sqrt{1 - \mathbf{v}^2} = \cosh\alpha$ |
 | $E$ | energy; the electric field is always the bold $\mathbf{E}$ |
+| $L$ | rotor of a boost or of a moving frame; in Chapter 16 also the Lagrangian of a string, whose density is $\mathcal{L}$ |
+| $T(a)$ | the flow of energy and momentum, a linear map of the vector $a$ |
+| $a$ | a vector; in Chapter 16 the distance of two beads, in Chapter 20 the anomaly $(g-2)/2$ |
+| $\alpha$ | rapidity; in Chapters 17 and 19 a phase; in Chapter 20 the fine-structure constant |
+| $\Omega$ | rate of turning, with the two signs explained above |
 | $\sigma_k$ | the relative vector $\gamma_k\gamma_0$, where $\mathbf{e}_k$ could be misread; $\hat\sigma_k$ with a hat is the Pauli matrix |
 | $\rho$ | charge density; in Chapters 13 and 15 also the density of a spinor |
 | $\nabla$ | derivative in space (Chapters 1 to 7), in spacetime (Chapters 8 to 20) |
@@ -171,5 +173,4 @@ $\gamma$; this volume does not, since that letter has two other jobs already.
 
 When you translate a formula from another book, try it on three cases with a known answer: a
 charge at rest and its field, a charge that circles in a magnetic field, and a light wave
-moving along $\mathbf{e}_3$. Most sign errors do not survive all three. In code this is a
-unit test, and the library's tests for this volume are built this way.
+moving along $\mathbf{e}_3$. Most sign errors do not survive all three. In code each of them is a unit test of three lines.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="508" height="230" viewBox="0 0 508 230" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="213.20,217.30 213.20,22.40" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="213.20,16.40 209.40,26.40 217.00,26.40" fill="#475569"/>
+<polyline points="16.40,118.90 213.20,118.90" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="213.20,118.90 404.00,118.90" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="410.00,118.90 400.00,115.10 400.00,122.70" fill="#1d4ed8"/>
+<circle cx="213.20" cy="118.90" r="3" fill="#c2410c"/>
+<text x="418.20" y="123.40" text-anchor="start" fill="#475569">𝐄² − 𝐁²</text>
+<text x="221.40" y="25.00" text-anchor="start" fill="#475569">𝐄 · 𝐁</text>
+<text x="319.80" y="139.80" text-anchor="middle" fill="#1d4ed8">electric for somebody</text>
+<text x="106.60" y="139.80" text-anchor="middle" fill="#15803d">magnetic for somebody</text>
+<text x="221.40" y="108.64" text-anchor="start" fill="#c2410c">light</text>
+<text x="102.50" y="61.90" text-anchor="middle" fill="#475569">both, for everybody</text>
+<text x="102.50" y="193.10" text-anchor="middle" fill="#475569">both, for everybody</text>
+<text x="323.90" y="61.90" text-anchor="middle" fill="#475569">both, for everybody</text>
+<text x="323.90" y="193.10" text-anchor="middle" fill="#475569">both, for everybody</text>
+</svg>

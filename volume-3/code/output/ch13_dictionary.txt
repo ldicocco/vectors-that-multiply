@@ -1,0 +1,8 @@
+of 1000   columns                  even elements
+   1000   matrix 1 times column    e1 ψ e3
+   1000   matrix 2 times column    e2 ψ e3
+   1000   matrix 3 times column    e3 ψ e3
+   1000   i times column           ψ e12
+   1000   ⟨ψ|ψ⟩                    ψ ψ̃
+   1000   three mean values        ψ e3 ψ̃
+   1000   ⟨φ|ψ⟩                    numbers and e12 in φ̃ ψ

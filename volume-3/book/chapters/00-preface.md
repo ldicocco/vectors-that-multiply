@@ -11,16 +11,34 @@ The road leads from calculus (Part I) to electromagnetism (Part II), to spacetim
 III), to spin and the Dirac equation (Part IV), and finally back to the ideas of Lagrange
 and Hamilton, now for fields (Part V).
 
-**This whole volume is a plan.** Every chapter is a sketch: it opens with draft prose, lists
-what each section will say, names the programs and ends with open questions. The key
-formulas were checked with the library's algebras of space and of spacetime; what was not
-checked is marked "(check)". The two appendices are written.
+The computer comes along all the way. A program finds the field inside a region from its
+values on the boundary, sends light through two slits, flies a rocket to the center of the
+galaxy, flips a spin with a radio wave, and lets two solitons run through each other. At the
+end stands one of the most precise experiments of physics, a single electron in a trap, and
+a program that repeats the principle of its measurement.
 
 ## What you need
 
 Volume 1, and for Part V also Volume 2, Chapters 9 to 12 and Chapter 15. From physics:
 charge and current, waves, and the idea of special relativity. Partial derivatives are
 introduced in Chapter 1.
+
+## How to read it
+
+This volume is complete in its first edition. Read Part I first: nearly everything else uses
+$\nabla$. Chapter 3, on grids, prepares Chapter 7 and parts of Chapters 17 to 19.
+
+After Part I there are two roads. Parts II and III belong together, and Chapter 11 brings
+them to one point. For spin, Volume 1 is almost enough: you can read Chapters 13 and 14
+right after Chapter 4, and come back to the rest later. Chapter 15 needs both roads.
+
+The programs are in `volume-3/code/`. Run them from there:
+
+```sh
+cargo run --example ch05_four_in_one
+```
+
+A few of them simulate waves and take some seconds.
 
 ## What to expect of the algebra
 

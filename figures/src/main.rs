@@ -2,15 +2,19 @@
 //!
 //! Run with `cargo run` in `figures/`, or `python3 tools/build_book.py figures`.
 
+mod action_field_figures;
 mod action_figures;
 mod affine_figures;
 mod calculus_figures;
 mod canvas;
+mod field_figures;
 mod geometry_figures;
 mod mechanics_figures;
 mod newton_figures;
 mod plane_figures;
+mod quantum_figures;
 mod space_figures;
+mod spacetime_figures;
 
 use std::path::Path;
 use std::{fs, io};
@@ -80,6 +84,52 @@ const FIGURES: &[Figure] = &[
     (2, "ch19-fronts", action_figures::fronts),
     (2, "ch20-satellite", action_figures::satellite),
     (2, "appc-variation", action_figures::variation),
+    (3, "ch01-cylinder", field_figures::cylinder),
+    (3, "ch01-cyclone", field_figures::cyclone),
+    (3, "ch02-cells", field_figures::cells),
+    (3, "ch02-cut", field_figures::cut),
+    (3, "ch03-places", field_figures::places),
+    (3, "ch03-cable", field_figures::cable),
+    (3, "ch04-dipoles", field_figures::dipoles),
+    (3, "ch04-winding", field_figures::winding),
+    (3, "ch05-capacitor", field_figures::capacitor),
+    (3, "ch06-waves", field_figures::waves),
+    (3, "ch06-surface", field_figures::surface),
+    (3, "ch07-channel", field_figures::channel),
+    (3, "ch07-slits", field_figures::slits),
+    (3, "ch08-light-clock", spacetime_figures::light_clock),
+    (3, "ch08-separations", spacetime_figures::separations),
+    (3, "ch08-twins", spacetime_figures::twins),
+    (3, "ch08-split", spacetime_figures::split),
+    (3, "ch09-classics", spacetime_figures::classics),
+    (3, "ch09-stretch", spacetime_figures::stretch),
+    (3, "ch09-sky", spacetime_figures::sky),
+    (3, "ch10-decay", spacetime_figures::decay),
+    (3, "ch10-rocket", spacetime_figures::rocket),
+    (3, "ch10-gyroscope", spacetime_figures::gyroscope),
+    (3, "ch11-pancake", spacetime_figures::pancake),
+    (3, "ch11-invariants", spacetime_figures::invariants),
+    (3, "ch12-drift", spacetime_figures::drift),
+    (3, "ch12-belt", spacetime_figures::belt),
+    (3, "ch13-magnets", quantum_figures::magnets),
+    (3, "ch13-arrow", quantum_figures::arrow),
+    (3, "ch13-neutrons", quantum_figures::neutrons),
+    (3, "ch14-flip", quantum_figures::flip),
+    (3, "ch14-echo", quantum_figures::echo),
+    (3, "ch15-phases", quantum_figures::phases),
+    (3, "ch15-packet", quantum_figures::packet),
+    (3, "ch15-energies", quantum_figures::energies),
+    (3, "ch16-chain", action_field_figures::chain),
+    (3, "ch16-sheet", action_field_figures::sheet),
+    (3, "ch17-box", action_field_figures::spacetime_box),
+    (3, "ch17-tension", action_field_figures::tension),
+    (3, "ch18-pendulums", action_field_figures::pendulums),
+    (3, "ch18-meeting", action_field_figures::meeting),
+    (3, "ch19-edges", action_field_figures::edges),
+    (3, "ch19-two-ways", action_field_figures::two_ways),
+    (3, "ch19-sphere", action_field_figures::sphere),
+    (3, "ch20-trap", spacetime_figures::trap),
+    (3, "ch20-beat", spacetime_figures::beat),
 ];
 
 fn main() -> io::Result<()> {

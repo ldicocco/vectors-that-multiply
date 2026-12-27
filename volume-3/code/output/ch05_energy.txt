@@ -1,0 +1,13 @@
+distance from the axis   power in this ring
+    0.50 to 0.75 mm          7.77 W
+    0.75 to 1.00 mm          5.51 W
+    1.00 to 1.25 mm          4.27 W
+    1.25 to 1.50 mm          3.49 W
+    1.50 to 1.75 mm          2.95 W
+    all together         24.00 W
+
+time   energy inside   grows by   flows in at the edge
+   0           0.000      0.000                  0.000
+   1           5.655     11.310                 11.310
+   2          22.619     22.619                 22.619
+   3          50.894     33.929                 33.929

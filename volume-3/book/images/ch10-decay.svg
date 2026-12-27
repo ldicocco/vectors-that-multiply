@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="342" viewBox="0 0 456 342" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="28.50,304.00 336.00,304.00" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="342.00,304.00 332.00,300.20 332.00,307.80" fill="#475569"/>
+<polyline points="180.50,323.00 180.50,25.00" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="180.50,19.00 176.70,29.00 184.30,29.00" fill="#475569"/>
+<text x="351.50" y="308.50" text-anchor="start" fill="#475569">momentum</text>
+<text x="191.90" y="27.30" text-anchor="start" fill="#475569">energy</text>
+<polyline points="38.00,101.53 43.84,105.60 49.57,109.50 55.19,113.24 60.70,116.81 66.11,120.22 71.42,123.48 76.64,126.59 81.77,129.54 86.81,132.34 91.78,135.00 96.67,137.52 101.49,139.89 106.24,142.13 110.93,144.22 115.56,146.19 120.14,148.01 124.66,149.71 129.14,151.27 133.57,152.70 137.96,154.01 142.32,155.18 146.64,156.23 150.94,157.16 155.21,157.96 159.45,158.63 163.69,159.19 167.90,159.61 172.11,159.92 176.31,160.10 180.50,160.17 184.69,160.10 188.89,159.92 193.10,159.61 197.31,159.19 201.55,158.63 205.79,157.96 210.06,157.16 214.36,156.23 218.68,155.18 223.04,154.01 227.43,152.70 231.86,151.27 236.34,149.71 240.86,148.01 245.44,146.19 250.07,144.22 254.76,142.13 259.51,139.89 264.33,137.52 269.22,135.00 274.19,132.34 279.23,129.54 284.36,126.59 289.58,123.48 294.89,120.22 300.30,116.81 305.81,113.24 311.43,109.50 317.16,105.60 323.00,101.53" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,66.50 43.45,69.73 48.83,72.83 54.13,75.81 59.37,78.67 64.55,81.41 69.66,84.03 74.71,86.53 79.71,88.92 84.65,91.19 89.54,93.35 94.39,95.40 99.18,97.33 103.94,99.15 108.65,100.87 113.32,102.47 117.96,103.97 122.57,105.36 127.14,106.65 131.69,107.83 136.21,108.91 140.71,109.88 145.18,110.75 149.64,111.51 154.08,112.17 158.50,112.73 162.92,113.19 167.32,113.54 171.72,113.80 176.11,113.95 180.50,114.00 184.89,113.95 189.28,113.80 193.68,113.54 198.08,113.19 202.50,112.73 206.92,112.17 211.36,111.51 215.82,110.75 220.29,109.88 224.79,108.91 229.31,107.83 233.86,106.65 238.43,105.36 243.04,103.97 247.68,102.47 252.35,100.87 257.06,99.15 261.82,97.33 266.61,95.40 271.46,93.35 276.35,91.19 281.29,88.92 286.29,86.53 291.34,84.03 296.45,81.41 301.63,78.67 306.87,75.81 312.17,72.83 317.55,69.73 323.00,66.50" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.50,304.00 332.50,152.00" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.50,304.00 28.50,152.00" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.50,304.00 180.50,120.00" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="180.50,114.00 176.70,124.00 184.30,124.00" fill="#1d4ed8"/>
+<polyline points="180.50,304.00 141.51,160.35" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="139.94,154.56 138.90,165.20 146.23,163.21" fill="#c2410c"/>
+<polyline points="139.94,154.56 176.26,118.24" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="180.50,114.00 170.74,118.38 176.12,123.76" fill="#15803d"/>
+<text x="190.00" y="105.20" text-anchor="start" fill="#1d4ed8">𝑝, the pion</text>
+<text x="131.10" y="278.10" text-anchor="end" fill="#c2410c">𝑝₁, the muon</text>
+<text x="153.90" y="124.20" text-anchor="end" fill="#15803d">𝑝₂, the neutrino</text>
+<text x="328.70" y="175.50" text-anchor="start" fill="#475569">light</text>
+</svg>

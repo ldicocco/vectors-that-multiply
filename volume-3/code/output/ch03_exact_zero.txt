@@ -1,0 +1,12 @@
+largest number in space
+  F                  9
+  ∇∧F               45
+  ∇∧(∇∧F)            0
+  ∇·F               31
+  ∇·(∇·F)            0
+
+rotation inside 21, circulation around 21
+
+a checkerboard, sum of squares: 64
+  gradient, all at the points   0
+  gradient, on the edges        512

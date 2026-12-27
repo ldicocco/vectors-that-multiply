@@ -71,9 +71,9 @@ factors, so test a translated formula on one blade of each grade.
 | $\partial_\mu T^{\mu\nu}$ | $\delta T$, up to sign | $\nabla \cdot T$ |
 | $\partial_\mu \partial^\mu f$ | $\delta d f$, up to sign | $\nabla^2 f$ |
 | mixed partial derivatives commute | $d^2 = 0$ | $\nabla \wedge (\nabla \wedge A) = 0$ |
-| Stokes for components | $\int_V d\omega = \oint_{\partial V} \omega$ | $\int_V \dot{L}(\dot\nabla\, dX) = \oint_{\partial V} L(dS)$ |
+| Stokes for components | $\int_V d\omega = \oint_{\partial V} \omega$ | $\int_V \nabla F\,dV = \oint_{\partial V} \mathbf{n}\,F\,dA$ |
 
-The derivative $d$ needs no metric, and neither does the theorem below it. The operator
+The derivative $d$ needs no metric, and neither does the theorem of Stokes in the middle column. The theorem of Chapter 2, on the right, contains it and its counterpart for the divergence. The operator
 $\nabla$ joins $d$ with its counterpart $\delta$ and does need one. In exchange it can be
 inverted: $\nabla F = J$ determines $F$ from its source and its boundary values, which
 neither half does alone.
@@ -180,5 +180,5 @@ that needs effort for a task is telling you something.
 The rows about components, the Hodge star, the invariants, the energy–momentum map and all
 rows of the spinor table except the last were tested numerically with random multivectors,
 using the library's `Sta` and `G3` and explicit complex matrices. The last row follows from
-the first two. Rows that say "up to sign" depend on the definition of $\star$ and $\delta$
+the first two. The program `ch15_dictionary` of Chapter 15 repeats the comparison for four rows of that table. Rows that say "up to sign" depend on the definition of $\star$ and $\delta$
 in your source, and no single sign would be right for all of them.

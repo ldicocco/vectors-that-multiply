@@ -1,0 +1,10 @@
+start velocity   average   largest distance from the straight line
+          0.00      0.10                 0.202
+          0.05      0.10                 0.101
+          0.10      0.10                 0.000
+          0.30      0.10                 0.423
+
+turns back at 22.4° north
+from pole to pole and back in 1.3 s
+around the Earth toward the west in 115 s
+relative change of the energy below 10⁻⁹: true

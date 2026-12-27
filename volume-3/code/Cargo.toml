@@ -1,0 +1,19 @@
+[package]
+name = "volume-3"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "The runnable examples of Vectors That Multiply, Volume 3"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dev-dependencies]
+bladeworks = { path = "../../bladeworks" }
+
+[workspace]
+
+# Some simulations update millions of cells. The results do not depend on this setting.
+[profile.dev]
+opt-level = 1

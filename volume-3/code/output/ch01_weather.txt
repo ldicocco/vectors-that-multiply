@@ -1,0 +1,6 @@
+                    exact                stations       air rises at
+   x     y    diverg.  rotation    diverg.  rotation   1 km height
+   0     0     -6.67     26.67      -6.00     24.00      6.0 cm/s
+ 150   100     -3.60     14.39      -3.48     14.19      3.5 cm/s
+ 400     0     -0.86      3.46      -0.86      3.44      0.9 cm/s
+ 900   300     -0.06      0.22      -0.04      0.22      0.0 cm/s

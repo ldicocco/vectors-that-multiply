@@ -23,7 +23,7 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 |---|---|---|---|
 | [1](volume-1/README.md) | The Algebra of Space | 23 chapters, 9 appendices | [PDF](volume-1/book/Vectors-That-Multiply-Volume-1.pdf) · [chapters](volume-1/README.md#contents) |
 | [2](volume-2/README.md) | Mechanics: Newton, Lagrange, Hamilton | 21 chapters, 3 appendices | [PDF](volume-2/book/Vectors-That-Multiply-Volume-2.pdf) · [chapters](volume-2/README.md#contents) |
-| [3](volume-3/README.md) | Fields, Spacetime and Quanta | 0 of 20 chapters written, 2 appendices | [PDF](volume-3/book/Vectors-That-Multiply-Volume-3.pdf) · [chapters](volume-3/README.md#contents) |
+| [3](volume-3/README.md) | Fields, Spacetime and Quanta | 20 chapters, 2 appendices | [PDF](volume-3/book/Vectors-That-Multiply-Volume-3.pdf) · [chapters](volume-3/README.md#contents) |
 | [4](volume-4/README.md) | Geometric Computing | 0 of 16 chapters written, 2 appendices | [PDF](volume-4/book/Vectors-That-Multiply-Volume-4.pdf) · [chapters](volume-4/README.md#contents) |
 <!-- volumes:end -->
 
@@ -39,9 +39,9 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 - **Volume 4, *Geometric Computing*,** turns to computer science: fast code, code generation,
   graphics, robotics, estimation, learning and qubits. It needs Volume 1 only.
 
-**Status: first edition, in progress.** Volumes 1 and 2 are complete. The chapters of
-Volumes 3 and 4 are *sketches*: their opening, their sections and key formulas, their
-programs and their open questions. Sketches are marked as such on their first line.
+**Status: first edition, in progress.** Volumes 1 to 3 are complete. The chapters of
+Volume 4 are *sketches*: their opening, their sections and key formulas, their programs and
+their open questions. Sketches are marked as such on their first line.
 
 ## What you need to know
 

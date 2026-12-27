@@ -22,6 +22,13 @@ The first version, 0.1.0, is not published yet.
 - Phase space with many degrees of freedom, and Poisson brackets: `phase`.
 - A satellite in the gradient of gravity: `satellite`.
 - Derivatives by multivectors: `calculus::multivector_derivative`.
+- The derivative of the derivative: `calculus::laplacian`; and `calculus::value_at`.
+- Fields on a grid of any dimension: `grid`.
+- Static fields, field lines and the energy of a field: `fields`.
+- Spacetime: `spacetime`, with observers, boosts, momentum and travelers in a field.
+- Spin and two-state systems: `spinor`.
+- Multivectors can be divided by a number, and `sum()` and `product()` work on iterators of
+  them.
 - `dual::partials` and `dual::second_partials`.
 - `dual::derivative` and `dual::find_root`.
 - Conversions between `Vector2`, `Vector3` and arrays.

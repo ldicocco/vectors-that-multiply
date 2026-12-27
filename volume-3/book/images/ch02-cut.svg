@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="403" height="280" viewBox="0 0 403 280" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<path d="M352.80,140.00 354.29,131.10 354.49,122.09 353.30,113.13 350.71,104.37 346.71,95.99 341.38,88.14 334.80,80.98 327.12,74.64 318.53,69.20 309.22,64.74 299.42,61.28 289.35,58.78 279.23,57.20 269.24,56.43 259.56,56.34 250.30,56.78 241.56,57.59 233.34,58.58 225.65,59.61 218.42,60.52 211.54,61.19 204.89,61.55 198.31,61.55 191.66,61.19 184.78,60.52 177.55,59.61 169.86,58.58 161.64,57.59 152.90,56.78 143.64,56.34 133.96,56.43 123.97,57.20 113.85,58.78 103.78,61.28 93.98,64.74 84.67,69.20 76.08,74.64 68.40,80.98 61.82,88.14 56.49,95.99 52.49,104.37 49.90,113.13 48.71,122.09 48.91,131.10 50.40,140.00 53.09,148.65 56.83,156.95 61.49,164.82 66.89,172.19 72.89,179.04 79.34,185.36 86.10,191.18 93.08,196.51 100.18,201.40 107.35,205.90 114.55,210.05 121.77,213.88 129.02,217.42 136.30,220.67 143.64,223.66 151.06,226.36 158.57,228.75 166.19,230.81 173.92,232.50 181.75,233.81 189.66,234.70 197.61,235.14 205.59,235.14 213.54,234.70 221.45,233.81 229.28,232.50 237.01,230.81 244.63,228.75 252.14,226.36 259.56,223.66 266.90,220.67 274.18,217.42 281.43,213.88 288.65,210.05 295.85,205.90 303.02,201.40 310.12,196.51 317.10,191.18 323.86,185.36 330.31,179.04 336.31,172.19 341.71,164.82 346.37,156.95 350.11,148.65Z M197.12,126.00 197.04,123.58 196.78,121.17 196.36,118.78 195.78,116.43 195.03,114.13 194.12,111.88 193.06,109.70 191.84,107.60 190.49,105.59 189.00,103.68 187.38,101.88 185.63,100.20 183.78,98.64 181.82,97.22 179.76,95.93 177.62,94.79 175.41,93.81 173.13,92.98 170.80,92.31 168.43,91.81 166.03,91.47 163.61,91.30 161.19,91.30 158.77,91.47 156.37,91.81 154.00,92.31 151.67,92.98 149.39,93.81 147.18,94.79 145.04,95.93 142.98,97.22 141.02,98.64 139.17,100.20 137.42,101.88 135.80,103.68 134.31,105.59 132.96,107.60 131.74,109.70 130.68,111.88 129.77,114.13 129.02,116.43 128.44,118.78 128.02,121.17 127.76,123.58 127.68,126.00 127.76,128.42 128.02,130.83 128.44,133.22 129.02,135.57 129.77,137.87 130.68,140.12 131.74,142.30 132.96,144.40 134.31,146.41 135.80,148.32 137.42,150.12 139.17,151.80 141.02,153.36 142.98,154.78 145.04,156.07 147.18,157.21 149.39,158.19 151.67,159.02 154.00,159.69 156.37,160.19 158.77,160.53 161.19,160.70 163.61,160.70 166.03,160.53 168.43,160.19 170.80,159.69 173.13,159.02 175.41,158.19 177.62,157.21 179.76,156.07 181.82,154.78 183.78,153.36 185.63,151.80 187.38,150.12 189.00,148.32 190.49,146.41 191.84,144.40 193.06,142.30 194.12,140.12 195.03,137.87 195.78,135.57 196.36,133.22 196.78,130.83 197.04,128.42Z" fill-rule="evenodd" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="346.71,95.99 368.22,83.63" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="373.42,80.64 362.85,82.33 366.64,88.92" fill="#c2410c"/>
+<polyline points="195.03,114.13 181.09,119.20" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="175.45,121.25 186.15,121.40 183.55,114.26" fill="#c2410c"/>
+<polyline points="248.07,56.96 246.02,32.24" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="245.52,26.26 242.56,36.54 250.14,35.91" fill="#c2410c"/>
+<polyline points="177.07,94.53 170.81,107.98" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="168.27,113.41 175.94,105.96 169.05,102.74" fill="#c2410c"/>
+<polyline points="165.82,58.07 168.82,33.46" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="169.55,27.50 164.57,36.97 172.11,37.89" fill="#c2410c"/>
+<polyline points="150.53,93.37 155.60,107.31" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="157.65,112.95 157.80,102.25 150.66,104.85" fill="#c2410c"/>
+<polyline points="63.36,86.28 44.51,70.16" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="39.95,66.26 45.08,75.65 50.02,69.87" fill="#c2410c"/>
+<polyline points="130.93,111.33 144.38,117.59" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="149.81,120.13 142.36,112.46 139.14,119.35" fill="#c2410c"/>
+<polyline points="72.89,179.04 54.90,196.10" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="50.54,200.23 60.42,196.11 55.19,190.59" fill="#c2410c"/>
+<polyline points="129.77,137.87 143.71,132.80" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="149.35,130.75 138.65,130.60 141.25,137.74" fill="#c2410c"/>
+<polyline points="152.93,226.98 145.15,250.53" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="143.27,256.23 150.02,247.93 142.80,245.54" fill="#c2410c"/>
+<polyline points="147.73,157.47 153.99,144.02" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="156.53,138.59 148.86,146.04 155.75,149.26" fill="#c2410c"/>
+<polyline points="240.83,229.82 247.30,253.76" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="248.87,259.55 249.93,248.91 242.59,250.89" fill="#c2410c"/>
+<polyline points="174.27,158.63 169.20,144.69" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="167.15,139.05 167.00,149.75 174.14,147.15" fill="#c2410c"/>
+<polyline points="322.19,186.86 338.64,205.42" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="342.62,209.91 338.83,199.91 333.15,204.95" fill="#c2410c"/>
+<polyline points="193.87,140.67 180.42,134.41" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="174.99,131.87 182.44,139.54 185.66,132.65" fill="#c2410c"/>
+<circle cx="162.40" cy="126.00" r="3" fill="#1d4ed8"/>
+<polyline points="162.40,126.00 346.65,95.88" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="346.65" cy="95.88" r="3" fill="#1d4ed8"/>
+<text x="162.40" y="183.70" text-anchor="middle" fill="#1d4ed8">𝐲</text>
+<text x="335.45" y="117.18" text-anchor="middle" fill="#1d4ed8">𝐱</text>
+<text x="380.80" y="71.70" text-anchor="middle" fill="#c2410c">𝐧</text>
+</svg>

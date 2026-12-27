@@ -1,0 +1,18 @@
+rule                 plane   space
+∇ x     = n          ok      ok
+∇ x²    = 2x         ok      ok
+∇ (a·x) = a          ok      ok
+∇ (a∧x) = (1-n) a    ok      ok
+∇ (x a) = n a        ok      ok
+∇ (a x) = (2-n) a    ok      ok
+
+divergence and rotation at one point: -0.304400 + 1.217598 e12
+distance   error of the differences
+    1e-1   4e-3
+    1e-2   5e-5
+    1e-3   5e-7
+    1e-4   5e-9
+    1e-5   4e-11
+    1e-7   2e-10
+    1e-9   8e-8
+   1e-11   4e-6

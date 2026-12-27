@@ -1,0 +1,14 @@
+particle        speed    circle         beat   beat / (circle × γ)
+electron         0.01  0.999950  0.001159652           0.001159652
+fast electron     0.5  0.866025  0.001159652           0.001159652
+proton           0.01  0.999950  1.792847000           1.792847000
+
+error of g/2 from the spin and the circle: 8.2e-7
+error of g/2 from the beat and the circle: 9.5e-10
+
+power of α   (g-2)/2
+         1   0.00116140973
+         2   0.00115963743
+         3   0.00115965223
+         4   0.00115965218
+measured     0.00115965218

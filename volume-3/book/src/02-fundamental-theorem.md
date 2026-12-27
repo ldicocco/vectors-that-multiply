@@ -1,101 +1,407 @@
 # The Fundamental Theorem
 
-> [!NOTE]
-> **Sketch.** This chapter is planned, not written. *Builds on:* Chapter 1, and Volume 1,
-> Chapters 3 and 14. *Library:* `calculus`. *Programs:* `ch02_boundaries` (headless).
+How many people are in a museum? You can walk through all rooms and count them. Or you can
+stand at the entrance and count who comes in and who goes out. Nobody would post a guard at
+every door *between* the rooms. A visitor who leaves one room enters the next, and for the
+museum as a whole nothing has changed.
 
-Volume 1 measured a field by walking around it: the surveyor's formula adds up small outer
-products along the fence and gets the area inside. The fundamental theorem of calculus does
-the same on a line, where the "fence" is two points and the sum of all changes in between is
-the difference at the ends. Both say that a sum over a region of what changes equals a sum
-over its boundary of what is there.
-
-Gauss, Green, Stokes and Cauchy each have a theorem of this kind. This chapter states one
-theorem, tests it with a program, and reads the four names off it.
+This is the idea of the chapter, and it is all of it. What happens inside a region, added
+up, equals what passes through its boundary, because everything between two neighboring
+parts cancels. For a function on a line, the sentence is the fundamental theorem of
+calculus. For fields, textbooks have several theorems of this kind, with the names of Gauss,
+Green, Stokes and Cauchy. With $\nabla$ there is one.
 
 **In this chapter you will learn:**
 
-- how to integrate over a curve or surface that remembers its direction;
-- the fundamental theorem of geometric calculus, and why neighboring cells cancel;
-- how the theorems of Green, Stokes and Gauss are special cases;
-- how Cauchy's integral formula recovers a field from its boundary;
-- how to check an integral theorem numerically, and what the error should do.
+- one theorem that connects $\nabla F$ inside a region with $F$ on its boundary;
+- why neighboring cells cancel, and why this is almost the whole proof;
+- how the theorems of Green, Gauss, Stokes and Cauchy are contained in it;
+- how a field with $\nabla F = 0$ can be calculated from its values on the boundary;
+- how $\nabla$ is inverted, and what this has to do with the inverse square law;
+- how to find a leak in a surface without looking at it.
 
-## Directed integrals
+## One small box
 
-An element of a curve is a small vector $d\mathbf{x}$, an element of a surface a small
-bivector, an element of a volume a small multiple of $I$. Integrals add up products of such
-elements with the field, and the order of the factors matters. The area formula of Volume 1,
-Chapter 3 is the first example: $\frac12 \oint \mathbf{x} \wedge d\mathbf{x}$.
-
-## Why it works
-
-Cut the region into cells. Inside, each edge is walked twice in opposite directions, and the
-contributions cancel; what remains is the boundary. For one small cell the theorem is the
-definition of $\nabla$. That is a proof in pictures, and the chapter says what a full one
-adds.
-
-## The theorem
-
-For a region $V$ with boundary $\partial V$, and any function $L$ that is linear in its
-directed argument,
+Take a small box in space with edges along the axes and the sides $a$, $b$ and $c$. What is
+the integral of $\nabla F$ over the box? The first term of $\nabla F$ is
+$\mathbf{e}_1\,\partial F/\partial x$. Integrate it along $x$ first. The integral of a
+derivative is the difference at the two ends, that is, on the two walls that are
+perpendicular to $\mathbf{e}_1$:
 
 $$
-\oint_{\partial V} L(dS) = \int_V \dot{L}(\dot{\nabla}\, dX)
+\int \mathbf{e}_1 \frac{\partial F}{\partial x}\,dx = \mathbf{e}_1\,F_{\text{right}} - \mathbf{e}_1\,F_{\text{left}}
 $$
 
-where the overdot says that $\nabla$ differentiates the field inside $L$, not the volume
-element. In space, with the outward normal $\mathbf{n}$, the choice $L(dS) = -I\, dS\, F$
-gives the form used most often:
+Look at the factors in front of $F$. On the right wall it is $\mathbf{e}_1$, on the left
+wall $-\mathbf{e}_1$. In both cases it is the unit vector $\mathbf{n}$ that is perpendicular
+to the wall and points *out* of the box. The other two terms of $\nabla F$ do the same for
+the other four walls. With the remaining integrals over the area of each wall, the result
+for the box is
 
 $$
-\oint_{\partial V} \mathbf{n}\, F\, dA = \int_V \nabla F\, dV
+\int_{\text{box}} \nabla F\,dV = \oint_{\text{walls}} \mathbf{n}\,F\,dA
 $$
 
-The orientation of the boundary is where signs go wrong. In the plane, walking
-counterclockwise, $\oint d\mathbf{x}\, g = \int \nabla g\, I\, dA$ for a number field $g$;
-the unit square with $g = y$ is worked out by hand.
+The circle on the integral sign says that the walls enclose the box completely. Nothing has
+been approximated, and $F$ may have values of any grade.
 
-## Four famous cases
+## Many boxes
 
-| Theorem | Region | Which part of the equation |
-|---|---|---|
-| Fundamental theorem of calculus | interval | the whole of it |
-| Green | plane region | number and bivector parts, for a vector field |
-| Gauss | volume | the number part of $\nabla \mathbf{v}$ |
-| Stokes | curved surface | derivatives along the surface only |
+Now put two boxes side by side and add their equations. On the wall between them, both have
+the same field $F$, but the normal vectors are opposite, since what is outside for one box
+is inside for the other. The two contributions cancel. What remains is the outer wall of
+both together.
 
-Stokes needs the part of $\nabla$ inside the surface; the projection of Volume 1, Chapter 14
-provides it.
+![On the left, seven cells with their normal vectors. Two neighbors have opposite normal vectors on their common side. On the right, what remains when all sides that occur twice have canceled.](../images/ch02-cells.svg)
 
-## Fields from their boundary
-
-If $\nabla F = 0$ inside, the values on the boundary determine $F$ everywhere. The tool is a
-field whose derivative vanishes except at one point:
-$\mathbf{x} / \lvert \mathbf{x} \rvert^2$ in the plane and
-$\mathbf{x} / \lvert \mathbf{x} \rvert^3$ in space. In the plane this is Cauchy's integral
-formula; in space it reads
+So the equation holds for every region that is made of boxes. A region with a curved
+boundary can be approximated by small boxes. That the steps along a slanted wall do no harm
+is not obvious, because the staircase does not get shorter when the steps get smaller. (What
+saves us is the normal vector. The steps of a small staircase, added up as vectors
+$\mathbf{n}\,dA$, give the same vector as the slanted wall that they replace.) A full proof
+takes care of this. We take the result, test it, and use it for the rest of the course:
 
 $$
-F(\mathbf{y}) = \frac{1}{4\pi} \oint_{\partial V}
-\frac{\mathbf{x} - \mathbf{y}}{\lvert \mathbf{x} - \mathbf{y} \rvert^3}\, \mathbf{n}\, F(\mathbf{x})\, dA
+\int_V \nabla F\,dV = \oint_{\partial V} \mathbf{n}\,F\,dA
 $$
 
-and it is what makes electrostatics solvable from surfaces. The constants $2\pi$ and $4\pi$
-are the size of the unit circle and sphere.
+This is the **fundamental theorem of geometric calculus**, in the form that we need most.
+The symbol $\partial V$ means the boundary of the region $V$. In the plane, $dV$ is a small
+area and $dA$ a small length, and in $n$ dimensions the formula is the same.
 
-## At work: a leak test
+It is also the best answer to the question what $\nabla F$ *is*. Take a very small region
+and divide by its volume. Then the derivative at a point is the sum of $\mathbf{n}\,F$ over
+a small surface around it, per volume. There are no axes in this definition.
 
-`ch02_boundaries` compares both sides for polynomial fields on a square, a disk and a ball,
-and prints how the difference falls as the boundary is refined. Then it rebuilds a field
-with $\nabla F = 0$ at an inside point from boundary values alone. In computer science the
-same cancellation gives the winding number test for "inside or outside" (Volume 4).
+## Four famous names
 
-## Open questions
+The equation contains a number, a vector and so on, for every grade that occurs. Read the
+grades one by one, and you will meet old friends.
 
-- The general statement is short but abstract for this reader. Perhaps start from the form
-  with $\mathbf{n}$ and give the general one in a note.
-- Orientation of $\partial V$ for general dimension: state one rule and test it in 2D and
-  3D.
-- The formula for recovering $F$ in space holds in the factor order above (tested on a
-  sphere); its counterpart in the plane still needs a test of its orientation (check).
+**A line.** In one dimension, the region is an interval, the boundary has two points, and
+$\mathbf{n}$ is $\mathbf{e}_1$ at one end and $-\mathbf{e}_1$ at the other. Divide by
+$\mathbf{e}_1$, and this is the fundamental theorem of calculus.
+
+**Gauss.** Let $F = \mathbf{v}$ be a field of vectors. The number in
+$\mathbf{n}\,\mathbf{v}$ is $\mathbf{n} \cdot \mathbf{v}$, the flow through the wall:
+
+$$
+\int_V \nabla \cdot \mathbf{v}\,dV = \oint_{\partial V} \mathbf{n} \cdot \mathbf{v}\,dA
+$$
+
+What the springs inside produce must flow out. In Chapter 1 we used this for the air that
+rises over a low-pressure area.
+
+**The other half.** The bivectors of the same equation have no famous name:
+$\int \nabla \wedge \mathbf{v}\,dV = \oint \mathbf{n} \wedge \mathbf{v}\,dA$. In the plane,
+however, they are the theorem of **Green**, as we will see next. If $F = f$ is a field of
+numbers, the equation says $\int \nabla f\,dV = \oint \mathbf{n}\,f\,dA$. With the pressure
+in the place of $f$, this is the principle of Archimedes. The pressure pushes against the
+surface of a body with $-\mathbf{n}\,p$, and all this pushing together is the integral of
+$-\nabla p$ over the inside, the weight of the water that would be there.
+
+### Walking around
+
+In the plane, the boundary is a path. We may walk along it counterclockwise in small steps
+$d\mathbf{x}$, and then the region is always on our left. The outward normal is on the
+right. How do we get it from the step? In the plane, $I\,\mathbf{t}$ is the vector
+$\mathbf{t}$ turned by a right angle clockwise. (Test it:
+$I\,\mathbf{e}_2 = \mathbf{e}_{12}\mathbf{e}_2 = \mathbf{e}_1$, which is correct for the
+point furthest to the right, where we walk up.) So $\mathbf{n}\,ds = I\,d\mathbf{x}$, and
+the theorem becomes
+
+$$
+I \oint d\mathbf{x}\,F = \int \nabla F\,dA
+$$
+
+For a field of vectors, the bivector part of this equation is
+$I \oint d\mathbf{x} \cdot \mathbf{v} = \int \nabla \wedge \mathbf{v}\,dA$. The left side is
+the circulation, how much of the flow goes along with us. This is Green's theorem, and it is
+what we saw at the whirlpool in Volume 1, Chapter 21: around the disk, the circulation was
+the rotation times the area.
+
+**Cauchy.** If $f$ is a complex function with $\nabla f = 0$, then
+$\oint d\mathbf{x}\,f = 0$. Multiply by $\mathbf{e}_1$ from the left, and with
+$z = \mathbf{e}_1\mathbf{x}$ this is $\oint f\,dz = 0$, the first theorem of every course on
+complex analysis.
+
+### Stokes: surfaces in space
+
+A wire is bent to a closed curve in space, and a soap film hangs in it. The theorem of **Stokes**
+is Green's theorem for such a bent surface. Cut it into small flat pieces and apply the
+theorem in the plane of each one. The steps along the inner edges cancel as before. Each
+small piece has its own unit bivector $B$, turning the way we walk, and it notices only the
+part of the rotation that lies in its own plane:
+
+$$
+\oint d\mathbf{x} \cdot \mathbf{v} = \int (\nabla \wedge \mathbf{v}) \cdot \tilde{B}\,dA
+$$
+
+($\tilde B$ is the reverse, because $B\tilde B = 1$.) The left side knows only the wire. So
+the right side is the same for *every* surface that hangs in it. Blow at the soap film, and
+the integral does not change. In Chapter 5, this observation will force Maxwell to add a
+term to the laws of electricity.
+
+## The program
+
+A program cannot prove the theorem, but it catches wrong signs and wrong factors. A region
+is a list of small pieces inside and a list of small pieces of the boundary:
+
+```rust
+{{#include ../../code/examples/ch02_boundaries.rs:region}}
+```
+
+```rust
+{{#include ../../code/examples/ch02_boundaries.rs:sides}}
+```
+
+There are three regions: a square, a disk, and a ball. The ball is the interesting one:
+
+```rust
+{{#include ../../code/examples/ch02_boundaries.rs:ball}}
+```
+
+The field is a polynomial of degree five that is as irregular as possible, so that nothing
+is zero by symmetry:
+
+```rust
+{{#include ../../code/examples/ch02_boundaries.rs:field}}
+```
+
+```text
+{{#include ../../code/output/ch02_boundaries.txt:1:18}}
+```
+
+Both sides agree, for the number and for the bivector. The remaining difference is the error
+of the sums, not of the theorem. The pieces are replaced by their middle points, and an
+error of this kind falls by a factor of four when the pieces become half as large. That is
+exactly what the column shows. If it would fall more slowly, or stop falling, we would look
+for a mistake. The number for the square can be calculated by hand, a page of integrals of
+polynomials: it is $148/15 = 9.8667$.
+
+For Stokes, the program takes a dome over the unit circle, once flat, once with the height
+1, and once with the height 3:
+
+```rust
+{{#include ../../code/examples/ch02_boundaries.rs:stokes}}
+```
+
+```text
+{{#include ../../code/output/ch02_boundaries.txt:20:23}}
+```
+
+The rotation is different at every point of the three domes, and so is their area. The sum
+is always the flow around the edge, which is $2\pi$ for this field.
+
+## A field from its boundary
+
+If the theorem says that inside and boundary know so much about each other, how far does it
+go? Suppose that $\nabla F = 0$ inside a region, and that we know $F$ on the boundary only.
+Do we know $F$ inside?
+
+We need a second field to ask the question with. Chapter 1 has it ready:
+
+$$
+G(\mathbf{x}) = \frac{\mathbf{x} - \mathbf{y}}{|\mathbf{x} - \mathbf{y}|^n}
+$$
+
+It is the inverse square law around the point $\mathbf{y}$ where we want to know $F$, and
+its derivative is zero everywhere except at $\mathbf{y}$. Now consider $G\,\mathbf{n}\,F$ on
+the boundary, with the normal vector between the two fields. The argument with the boxes
+works as before, but $\nabla$ now stands between $G$ and $F$ and differentiates both. The
+derivatives of $F$ give $G\,(\nabla F) = 0$, and those of $G$ give zero as well, because
+$\nabla G = 0$ holds from the other side too (reverse the equation). So the integral of
+$G\,\mathbf{n}\,F$ over the boundary of *any* region is zero, as long as $\mathbf{y}$ is not
+inside.
+
+If $\mathbf{y}$ is inside, cut a small ball around it out of the region.
+
+![A region with a small hole around the point y. On the hole, the outward normal vectors point toward y.](../images/ch02-cut.svg)
+
+The region with the hole has two boundaries, and the sum of both integrals is zero. On the
+small sphere with the radius $r$, $G$ is $1/r^{n-1}$ times the unit vector away from
+$\mathbf{y}$, and $\mathbf{n}$ is the unit vector toward it. The product is $-1/r^{n-1}$.
+The area of the sphere is $S r^{n-1}$, where $S$ is the size of the unit sphere: $2\pi$ in
+the plane and $4\pi$ in space. The radius cancels, and the contribution of the hole is
+$-S\,F(\mathbf{y})$ if the hole is small. So
+
+$$
+F(\mathbf{y}) = \frac{1}{S} \oint_{\partial V} \frac{\mathbf{x} - \mathbf{y}}{|\mathbf{x} - \mathbf{y}|^n}\,\mathbf{n}\,F(\mathbf{x})\,dA
+$$
+
+The boundary values determine everything inside. In the plane, this is Cauchy's integral
+formula, the deepest result of a first course on complex analysis. In space it is a theorem
+that complex numbers cannot express, and the proof is the same.
+
+### The inverse of ∇
+
+What if $\nabla F$ is not zero inside, but a known field $J$? Then the term
+$G\,(\nabla F) = G\,J$ survives in the integral over the inside. We only have to subtract
+it:
+
+$$
+F(\mathbf{y}) = \frac{1}{S} \int_V \frac{\mathbf{y} - \mathbf{x}}{|\mathbf{y} - \mathbf{x}|^n}\,J(\mathbf{x})\,dV + \text{the boundary integral above}
+$$
+
+(The minus sign has turned $\mathbf{x} - \mathbf{y}$ around.) If $J$ is limited to some
+region and $F$ becomes small enough far away, take a very large region, and the boundary
+integral vanishes. This formula solves $\nabla F = J$. *The operator* $\nabla$ *has an
+inverse*, and the inverse is a sum over all sources, each with the field
+$\mathbf{r}/|\mathbf{r}|^n$ around it. If $J$ is the density of charge, the formula is
+Coulomb's law, and if it is a current, the formula is the law of Biot and Savart. In Chapter
+4 both will be one line of code.
+
+The divergence alone has no such inverse. If you know only $\nabla \cdot \mathbf{v}$, you
+can add any flow in circles, and nothing changes. The same is true for the rotation alone.
+Only together do they determine the field.
+
+## At work: looking inside
+
+**Physics.** A program with two fields, both without a derivative in the region of interest.
+In the plane it is the flow around a corner, in space the gravity of two masses that stand
+outside of the unit sphere:
+
+```rust
+{{#include ../../code/examples/ch02_inside.rs:fields}}
+```
+
+The function `rebuild` sees these fields only on the boundary, at the points of a circle or
+a sphere:
+
+```rust
+{{#include ../../code/examples/ch02_inside.rs:source}}
+```
+
+```rust
+{{#include ../../code/examples/ch02_inside.rs:rebuild}}
+```
+
+```text
+{{#include ../../code/output/ch02_inside.txt:1:6}}
+```
+
+Thirty-two points on the circle give the flow inside with five correct digits. For a point *outside*
+the circle, the same sum is zero. The point is not in the region, nothing needs to be cut
+out, and the boundary integral vanishes. A sum that answers "what is the field here?"
+answers "are you inside?" as well.
+
+In space, the approach is slower. The points on the circle are perfectly regular, and for
+such points the errors cancel almost completely. Our points on the sphere are not so lucky,
+and the error falls only by a factor of four for four times as many points:
+
+```text
+{{#include ../../code/output/ch02_inside.txt:8:12}}
+```
+
+This is not a toy. Satellites measure the gravity of the Earth in their orbit and calculate
+it for other heights, because there is no mass in between. Geologists fly over a landscape
+with a magnetometer, measure at one height, and calculate the field at a greater height,
+where small stones no longer hide the large structures below. The formula has a warning
+built in as well. In the region without sources, the calculation is safe, since a sum over a
+surface smooths the errors of the sensors. Continuing the field the other way, toward its
+sources, amplifies every error.
+
+## At work: is this model watertight?
+
+**Computer science.** A 3D printer gets a model as a list of triangles. If one triangle is
+missing, the printer does not know what is inside and may fill the room with plastic. How do
+we test a list of a million triangles?
+
+Take the constant field $F = 1$ in our formula. Its derivative is zero, so for a closed
+surface
+
+$$
+\frac{1}{4\pi} \oint \frac{\mathbf{x} - \mathbf{y}}{|\mathbf{x} - \mathbf{y}|^3}\,\mathbf{n}\,dA
+$$
+
+is 1 for a point $\mathbf{y}$ inside and 0 outside. For a single piece of the surface, the
+number in this product is the part of the sky that the piece covers, seen from $\mathbf{y}$.
+It is called the *solid angle*, and the whole sky has $4\pi$. So the statement is not
+surprising. From inside, the surface covers the whole sky. From outside, every direction
+that enters the body also leaves it, and the front and the back cancel.
+
+For a triangle there is a formula without an integral, published by van Oosterom and
+Strackee in 1983. The number and the trivector that three vectors can form are like the
+cosine and the sine of half the solid angle:
+
+```rust
+{{#include ../../code/examples/ch02_leak.rs:angle}}
+```
+
+The test object is a ring with 576 triangles. We look at a point inside the tube, at one in
+the hole of the ring, and at one far away:
+
+```rust
+{{#include ../../code/examples/ch02_leak.rs:main}}
+```
+
+```text
+{{#include ../../code/output/ch02_leak.txt}}
+```
+
+For the whole ring, the numbers are 1, 0 and 0. They are integers, up to rounding, although
+576 arctangents have been added. With one triangle missing, no value is an integer anymore,
+and what is missing is just the solid angle of the hole, seen from the point. A single
+triangle whose corners are listed in the wrong order counts twice, because it is subtracted
+instead of added. So the sum finds both kinds of mistakes, and for a repaired model it says
+which points are inside. It works for a point in the hole of the ring as well, where simpler
+tests are easily confused.
+
+The method has a price: every triangle must be visited for every point. Volume 4 will
+organize the triangles in a tree and use this sum again.
+
+## Common confusions
+
+**"The normal vector may stand anywhere in the product."** It takes the place of $\nabla$,
+so it stands where $\nabla$ stands: in front of $F$, or between $G$ and $F$. For numbers and
+vectors, the parts of the equation hide this, because the dot product does not care. For the
+complete equation, the order decides.
+
+**"The boundary integral of $\mathbf{x}/|\mathbf{x}|^3$ must vanish, since its derivative is
+zero."** It is zero at every point where it is defined. At the origin it is not defined, and
+the $4\pi$ come from there. We will write such a source as a density that is infinitely
+concentrated, and in Chapter 4 it will be a point charge.
+
+**"For Stokes, the surface must be flat, or at least the smallest one."** Any surface with
+the given edge does it. What you may not do is tear a hole into it, because a hole has an
+edge of its own.
+
+**"Knowing the boundary values, I can choose them freely."** No. Values on the boundary
+belong to a field with $\nabla F = 0$ only if they fit together. If you put arbitrary values
+into the formula, it gives you some field with $\nabla F = 0$ inside, but in general this
+field will not have the values on the boundary that you started from.
+
+## Summary
+
+- For every region and every field, $\int \nabla F\,dV = \oint \mathbf{n}\,F\,dA$, with the
+  normal vector pointing outward. Between neighboring cells everything cancels.
+- The number part for a field of vectors is the theorem of Gauss. In the plane,
+  $\mathbf{n}\,ds = I\,d\mathbf{x}$ gives Green and Cauchy, and small pieces of a bent
+  surface give Stokes.
+- The circulation around a closed curve is the rotation through any surface that hangs in
+  it.
+- If $\nabla F = 0$ inside, the values on the boundary determine $F$. The tool is the field
+  $\mathbf{x}/|\mathbf{x}|^n$, whose derivative vanishes except at one point.
+- $\nabla$ has an inverse: add up $\mathbf{r}/|\mathbf{r}|^n$ over all sources and divide by
+  the size of the unit sphere.
+- With $F = 1$, the same integral counts how often a surface goes around a point.
+
+## Exercises
+
+1. Compute $\oint \mathbf{n}\,dA$ and $\oint \mathbf{n}\,\mathbf{x}\,dA$ for an arbitrary
+   closed surface in space. What does the second one give you that is useful for a program
+   with triangles? *Hint:* use the theorem with $F = 1$ and $F = \mathbf{x}$.
+2. The surveyor's formula of Volume 1, Chapter 3 calculates the area of a field from its
+   corners. Derive it from the theorem in the plane. *Hint:* use $F = \mathbf{x}$ and the
+   form with $d\mathbf{x}$. The right side is a number, so which part of
+   $d\mathbf{x}\,\mathbf{x}$ contributes?
+3. A planet with a uniform density has $\nabla\mathbf{g} = -\rho$ inside and
+   $\nabla\mathbf{g} = 0$ outside, in suitable units. Find $\mathbf{g}$ inside and outside
+   with the theorem of Gauss and the symmetry of the sphere. *Hint:* on a sphere around the
+   center, $\mathbf{n} \cdot \mathbf{g}$ is the same everywhere.
+4. Show that the value of a field with $\nabla F = 0$ at the center of a sphere is the
+   average of its values on the sphere. Why can the size of such a field not have a maximum
+   inside? *Hint:* at the center, $(\mathbf{x} - \mathbf{y})\,\mathbf{n}$ is a number.
+5. In `ch02_leak`, remove more and more triangles at random, and find out how many may be
+   missing until rounding $1.0000$ and $0.0000$ to the nearest integer gives a wrong answer
+   for the first time. *Hint:* the missing triangles near the point matter most.

@@ -1,0 +1,7 @@
+∇F = 0 for the flow, z² and z³: true
+
+angle   through the wall   along the wall
+ 180°          0.000              0.000
+ 150°          0.000              1.000
+ 120°          0.000              1.732
+  90°          0.000              2.000

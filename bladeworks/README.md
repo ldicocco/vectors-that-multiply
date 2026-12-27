@@ -21,7 +21,7 @@ chapters that build it.
 | `pga3` | points, lines, planes and rigid motions of space | Volume 1, Chapter 18 |
 | `cga3` | spheres, circles, scalings and inversions | Volume 1, Chapter 19 |
 | `dual` | dual numbers: exact derivatives, roots | Volume 1, Chapter 20 |
-| `calculus` | curvature, and the vector derivative of fields | Volume 1, Chapter 21 |
+| `calculus` | curvature, the vector derivative of fields, derivatives by multivectors | Volume 1, Chapter 21; Volume 2, Chapter 10; Volume 3, Chapter 1 |
 | `table` | the signs of all products, computed by the compiler | Volume 1, Chapter 22 |
 | `orbit` | orbits and attitudes of satellites; the square root of an orbit | Volume 1, Chapter 23; Volume 2, Chapters 5–6 |
 | `mechanics` | integrators, rigid bodies, the phase plane | Volume 2, Chapters 3, 7, 15, 17, 18 |
@@ -30,6 +30,10 @@ chapters that build it.
 | `modes` | the normal modes of small oscillations | Volume 2, Chapter 14 |
 | `phase` | phase space with many degrees of freedom; brackets | Volume 2, Chapters 16, 18 |
 | `satellite` | a satellite in the gradient of gravity | Volume 2, Chapter 20 |
+| `grid` | fields on a grid, with a derivative whose square is exactly zero | Volume 3, Chapters 3, 7 |
+| `fields` | electric and magnetic fields as one multivector | Volume 3, Chapters 4–5 |
+| `spacetime` | events, observers, boosts, momentum, and charges in a field | Volume 3, Chapters 8–12 |
+| `spinor` | spin, two-state systems, and the states of Dirac's electron | Volume 3, Chapters 13–15 |
 | `approx`, `random` | support for tests and examples | Volume 1, Chapter 2 |
 
 ```rust

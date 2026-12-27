@@ -1,0 +1,17 @@
+a magnet at rest, for an observer who moves along e1
+  speed 0.0   E = 0   B = 1.000 e3
+  speed 0.1   E = -0.101 e2   B = 1.005 e3
+  speed 0.6   E = -0.750 e2   B = 1.250 e3
+a capacitor at rest, for an observer who moves along e1
+  speed 0.0   E = 1.000 e2   B = 0
+  speed 0.1   E = 1.005 e2   B = -0.101 e3
+  speed 0.6   E = 1.250 e2   B = -0.750 e3
+
+         4π × the electric field at the distance 1
+angle    speed 0   speed 0.5   speed 0.9   speed 0.99
+   0°      1.0000      0.7500      0.1900      0.0199
+  30°      1.0000      0.8262      0.2668      0.0303
+  60°      1.0000      1.0241      0.7727      0.1459
+  90°      1.0000      1.1547      2.2942      7.0888
+
+nabla F is zero away from the charge: true

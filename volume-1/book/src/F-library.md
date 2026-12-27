@@ -25,6 +25,7 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `orbit` | `Orbit`, `State`, `aim` | 23 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `screws`, `lagrange`, `modes`, `phase`, `satellite` | mechanics with motors, Lagrangians, Hamiltonians | Volume 2 |
+| `grid`, `fields`, `spacetime`, `spinor` | fields on a grid, electromagnetism, relativity, spin | Volume 3 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
 

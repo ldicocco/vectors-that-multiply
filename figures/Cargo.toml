@@ -10,3 +10,7 @@ publish = false
 bladeworks = { path = "../bladeworks" }
 
 [workspace]
+
+# Some figures show the end of a simulation.
+[profile.dev]
+opt-level = 1

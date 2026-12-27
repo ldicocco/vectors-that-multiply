@@ -1,0 +1,22 @@
+the clock shows 1         1.25 g0 + 0.75 g1
+the front end of the rod  0.75 g0 + 1.25 g1
+the front end at the time 0: 0.80 g1
+
+stages  rapidity     speed
+     1    0.5493  0.500000
+     2    1.0986  0.800000
+     3    1.6479  0.928571
+     4    2.1972  0.975610
+     5    2.7465  0.991803
+     6    3.2958  0.997260
+
+                               rapidity   1 - v, naive   1 - v
+electron in a television tube     0.315       6.951e-1   6.951e-1
+proton in the LHC                 9.581       9.520e-9   9.520e-9
+cosmic ray of 1991               27.245        0.000e0   4.325e-24
+
+boosts along e1, then along e2      turn     formula
+both with 0.010                   0.0029°     0.0029°
+both with 0.500                   8.2132°     8.2132°
+both with 0.900                  42.8962°    42.8962°
+both with 0.999                  84.8800°    84.8800°

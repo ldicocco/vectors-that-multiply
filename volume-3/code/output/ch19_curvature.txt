@@ -1,0 +1,6 @@
+loop                               turn    area
+triangle with three right angles  90.00   90.00
+the same, backward               -90.00  -90.00
+circle, 10° from the pole          5.47    5.47
+circle, 41.15° (Paris)            88.92   88.92
+circle, 50°                      128.60  128.60

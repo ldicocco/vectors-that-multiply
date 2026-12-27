@@ -90,6 +90,22 @@ impl Canvas {
         self.path(points, color, 1.6, "");
     }
 
+    /// Many short lines in one stroke, such as the pieces of a contour.
+    pub fn pieces(
+        &mut self,
+        pieces: impl IntoIterator<Item = [Vector2; 2]>,
+        color: Color,
+    ) {
+        let lines = pieces
+            .into_iter()
+            .map(|[a, b]| format!("M{}L{}", self.place(a), self.place(b)));
+        let lines = lines.collect::<String>();
+        self.write(format_args!(
+            r#"<path d="{lines}" stroke="{}" stroke-width="1.4" stroke-linecap="round"/>"#,
+            color.hex()
+        ));
+    }
+
     fn path(
         &mut self,
         points: impl IntoIterator<Item = Vector2>,
@@ -109,6 +125,20 @@ impl Canvas {
         let points = self.points(corners);
         self.write(format_args!(
             r#"<polygon points="{points}" fill="{0}" fill-opacity="0.16" stroke="{0}" stroke-width="0.8" stroke-linejoin="round"/>"#,
+            color.hex()
+        ));
+    }
+
+    /// A filled area with a hole in it.
+    pub fn area_with_hole(
+        &mut self,
+        outside: impl IntoIterator<Item = Vector2>,
+        hole: impl IntoIterator<Item = Vector2>,
+        color: Color,
+    ) {
+        let (outside, hole) = (self.points(outside), self.points(hole));
+        self.write(format_args!(
+            r#"<path d="M{outside}Z M{hole}Z" fill-rule="evenodd" fill="{0}" fill-opacity="0.16" stroke="{0}" stroke-width="0.8" stroke-linejoin="round"/>"#,
             color.hex()
         ));
     }

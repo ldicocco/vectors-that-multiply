@@ -1,0 +1,7 @@
+                             unlike    like
+law of Coulomb              -0.0199  0.0199
+through the plane between   -0.0199  0.0199
+into a ball around it       -0.0199  0.0199
+into a larger ball          -0.0199  0.0199
+into a ball around both      0.0000  0.0000
+into an empty ball           0.0000  0.0000

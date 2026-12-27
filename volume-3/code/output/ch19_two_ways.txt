@@ -1,0 +1,12 @@
+flux   above   below   difference   brightness
+   0     0.0     0.0          0.0         1.00
+0.25   -45.0    45.0        -90.0         0.50
+ 0.5   -90.0    90.0       -180.0         0.00
+0.75  -135.0   135.0       -270.0         0.50
+   1  -180.0   180.0       -360.0         1.00
+
+ways, flux ¼             first  second   difference
+on both sides            -45.0    45.0        -90.0
+far away on both sides   -45.0    45.0        -90.0
+both above               -45.0   -45.0          0.0
+another potential          0.8    90.8        -90.0

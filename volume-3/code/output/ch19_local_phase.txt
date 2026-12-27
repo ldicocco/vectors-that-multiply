@@ -1,0 +1,4 @@
+phase        without A   with eA = -∇α
+none            0.0000          0.0000
+constant        0.0000          0.0000
+local           1.3768          0.0000

@@ -1,0 +1,10 @@
+deviation from the field at the center, in percent
+distance   0.25 up   0.25 aside    0.5 up
+     0.6     -5.04         2.51    -19.26
+     0.8     -2.76         1.13    -12.80
+     1.0     -0.42        -0.18     -5.42
+     1.2      1.76        -1.30      2.26
+     1.4      3.62        -2.19      9.60
+no bend at the distance 1.000
+
+in the lab: 0.779 mT

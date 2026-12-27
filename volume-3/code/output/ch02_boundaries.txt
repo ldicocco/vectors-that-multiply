@@ -1,0 +1,23 @@
+a square
+   4  difference 0.23750
+   8  difference 0.05956
+  16  difference 0.01490
+      ∇F inside     9.850 + 5.690 e12
+      n F outside   9.862 + 5.697 e12
+a disk
+   4  difference 0.47835
+   8  difference 0.12101
+  16  difference 0.03034
+      ∇F inside     6.262 + 6.262 e12
+      n F outside   6.283 + 6.283 e12
+a ball
+   4  difference 0.96345
+   8  difference 0.24479
+  16  difference 0.06144
+      ∇F inside     8.339 + 8.337 e12
+      n F outside   8.382 + 8.382 e12
+
+height of the dome   rotation through it   flow around the edge
+                 0                 6.279                  6.283
+                 1                 6.278                  6.283
+                 3                 6.277                  6.283

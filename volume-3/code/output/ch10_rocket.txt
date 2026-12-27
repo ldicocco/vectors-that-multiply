@@ -1,0 +1,22 @@
+phase          ship   Earth   light-years    speed
+speeding up    1.77    2.94         2.125    0.950
+braking        3.54    5.88         4.250    0.000
+speeding up    5.31    8.81         2.125    0.950
+braking        7.09   11.75         0.000    0.000
+
+one way, with braking           light-years    ship        Earth
+Proxima Centauri                       4.25     3.5          5.9
+the center of the Milky Way        26700.00    19.8      26701.9
+the Andromeda galaxy             2500000.00    28.6    2500001.9
+
+message sent after    arrives, by the clock of the ship
+    0.50 years         after 0.70 years
+    0.90 years         after 2.56 years
+    0.96 years         after 4.56 years
+    0.98 years         not within eight years
+
+speed   turn of a gyroscope   360° (cosh α - 1)
+ 0.01           -0.0180°            0.0180°
+ 0.10           -1.8136°            1.8136°
+ 0.30          -17.3825°           17.3825°
+ 0.60          -90.0000°           90.0000°
