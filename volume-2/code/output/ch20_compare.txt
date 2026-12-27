@@ -1,0 +1,26 @@
+a gentle release: budget 0.076994
+from the Lagrangian: 0.076994
+
+                    error, 3 orbits     drift of the budget
+evaluations/orbit      240      480     10 orb.  100 orb.
+Newton, space       1.892°   0.114°       2e-4     2e-3
+Newton, body        0.229°   0.011°       1e-4     1e-3
+Lagrange, angles    0.060°   0.003°       5e-5     7e-4
+Hamilton, split     0.074°   0.018°       8e-5     8e-5
+Hamilton, fourth    0.034°   0.002°       2e-6     2e-6
+
+over the pole: budget 2.175500
+from the Lagrangian: 2.175500
+
+                    error, 3 orbits     drift of the budget
+evaluations/orbit      240      480     10 orb.  100 orb.
+Newton, space       1.862°   0.112°       5e-3     5e-2
+Newton, body        0.475°   0.022°       1e-3     8e-3
+Lagrange, angles    3.223°   0.215°       1e-1   failed
+Hamilton, split     3.496°   0.907°       6e-4     6e-4
+Hamilton, fourth    0.170°   0.011°       3e-5     4e-5
+
+the same time: drift of the budget
+orbits              100    1000   10000
+Newton, body       6e-8    7e-7    6e-6
+Hamilton, fourth   2e-6    3e-6    3e-6

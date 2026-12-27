@@ -1,6 +1,6 @@
 //! Derivatives of curves and fields (Volume 1, Chapter 21).
 
-use crate::algebra::Algebra;
+use crate::algebra::{Algebra, blades};
 use crate::dual::Dual;
 use crate::multivector::Multivector;
 use crate::space::{Bivector3, Vector3};
@@ -78,6 +78,36 @@ pub fn vector_derivative<A: Nondegenerate>(
 }
 // ANCHOR_END: nabla
 
+// ANCHOR: constant
+/// An element that does not change, with coefficients that could.
+pub fn constant<A: Algebra>(element: Multivector<A>) -> Multivector<A, Dual> {
+    element
+        .terms()
+        .map(|(b, x)| (b, Dual::constant(x)))
+        .collect()
+}
+// ANCHOR_END: constant
+
+// ANCHOR: multivector
+/// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small `dX`.
+///
+/// It has a part for every grade. If `X` is known to be a vector, only the vector part of
+/// the result has a meaning, and so on.
+pub fn multivector_derivative<A: Nondegenerate>(
+    f: impl Fn(Multivector<A, Dual>) -> Dual,
+    at: Multivector<A>,
+) -> Multivector<A> {
+    let f = |x| Multivector::from(f(x));
+    let all = blades::<A>().into_iter();
+    all.fold(Multivector::zero(), |sum, blade| {
+        let blade = Multivector::term(blade, 1.0);
+        // The blade that gives 1 with this one, and 0 with all others.
+        let inverse = blade * (blade * blade).scalar();
+        sum + inverse * derivative_along(f, at, blade).scalar()
+    })
+}
+// ANCHOR_END: multivector
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -88,14 +118,6 @@ mod tests {
 
     type M = Multivector<G3>;
     type D = Multivector<G3, Dual>;
-
-    /// A constant element, with coefficients that can be differentiated.
-    fn constant<A: Algebra>(element: Multivector<A>) -> Multivector<A, Dual> {
-        element
-            .terms()
-            .map(|(b, x)| (b, Dual::constant(x)))
-            .collect()
-    }
 
     #[test]
     fn a_circle_has_the_curvature_of_its_radius() {
@@ -182,5 +204,41 @@ mod tests {
         let power = |x: Multivector<G2, Dual>| e1 * x * e1 * x * e1 * x;
         let at = Multivector::<G2>::basis(0) * 0.7 + Multivector::basis(1) * 1.9;
         assert!(vector_derivative(power, at).is_close(&Multivector::zero()));
+    }
+
+    /// The rules of Volume 2, Chapter 10, for all grades at once.
+    fn check_rules<A: Nondegenerate>() {
+        let mut random = Random::new(150);
+        let mut element = || -> Multivector<A> {
+            let all = blades::<A>().into_iter();
+            all.map(|blade| (blade, random.between(-1.0, 1.0)))
+                .collect()
+        };
+        for _ in 0..20 {
+            let [x, a, b] = std::array::from_fn(|_| element());
+            let [da, db] = [a, b].map(constant);
+            let close =
+                |found: Multivector<A>, expected| assert_close!(found, expected);
+            close(multivector_derivative(|x| (x * da).scalar(), x), a);
+            close(
+                multivector_derivative(|x| (x.reverse() * da).scalar(), x),
+                a.reverse(),
+            );
+            close(
+                multivector_derivative(|x| (x * x.reverse()).scalar(), x),
+                x.reverse() * 2.0,
+            );
+            close(
+                multivector_derivative(|x| (x * da * x.reverse() * db).scalar(), x),
+                a * x.reverse() * b + a.reverse() * x.reverse() * b.reverse(),
+            );
+        }
+    }
+
+    #[test]
+    fn rules_for_derivatives_by_multivectors() {
+        check_rules::<G2>();
+        check_rules::<G3>();
+        check_rules::<Sta>();
     }
 }

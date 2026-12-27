@@ -1,0 +1,10 @@
+a pendulum of 67 m, after one hour
+latitude   computed   formula
+  90.00°    -15.02°    -15.02°
+  48.85°    -11.31°    -11.31°
+   0.00°      0.00°      0.00°
+ -33.90°      8.38°      8.38°
+
+a ball that falls 110 m, at 53.1° north
+east  15.21 mm, formula 15.21 mm
+north -0.002 mm

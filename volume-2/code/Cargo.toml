@@ -13,3 +13,7 @@ path = "lib.rs"
 bladeworks = { path = "../../bladeworks" }
 
 [workspace]
+
+# Some simulations take millions of steps. The results do not depend on this setting.
+[profile.dev]
+opt-level = 1

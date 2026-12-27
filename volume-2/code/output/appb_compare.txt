@@ -1,0 +1,14 @@
+                      error at    largest energy error until
+method         order   time 10    time 100      time 10000
+Euler            1.1      4e-1        lost            lost
+midpoint         2.0      8e-3        7e-3            7e-1
+Runge-Kutta 4    4.0      3e-5        1e-4            1e-2
+kick, drift      1.0      2e-2        2e-2            2e-2
+leapfrog         2.0      8e-4        3e-4            3e-4
+Yoshida 4        4.0      8e-5        2e-5            2e-5
+
+oscillator, h = 0.5: factor of the energy per step
+method          measured     by hand
+Euler          1.2500000   1.2500000
+midpoint       1.0156250   1.0156250
+Runge-Kutta 4  0.9997898   0.9997898

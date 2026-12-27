@@ -79,7 +79,7 @@ impl From<Rotor3> for Versor<Pga3> {
 }
 
 /// The same element in the larger algebra, whose first basis vector is new.
-fn embed(element: Multivector<G3>) -> Multivector<Pga3> {
+pub(crate) fn embed(element: Multivector<G3>) -> Multivector<Pga3> {
     let terms = element.terms();
     terms
         .map(|(b, x)| (Blade::from_bits(b.bits() << 1), x))

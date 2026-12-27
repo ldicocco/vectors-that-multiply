@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="278" height="302" viewBox="0 0 278 302" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="40.60,197.20 49.71,196.96 58.79,196.25 67.82,195.06 76.78,193.40 85.63,191.27 94.37,188.68 102.96,185.64 111.37,182.16 119.59,178.24 127.60,173.89 135.37,169.13 142.87,163.97 150.10,158.42 157.03,152.51 163.64,146.24 169.91,139.63 175.82,132.70 181.37,125.47 186.53,117.97 191.29,110.20 195.64,102.19 199.56,93.97 203.04,85.56 206.08,76.97 208.67,68.23 210.80,59.38 212.46,50.42 213.65,41.39 214.36,32.31 214.60,23.20" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.60,23.20 214.60,23.20" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.60,23.20 214.60,52.00" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="214.60,58.00 218.40,48.00 210.80,48.00" fill="#1d4ed8"/>
+<circle cx="214.60" cy="23.20" r="3" fill="#475569"/>
+<polyline points="40.60,23.20 191.29,110.20" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="191.29,110.20 191.29,139.00" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="191.29,145.00 195.09,135.00 187.49,135.00" fill="#1d4ed8"/>
+<polyline points="191.29,110.20 151.28,87.10" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="146.08,84.10 152.84,92.39 156.64,85.81" fill="#c2410c"/>
+<circle cx="191.29" cy="110.20" r="3" fill="#475569"/>
+<polyline points="40.60,23.20 127.60,173.89" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="127.60,173.89 127.60,202.69" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="127.60,208.69 131.40,198.69 123.80,198.69" fill="#1d4ed8"/>
+<polyline points="127.60,173.89 85.39,100.78" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="82.39,95.59 84.10,106.15 90.68,102.35" fill="#c2410c"/>
+<circle cx="127.60" cy="173.89" r="3" fill="#475569"/>
+<polyline points="40.60,23.20 40.60,197.20" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.60,197.20 40.60,226.00" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="40.60,232.00 44.40,222.00 36.80,222.00" fill="#1d4ed8"/>
+<polyline points="40.60,197.20 40.60,98.80" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="40.60,92.80 36.80,102.80 44.40,102.80" fill="#c2410c"/>
+<circle cx="40.60" cy="197.20" r="3" fill="#475569"/>
+<circle cx="40.60" cy="23.20" r="3" fill="#475569"/>
+</svg>

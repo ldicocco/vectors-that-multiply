@@ -1,0 +1,16 @@
+rounds    action   largest distance from the parabola
+     0    0.0000   1.226250 m
+   100   -3.5751   0.415309 m
+   300   -3.9949   0.044726 m
+  1000   -3.9998   0.000018 m
+  3000   -3.9998   0.000000 m
+
+action of a weight on a spring, from 0 to 1
+rounds    in 2 units of time    in 4 units of time
+     0               -0.0588               -4.9e-1
+  1000               -0.2040                -1.0e6
+  2000               -0.2040               -1.0e12
+  3000               -0.2040               -9.8e17
+
+one step of Newton's method: action 0.4739
+largest distance from the true motion: 0.0090

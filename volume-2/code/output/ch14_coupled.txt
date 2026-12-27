@@ -1,0 +1,11 @@
+ω² = 9.81, period 2.006 s: together
+ω² = 11.81, period 1.828 s: against each other
+
+time    first    second   (largest angle within one swing)
+   0    5.00°    1.11°
+   5    3.21°    4.06°
+  10    0.91°    5.00°
+  15    3.93°    3.37°
+  20    4.99°    0.71°
+  25    3.58°    3.80°
+time for one exchange: 10.3 s

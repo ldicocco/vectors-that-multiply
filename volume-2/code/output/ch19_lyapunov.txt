@@ -1,0 +1,10 @@
+time    start at 0.3    start at 2.5
+   0            1e-9            1e-9
+  10            1e-9            1e-7
+  20            1e-9            5e-4
+  30            1e-9            3e-2
+  40            1e-9            1e-1
+  50            2e-9             6e0
+  60            2e-9             2e1
+
+growth rate 0.5: ten times larger in 5 units

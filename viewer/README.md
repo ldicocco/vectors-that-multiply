@@ -10,6 +10,7 @@ cargo run --example screw     # Volume 1, Chapter 18: two poses, and the screw b
 cargo run --example spheres   # Volume 1, Chapter 19: the circle in which two spheres meet
 cargo run --example satellite # Volume 1, Chapter 23: one pass over a river delta
 cargo run --example racket    # Volume 2, Chapter 11: the racket that flips
+cargo run --example tumble    # Volume 2, Chapter 20: a satellite that swings or tumbles
 ```
 
 | Input | Effect |

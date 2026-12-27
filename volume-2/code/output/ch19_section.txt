@@ -1,0 +1,12 @@
+energy    starts    chaotic
+1/12          54          0
+1/10          65          4
+1/8           83         41
+1/7          100         86
+1/6.1        116        109
+
+the first marks for the energy 1/8
+y =  0.3212, rate -0.0717
+y =  0.4699, rate  0.0287
+y =  0.2196, rate  0.0634
+y =  0.1401, rate -0.0404

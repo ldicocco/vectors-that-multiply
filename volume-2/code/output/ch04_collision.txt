@@ -1,0 +1,7 @@
+                    before     after
+momentum along e1    2.0000    2.0000
+momentum along e2    0.0000    0.0000
+X ∧ P              -0.1500   -0.1167
+spin                0.0000   -0.0333
+sum of both        -0.1500   -0.1500
+energy              2.0000    1.5289

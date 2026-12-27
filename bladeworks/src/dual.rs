@@ -193,6 +193,38 @@ pub fn gradient(f: impl Fn(Dual, Dual) -> Dual, at: Vector2) -> Vector2 {
 }
 // ANCHOR_END: gradient
 
+// ANCHOR: partials
+/// The slopes of a function of several variables, one after the other.
+pub fn partials<const N: usize>(
+    f: impl Fn([Dual; N]) -> Dual,
+    at: [f64; N],
+) -> [f64; N] {
+    std::array::from_fn(|i| {
+        let mut point = at.map(Dual::constant);
+        point[i].slope = 1.0;
+        f(point).slope
+    })
+}
+// ANCHOR_END: partials
+
+// ANCHOR: second
+/// All second derivatives of a function of several variables.
+pub fn second_partials<const N: usize>(
+    f: impl Fn([Dual<Dual>; N]) -> Dual<Dual>,
+    at: [f64; N],
+) -> [[f64; N]; N] {
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            // The outer slope belongs to the variable i, the inner one to j.
+            let mut point = at.map(Dual::from);
+            point[i].slope = Dual::ONE;
+            point[j].value.slope = 1.0;
+            f(point).slope.slope
+        })
+    })
+}
+// ANCHOR_END: second
+
 // ANCHOR: newton
 /// A root of `f` near `start`, by Newton's method.
 ///
@@ -276,6 +308,18 @@ mod tests {
         }
         let root = derivative(|x| derivative(|x| (x * x).sqrt().exp().ln(), x), 3.0);
         assert!(root.is_close(&0.0));
+    }
+
+    #[test]
+    fn second_partials_form_a_symmetric_table() {
+        let f = |[x, y]: [Dual<Dual>; 2]| x * x * y + y.sin();
+        let [x, y] = [0.7_f64, -1.2];
+        assert_eq!(
+            partials(|[x, y]| x * x * y + y.sin(), [x, y])[0],
+            2.0 * x * y
+        );
+        let expected = [[2.0 * y, 2.0 * x], [2.0 * x, -y.sin()]];
+        assert_eq!(second_partials(f, [x, y]), expected);
     }
 
     #[test]

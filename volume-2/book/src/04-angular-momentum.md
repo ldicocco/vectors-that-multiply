@@ -1,76 +1,296 @@
 # Torque and Angular Momentum
 
-> [!NOTE]
-> **Sketch.** This chapter is planned, not written. *Builds on:* Chapters 2 and 3; Volume 1,
-> Chapters 3 and 7. *Library:* `space`, `mechanics`. *Programs:* `ch04_collision`,
-> `ch04_skater` (headless).
+Push a door near its hinge, and little happens. Push it with the same force at the handle,
+and it swings. What counts is not the force alone but the force together with the place
+where it acts. The two span a parallelogram. Its area is the torque, and its plane is the
+plane in which the door begins to turn.
 
-Push a door near its hinge and little happens; push it at the handle and it swings. What
-counts is not the force alone but the force together with the place where it acts, and the two
-together span a parallelogram. Its area is the torque, its plane is the plane in which the
-door begins to turn.
-
-Textbooks teach us to replace this area by an arrow perpendicular to it, which for a door
-points up along the hinge, where nothing moves. In this chapter torque and angular momentum
-stay what they are: oriented areas.
+Textbooks teach us to replace this area by an arrow perpendicular to it. For a door the
+arrow points up along the hinge, where nothing moves. In this chapter, torque and angular
+momentum stay what they are: oriented areas. Most calculations become shorter, and a few of
+them can be done without a pencil.
 
 **In this chapter you will learn:**
 
 - why torque and angular momentum are bivectors, and what their planes mean;
-- how the angular momentum of a system splits into two parts;
-- why internal forces cannot change the total;
-- what stays constant in a collision.
+- why forces inside a system cannot change its angular momentum;
+- how angular momentum splits into two parts, orbit and spin;
+- what stays constant in a collision, and what does not;
+- where the energy of a spinning skater comes from.
 
 ## Areas swept in time
 
-For a particle with momentum $\mathbf{p} = m\dot{\mathbf{x}}$ define
+A particle at $\mathbf{x}$ has the momentum $\mathbf{p} = m\dot{\mathbf{x}}$. Its **angular
+momentum** with respect to the origin is the area that the two span:
 
 $$
-L = \mathbf{x} \wedge \mathbf{p}, \qquad \dot L = \mathbf{x} \wedge \mathbf{F} .
+L = \mathbf{x} \wedge \mathbf{p}
 $$
 
-The proof is one line, because $\dot{\mathbf{x}} \wedge m\dot{\mathbf{x}} = 0$. The bivector
-$\frac12\mathbf{x}\wedge\dot{\mathbf{x}}$ is the area swept per second (Volume 1, Chapter 3), so a
-force that points to the origin leaves it constant: Kepler's second law for any central force.
+How does it change? The product rule gives two terms. In the first one,
+$\dot{\mathbf{x}} \wedge m\dot{\mathbf{x}}$, both factors are parallel, and it is zero. In
+the second one, $\dot{\mathbf{p}}$ is the force:
+
+$$
+\dot L = \mathbf{x} \wedge \mathbf{F}
+$$
+
+The right side is the **torque**. One line, and it holds for every particle, every force and
+every origin.
+
+![The same force has a larger torque when it acts farther from the hinge: the torque is the area spanned by the arm and the force.](../images/ch04-torque.svg)
+
+The picture shows what the outer product does by itself. Only the part of the force *across*
+the arm contributes. Pushing the door toward its hinge gives a flat parallelogram and no
+torque. The orientation says in which sense the door turns: push from the other side, and
+the sign changes. And if the origin moves along the line of the force, the area remains the
+same, because that is a shear. A force can be shifted along its line without any effect on
+the torque. Chapter 8 makes a new kind of object out of this fact.
+
+### Kepler's second law
+
+In Volume 1, Chapter 3 we saw that $\frac12\,\mathbf{x} \wedge \dot{\mathbf{x}}$ is the area
+that the line from the origin to the particle sweeps per second. The angular momentum is
+this rate, times $2m$.
+
+If a force points to the origin or away from it, then $\mathbf{F}$ is a multiple of
+$\mathbf{x}$, and the torque is zero. So the angular momentum is constant, and this is three
+statements at once. The *plane* of $L$ is constant: the particle never leaves the plane in
+which it started. The *orientation* is constant: it never turns back. The *size* is
+constant: it sweeps equal areas in equal times. That is Kepler's second law, and we have not
+used how strong the force is. It holds for gravity, for a spring and for any other central
+force.
 
 ## Many particles
 
-Internal forces come in pairs. If they act along the line that joins the two particles, their
-torques cancel, because $(\mathbf{x}_1 - \mathbf{x}_2)\wedge\mathbf{F} = 0$. The total $L$ changes
-only through torques from outside.
-
-## The center of mass
-
-With $\mathbf{X}$ the center of mass, $\mathbf{P}$ the total momentum and $\mathbf{r}_i$ the
-positions relative to $\mathbf{X}$,
+Take a system of many particles, and add up their angular momenta. The change of the sum is
+the sum of all torques. Among the forces are those that the particles exert on each other.
+By Newton's third law they come in pairs: if the second particle pulls at the first with
+$\mathbf{F}$, the first pulls at the second with $-\mathbf{F}$. The two torques together are
 
 $$
-L = \mathbf{X} \wedge \mathbf{P} + \sum_i \mathbf{r}_i \wedge m_i\dot{\mathbf{r}}_i .
+\mathbf{x}_1 \wedge \mathbf{F} - \mathbf{x}_2 \wedge \mathbf{F} = (\mathbf{x}_1 - \mathbf{x}_2) \wedge \mathbf{F}
 $$
 
-Orbital part plus internal rotation ("spin"). Draft the calculation in full: the mixed terms
-vanish because $\sum m_i\mathbf{r}_i = 0$.
+If the force acts along the line that joins the two particles, this is zero. So
+
+> [!IMPORTANT]
+> Forces inside a system that act along the lines between its particles do not change the
+> total angular momentum. Only torques from outside do.
+
+The condition is easily forgotten. It is a stronger statement than Newton's third law.
+Gravity satisfies it, and so do springs and rods. The magnetic forces between moving charges
+do not. There, some of the angular momentum is in the field, and Volume 3 will find it.
+
+## Orbit and spin
+
+The Earth has angular momentum for two reasons: it goes around the Sun, and it turns around
+itself. This split is always possible. Let $\mathbf{X}$ be the center of mass and
+$\mathbf{P}$ the total momentum, and write every particle's place as
+$\mathbf{x}_i = \mathbf{X} + \mathbf{r}_i$. The outer product is distributive, and gives
+four sums:
+
+$$
+L = \mathbf{X} \wedge \sum_i m_i\dot{\mathbf{X}} + \mathbf{X} \wedge \sum_i m_i\dot{\mathbf{r}}_i + \Big(\sum_i m_i\mathbf{r}_i\Big) \wedge \dot{\mathbf{X}} + \sum_i \mathbf{r}_i \wedge m_i\dot{\mathbf{r}}_i
+$$
+
+The definition of the center of mass is $\sum m_i\mathbf{r}_i = 0$. So the third sum
+vanishes, and the second one, which contains its derivative, vanishes as well. What is left
+is
+
+$$
+L = \mathbf{X} \wedge \mathbf{P} + S, \qquad S = \sum_i \mathbf{r}_i \wedge m_i\dot{\mathbf{r}}_i
+$$
+
+The first part is the angular momentum of a single particle with the whole mass, placed at
+the center of mass. We call it the **orbital** part. The second one, the **spin**, is
+measured from the center of mass, and does not depend on where the origin is. For a rigid
+body it is what Chapter 7 calculates from the rate of turning and the inertia.
+
+The two planes need not agree. For the Earth they are inclined by 23 degrees against each
+other, and that is why there are seasons.
 
 ## What the arrow hides
 
-A short, fair comparison with the cross product. In space the two descriptions carry the same
-three numbers, and every calculation can be translated. The bivector is better when there is no
-third dimension (the plane), when there are more than three, and when something is reflected:
-the mirror image of a spinning wheel needs a special rule if angular momentum is an arrow, and
-no rule if it is a plane. The arrow is better for nothing in particular, but it is what every
-other book uses, and Volume 1, Appendix C translates.
+In space, the torque can also be written as a vector, $\mathbf{x} \times \mathbf{F}$. This
+is the normal of our plane, with the same three numbers. Every calculation in one language
+can be translated into the other (Volume 1, Appendix C), so nobody can claim that one of
+them gives more correct results. Where is the difference?
 
-## At work: collisions and a skater
+- **In the plane** there is no room for the arrow. A two-dimensional simulation with cross
+  products has to invent a third axis, or a special "cross product that gives a number". The
+  bivector is at home in two dimensions, as in the next section.
+- **In a mirror** the arrow does strange things. The mirror image of a turning wheel turns
+  the other way if the mirror is parallel to the axis, and the arrow has to be reflected by
+  a rule of its own. The plane is reflected like any other object (Volume 1, Chapter 7).
+- **With a unit** the arrow makes no sense. A vector of 3 newton meters that points "up" has
+  no relation to anything that is 3 long in that direction. An area of 3 newton meters in
+  the plane of the door does.
 
-`ch04_collision` lets two disks collide off center. Momentum and total angular momentum are
-conserved, the kinetic energy need not be, and the program prints how much angular momentum
-moved from orbit to spin. `ch04_skater` pulls in the arms: $L$ is constant, the moment of
-inertia shrinks, and the energy *grows*. Where does it come from? The arms do work against
-the centrifugal force of Chapter 2.
+The arrow has one advantage, and it is a serious one: every other book uses it.
 
-## Open questions
+## At work: a collision off center
 
-- Friction during the collision needs a model. The simplest is a coefficient of restitution for
-  the normal direction and rolling contact at the end for the tangential one (check).
-- Forces that are not central, for example between magnets, do not conserve mechanical angular
-  momentum. One paragraph pointing to Volume 3, or leave it out?
+Two pucks collide on an air table. During the short moment of contact the forces are huge,
+and nobody knows them exactly. It does not matter. The forces act between the pucks, so
+momentum and angular momentum are the same before and after. What we need in addition is a
+model for the contact.
+
+A puck is a disk with a velocity and a rate of turning. In the plane, the rate is a
+`Bivector2`:
+
+```rust
+{{#include ../../code/examples/ch04_collision.rs:disk}}
+```
+
+`arm * self.rate` is the velocity $\mathbf{r} \rfloor \Omega$ of Chapter 2. In the plane,
+the contraction is the whole product. In `push`, a short strong force changes the momentum
+by $\mathbf{J}$, and by the same reasoning as above it changes the spin by
+$\mathbf{r} \wedge \mathbf{J}$, where $\mathbf{r}$ is the arm from the center to the point
+of contact.
+
+Our model of the contact has two assumptions. Along the line of centers, the pucks bounce:
+the relative velocity is reversed and multiplied by a number between 0 and 1. Across it
+their rims grip, like two gears, until the points in contact no longer slip. The question is
+how large the push must be. A push $\mathbf{J}$ along the line of centers changes the
+relative velocity by $\mathbf{J}\,(1/m_1 + 1/m_2)$. Across it, the push also turns both
+disks, which makes it easier to change the velocity of the rims:
+
+```rust
+{{#include ../../code/examples/ch04_collision.rs:collide}}
+```
+
+A resting puck of 2 kg is hit by one of 1 kg, 30 degrees off center:
+
+```rust
+{{#include ../../code/examples/ch04_collision.rs:report}}
+```
+
+```text
+{{#include ../../code/output/ch04_collision.txt}}
+```
+
+Before the collision, neither puck spins, and still there is angular momentum: the moving
+puck passes the origin at a distance of 7.5 cm. Its value is negative, because it passes
+above the origin toward the right, which is clockwise. After the collision, more than a
+fifth of it has become spin. The sum has not changed. Nobody told the program to conserve
+it. It follows from the one line in which the same push is applied to both pucks, in
+opposite directions, at the same place.
+
+The energy has not been conserved. Almost a quarter of it is gone, into heat and sound.
+Which part is lost depends on the model of the contact. Conservation laws are strong because
+they do not depend on such models, and for the same reason they are not enough: momentum and
+angular momentum give three equations in the plane, and two pucks have six unknown
+velocities.
+
+**For computer science:** programs that simulate robots or falling parcels consist to a
+large part of this function. They call it for all contacts at once, and most of the work is
+to make many contacts agree with each other.
+
+## At work: a skater
+
+A skater turns on the tip of a skate with arms stretched out. Then the arms are pulled in,
+and the skater turns faster. There is almost no torque from the ice, so $L$ is constant. If
+$\mathcal{I}$ is the moment of inertia, then $L = \mathcal{I}\,\Omega$, and a smaller
+$\mathcal{I}$ needs a larger $\Omega$.
+
+The kinetic energy is $\frac12\,\Omega \cdot L$. The rate grows and $L$ does not, so the
+energy *grows*. Where does it come from? In the turning frame of the skater, the centrifugal
+force of Chapter 2 pulls the hands outward, and the arms have to do work against it. The
+example takes a body with two heavy hands, pulls them in by small steps and adds up this
+work:
+
+```rust
+{{#include ../../code/examples/ch04_skater.rs:skater}}
+```
+
+```rust
+{{#include ../../code/examples/ch04_skater.rs:pull}}
+```
+
+```text
+{{#include ../../code/output/ch04_skater.txt}}
+```
+
+The work of the arms is the increase of the energy, 394 joules, as much as it takes to lift
+a person of 50 kg by 80 cm. Skaters train their arms for a reason.
+
+The two numbers were calculated in two different frames. In space, no centrifugal force
+exists, and the energy is $\frac12\,\Omega \cdot L$. In the turning frame, the hands are
+pulled in against an apparent force. That both agree is a check of Chapter 2 as much as of
+this one.
+
+> [!NOTE]
+> Clouds of gas do the same when they contract to stars. An interstellar cloud turns once in
+> millions of years. Pulled together by gravity, it would have to spin so fast that no star
+> could form, if it could not get rid of its angular momentum. A part of it goes into a disk
+> around the star. In our solar system, the planets carry more than nine tenths of the
+> angular momentum and hardly more than a thousandth of the mass.
+
+## Common confusions
+
+**"With respect to which point?"** Angular momentum depends on the origin, and so does
+torque. The law $\dot L = \mathbf{x} \wedge \mathbf{F}$ holds for every origin that does not
+accelerate, as long as you use the same one on both sides. The center of mass is allowed
+even if it does accelerate, if you take the spin only.
+
+**"Something that moves in a straight line has no angular momentum."** It has, unless the
+line goes through the origin. The area that it sweeps grows evenly: the triangles have equal
+bases and the same height.
+
+**"A larger torque makes it turn faster."** A torque *changes* the angular momentum. If the
+plane of the torque is not the plane of $L$, the main effect is a change of the plane, not
+of the speed. That is how a top behaves (Chapter 11).
+
+**"Angular momentum is conserved, so the rate of turning is constant."** Only if the inertia
+is. The skater is the counterexample, and in Chapter 7 we meet a rigid body whose rate keeps
+changing without any torque.
+
+## Summary
+
+- $L = \mathbf{x} \wedge \mathbf{p}$, and $\dot L = \mathbf{x} \wedge \mathbf{F}$: the
+  torque is the area spanned by arm and force.
+- A central force has no torque. The motion stays in one plane and sweeps equal areas in
+  equal times.
+- Internal forces along the lines between the particles do not change the total angular
+  momentum.
+- $L = \mathbf{X} \wedge \mathbf{P} + S$: orbital part and spin. The mixed terms vanish by
+  the definition of the center of mass.
+- In a collision, momentum and angular momentum are the same before and after. The kinetic
+  energy depends on the material.
+- When a turning body contracts, it turns faster, and the energy for this comes from the
+  work against the centrifugal force.
+
+## Exercises
+
+1. A ladder leans against a wall. Choose the origin at the point where the two lines meet
+   along which the floor and the wall push at right angles to their surfaces. Why is this a
+   good choice?
+   *Hint:* what are the torques of these two forces?
+
+2. An object of mass $m$ moves along the line $\mathbf{x}(t) = \mathbf{a} + \mathbf{v}t$.
+   Calculate $L$, and show that it does not depend on the time. Which part of $\mathbf{a}$
+   matters?
+   *Hint:* $\mathbf{v} \wedge \mathbf{v} = 0$.
+
+3. Let the second puck in `ch04_collision` spin before the collision, so fast that the rims
+   do not slip at all. Which rate is that? What changes in the result?
+   *Hint:* the velocity of its rim at the point of contact must be zero across the line of
+   centers.
+
+4. Set `bounce` to 1 in `ch04_collision`. Is the energy conserved now? Why not? Which second
+   change is needed?
+   *Hint:* gripping costs energy. Remove the second term of the push.
+
+5. A cat that falls with its feet up lands on its feet, although its angular momentum is
+   zero all the time. Explain how a body that can change its shape can turn without angular
+   momentum.
+   *Hint:* turn the upper body with the arms pulled in, and then back with the arms
+   stretched out.
+
+6. A satellite of 100 kg with a moment of inertia of 20 kg m² spins at one turn per second.
+   To stop it, two masses of 1 kg on long cables are let go from its rim. How long must the
+   cables be if the satellite is to stand still at the end, with the masses still attached
+   and moving across the cables?
+   *Hint:* energy and angular momentum have to be in the masses alone. Eliminate their
+   speed.

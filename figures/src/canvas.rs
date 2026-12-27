@@ -162,6 +162,16 @@ impl Canvas {
         ));
     }
 
+    /// Many tiny dots.
+    pub fn specks(&mut self, points: impl IntoIterator<Item = Vector2>, color: Color) {
+        let marks = points.into_iter().map(|p| format!("M{}h0", self.place(p)));
+        let marks = marks.collect::<String>();
+        self.write(format_args!(
+            r#"<path d="{marks}" stroke="{}" stroke-width="1.5" stroke-linecap="round"/>"#,
+            color.hex()
+        ));
+    }
+
     /// A label. Mathematics uses Unicode's bold and italic letters: 𝐚, 𝐞₁, θ.
     pub fn label(&mut self, at: Vector2, text: &str, anchor: Anchor, color: Color) {
         let Point(x, y) = self.place(at);

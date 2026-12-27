@@ -24,6 +24,7 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `table` | the signs of all products as a constant | 22 |
 | `orbit` | `Orbit`, `State`, `aim` | 23 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
+| `screws`, `lagrange`, `modes`, `phase`, `satellite` | mechanics with motors, Lagrangians, Hamiltonians | Volume 2 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
 

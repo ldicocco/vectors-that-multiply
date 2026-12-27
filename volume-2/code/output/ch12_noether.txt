@@ -1,0 +1,9 @@
+method          time    momentum   ang. momentum   energy
+Runge-Kutta 4    100           -            2e-6     2e-6
+Runge-Kutta 4    200           -            3e-6     5e-6
+Runge-Kutta 4    300           -            5e-6     7e-6
+Runge-Kutta 4    400           -            6e-6     9e-6
+leapfrog         100           -               -     8e-5
+leapfrog         200           -               -     3e-5
+leapfrog         300           -               -     1e-4
+leapfrog         400           -               -     8e-5

@@ -1,0 +1,13 @@
+angle    force in the rod, in weights
+  90°    0.000
+  60°    1.501
+  30°    2.599
+   0°    3.000
+
+            force only        projection        end of the step
+  time    length  energy    length  energy    length  energy
+     1      6e-6   0.000        ok   0.000        ok   0.000
+    10      6e-4   0.008        ok   0.000        ok  -0.014
+   100      6e-2   0.828        ok  -0.001        ok  -0.014
+  1000       NaN     NaN        ok  -0.005        ok   0.000
+ 10000       NaN     NaN        ok  -0.051        ok  -0.003

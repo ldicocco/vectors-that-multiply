@@ -1,0 +1,12 @@
+step    change of the energy    change of the shadow energy
+0.4                   4.4e-2                         1.5e-3
+0.2                   1.1e-2                         9.2e-5
+0.1                   2.7e-3                         5.7e-6
+0.05                  6.8e-4                         3.6e-7
+
+error of the energy   equal steps   steps that depend on the state
+after    100                 2e-5          1e-2
+after   1000                 6e-4          1e-1
+after  10000                 4e-4           1e0
+
+ten million times 0.1: 999999.999839, compensated 1000000.000000

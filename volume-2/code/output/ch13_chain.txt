@@ -1,0 +1,7 @@
+time   height of the middle   distance from the curve   error of the links
+   0                 0.0800                    1.8939   ok                
+   1                -1.3780                    1.0174   ok                
+   3                -1.7203                    0.2638   ok                
+  10                -1.8105                    0.0074   ok                
+  30                -1.8144                    0.0005   ok                
+lowest point of the curve: -1.8139

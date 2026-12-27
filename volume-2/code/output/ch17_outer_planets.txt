@@ -1,0 +1,11 @@
+half axes at the start
+Jupiter    5.20
+Saturn     9.54
+Uranus    19.27
+Neptune   30.21
+
+largest relative error of the energy within a number of years
+method           100    1000   10000   100000    half axis of Jupiter
+leapfrog        4e-5    4e-5    4e-5    4e-5     5.20
+fourth order    6e-6    6e-6    6e-6    7e-6     5.20
+Runge-Kutta 4   3e-5    3e-4    4e-3    4e-2     4.94

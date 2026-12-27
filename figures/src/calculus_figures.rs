@@ -1,4 +1,4 @@
-//! The figures of Volume 1, Part VI: derivatives, curves, fields and the satellite.
+//! The figures of Volume 1, Part V: derivatives, curves, fields and the satellite.
 
 use std::f64::consts::TAU;
 

@@ -1,7 +1,6 @@
 # Mechanics Formulas
 
-The formulas of this volume in one place, with the conventions they depend on. Formulas from
-chapters that are still sketches have been checked numerically.
+The formulas of this volume in one place, with the conventions they depend on.
 
 ## Conventions
 
@@ -31,6 +30,19 @@ chapters that are still sketches have been checked numerically.
 | torque | $\mathbf{x} \wedge \mathbf{F}$ | 4 |
 | their relation | $\frac{d}{dt}(\mathbf{x} \wedge \mathbf{p}) = \mathbf{x} \wedge \mathbf{F}$ | 4 |
 
+## Orbits
+
+| Quantity | Formula | Chapter |
+|---|---|---|
+| sweep, conserved | $h = \mathbf{x}\wedge\dot{\mathbf{x}}$ | 5 |
+| eccentricity vector, conserved | $\mathbf{e} = h\,\dot{\mathbf{x}}/k - \hat{\mathbf{x}}$ | 5 |
+| orbit | $r + \mathbf{e}\cdot\mathbf{x} = \lVert h\rVert^2/k$ | 5 |
+| energy and half axis | $a = -k/(2E)$ | 5 |
+| square root of an orbit | $\mathbf{x} = U\,\mathbf{e}_1\widetilde{U}$, $dt = r\,ds$, $U'' = \frac12E\,U$ | 6 |
+
+Here $k$ is the constant in the acceleration $-k\,\hat{\mathbf{x}}/r^2$, and $E$ is the
+energy per mass.
+
 ## Rigid bodies
 
 | Quantity | Formula | Chapter |
@@ -40,12 +52,28 @@ chapters that are still sketches have been checked numerically.
 | in space | $L = R\,M\,\widetilde{R}$ | 7 |
 | equation of motion | $\dot M = \Omega \times M + N$ | 7, 11 |
 | torque of the weight | $N = \mathbf{r} \wedge \mathbf{F}$, $\mathbf{F} = -mg\,\widetilde{R}\,\mathbf{e}_3 R$ | 11 |
+| satellite on a circular orbit | $N = 3n^2\;\mathcal{I}(H)\times H$, with the horizon $H$ | 20 |
 
 Without a torque, in components:
 
 $$
 I_1\dot\Omega_1 = (I_2 - I_3)\,\Omega_2\Omega_3, \qquad I_2\dot\Omega_2 = (I_3 - I_1)\,\Omega_3\Omega_1, \qquad I_3\dot\Omega_3 = (I_1 - I_2)\,\Omega_1\Omega_2
 $$
+
+## Screws
+
+These are formulas of the algebra $\mathcal{G}(3,0,1)$, with $P\vee F$ for the line through
+a point $P$ in the direction $F$.
+
+| Quantity | Formula | Chapter |
+|---|---|---|
+| velocity of a body | $V = \Omega + \mathbf{e}_0\wedge\mathbf{v}$, $\dot M = -\frac12\,V M$ | 8 |
+| force on a line | $W = P\vee F$ | 8 |
+| equation of motion, in space | $\dot P = W$ | 8 |
+| equation of motion, in the body | $\dot P_B = V_B\times P_B + W_B$ | 8 |
+| power, energy | $V\vee W$, $\frac12\,V\vee P$ | 8 |
+
+In this table $M$ is the motor of the body, and $P$ in the last three lines is its momentum.
 
 ## Lagrange
 
@@ -57,6 +85,7 @@ $$
 | variation of the rate | $\delta\Omega = \dot\eta + \eta \times \Omega$ | 11 |
 | move the commutator | $(A \times B) \cdot C = A \cdot (B \times C)$ | 11 |
 | derivative by a multivector | $df = \langle dX\,\partial_X f \rangle$ | 10 |
+| energy | $\dot q\,\frac{\partial L}{\partial\dot q} - L$, constant if $L$ does not contain $t$ | 12 |
 | momentum of a rotor | $\frac{\partial L}{\partial \dot R} = 2\,M\widetilde{R}$ | 10 |
 
 ## Hamilton
@@ -69,13 +98,17 @@ $$
 | Poisson bracket | $\lbrace f, g \rbrace\,I = \nabla f \wedge \nabla g$ | $\lbrace f, g \rbrace = -(\nabla f \wedge \nabla g) \rfloor J$ |
 | change of a quantity | $\dot f = \lbrace f, H \rbrace$ | the same |
 
+For a rigid body, the state is $M$, and the bracket is
+$\lbrace f, g\rbrace(M) = M\cdot(\nabla f\times\nabla g)$. The size of $M$ has the bracket
+zero with everything (Chapter 18).
+
 ## One step of a simulation
 
 | Method | What it does to the area of phase space |
 |---|---|
 | Euler | factor $1 + h^2 H_{qq}H_{pp}$ per step, if $H = T(p) + V(q)$ |
 | Runge–Kutta 4 | not preserved, but the error is small |
-| symplectic Euler, leapfrog | preserved exactly |
+| symplectic Euler, leapfrog, fourth-order step | preserved exactly |
 
 Appendix B compares the methods in detail.
 

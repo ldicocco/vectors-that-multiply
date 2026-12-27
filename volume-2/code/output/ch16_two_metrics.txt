@@ -1,0 +1,10 @@
+perpendicular axes: J = 1.00 e13 + 1.00 e24
+balanced algebra:   J = -1.00 e13 - 1.00 e24
+
+after 10 units of time
+perpendicular: -0.50657 -0.52820  0.66053 -1.09949
+balanced:      -0.50657 -0.52820  0.66053 -1.09949
+
+change of J in one step of 0.1
+Euler        0.0154 e13 - 0.0100 e23 - 0.0100 e14 + 0.0200 e24
+kick, drift  0

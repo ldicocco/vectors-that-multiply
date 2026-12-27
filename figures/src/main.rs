@@ -2,11 +2,13 @@
 //!
 //! Run with `cargo run` in `figures/`, or `python3 tools/build_book.py figures`.
 
+mod action_figures;
 mod affine_figures;
 mod calculus_figures;
 mod canvas;
 mod geometry_figures;
 mod mechanics_figures;
+mod newton_figures;
 mod plane_figures;
 mod space_figures;
 
@@ -55,9 +57,29 @@ const FIGURES: &[Figure] = &[
     (1, "ch21-fields", calculus_figures::fields),
     (1, "ch23-orbit", calculus_figures::orbit),
     (1, "ch23-ground-track", calculus_figures::ground_track),
+    (2, "ch02-turntable", newton_figures::turntable),
+    (2, "ch03-spiral", newton_figures::spiral),
+    (2, "ch04-torque", newton_figures::torque),
+    (2, "ch05-eccentricity", newton_figures::eccentricity),
+    (2, "ch05-rosette", newton_figures::rosette),
+    (2, "ch06-square", newton_figures::square),
+    (2, "ch07-sphere", newton_figures::momentum_sphere),
+    (2, "ch08-force-lines", newton_figures::force_lines),
+    (2, "ch08-thruster", newton_figures::thruster),
+    (2, "ch09-paths", action_figures::paths),
     (2, "ch11-tennis-racket", mechanics_figures::tennis_racket),
+    (2, "ch12-node", action_figures::node),
+    (2, "ch13-rod", action_figures::rod),
+    (2, "ch14-beats", action_figures::beats),
+    (2, "ch14-water", action_figures::water),
     (2, "ch15-phase-portrait", mechanics_figures::phase_portrait),
     (2, "ch15-phase-areas", mechanics_figures::phase_areas),
+    (2, "ch17-shadow", action_figures::shadow),
+    (2, "ch18-top", newton_figures::precession),
+    (2, "ch19-section", action_figures::section),
+    (2, "ch19-fronts", action_figures::fronts),
+    (2, "ch20-satellite", action_figures::satellite),
+    (2, "appc-variation", action_figures::variation),
 ];
 
 fn main() -> io::Result<()> {

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="139" viewBox="0 0 528 139" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="28.80,105.60 220.80,105.60" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="28.80" cy="105.60" r="3" fill="#475569"/>
+<text x="28.80" y="124.50" text-anchor="middle" fill="#475569">hinge</text>
+<polygon points="28.80,105.60 81.60,105.60 81.60,33.60 28.80,33.60" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="28.80,105.60 75.60,105.60" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="81.60,105.60 71.60,101.80 71.60,109.40" fill="#1d4ed8"/>
+<polyline points="81.60,105.60 81.60,39.60" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="81.60,33.60 77.80,43.60 85.40,43.60" fill="#c2410c"/>
+<text x="87.36" y="47.70" text-anchor="start" fill="#c2410c">𝐅</text>
+<text x="55.20" y="124.50" text-anchor="middle" fill="#1d4ed8">𝐱</text>
+<text x="55.20" y="74.10" text-anchor="middle" fill="#15803d">𝐱 ∧ 𝐅</text>
+<text x="124.80" y="18.90" text-anchor="middle" fill="#475569">small area</text>
+<polyline points="297.60,105.60 489.60,105.60" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="297.60" cy="105.60" r="3" fill="#475569"/>
+<text x="297.60" y="124.50" text-anchor="middle" fill="#475569">hinge</text>
+<polygon points="297.60,105.60 470.40,105.60 470.40,33.60 297.60,33.60" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="297.60,105.60 464.40,105.60" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="470.40,105.60 460.40,101.80 460.40,109.40" fill="#1d4ed8"/>
+<polyline points="470.40,105.60 470.40,39.60" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="470.40,33.60 466.60,43.60 474.20,43.60" fill="#c2410c"/>
+<text x="476.16" y="47.70" text-anchor="start" fill="#c2410c">𝐅</text>
+<text x="384.00" y="124.50" text-anchor="middle" fill="#1d4ed8">𝐱</text>
+<text x="384.00" y="74.10" text-anchor="middle" fill="#15803d">𝐱 ∧ 𝐅</text>
+<text x="393.60" y="18.90" text-anchor="middle" fill="#475569">large area</text>
+</svg>

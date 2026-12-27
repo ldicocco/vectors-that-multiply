@@ -23,8 +23,13 @@ chapters that build it.
 | `dual` | dual numbers: exact derivatives, roots | Volume 1, Chapter 20 |
 | `calculus` | curvature, and the vector derivative of fields | Volume 1, Chapter 21 |
 | `table` | the signs of all products, computed by the compiler | Volume 1, Chapter 22 |
-| `orbit` | orbits and attitudes of satellites | Volume 1, Chapter 23 |
-| `mechanics` | integrators, rigid bodies, phase space | Volume 2 |
+| `orbit` | orbits and attitudes of satellites; the square root of an orbit | Volume 1, Chapter 23; Volume 2, Chapters 5–6 |
+| `mechanics` | integrators, rigid bodies, the phase plane | Volume 2, Chapters 3, 7, 15, 17, 18 |
+| `screws` | velocity, momentum and force of a body that turns and flies | Volume 2, Chapter 8 |
+| `lagrange` | equations of motion from a Lagrangian, for any coordinates | Volume 2, Chapter 9 |
+| `modes` | the normal modes of small oscillations | Volume 2, Chapter 14 |
+| `phase` | phase space with many degrees of freedom; brackets | Volume 2, Chapters 16, 18 |
+| `satellite` | a satellite in the gradient of gravity | Volume 2, Chapter 20 |
 | `approx`, `random` | support for tests and examples | Volume 1, Chapter 2 |
 
 ```rust

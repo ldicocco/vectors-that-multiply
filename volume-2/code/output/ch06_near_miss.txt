@@ -1,0 +1,26 @@
+one revolution in ordinary variables
+     1000 steps: error 2e2
+    10000 steps: error 2e2
+   100000 steps: error 1e2
+  1000000 steps: error 8e-2
+
+one revolution of the square root
+       10 steps: error 3e-4
+      100 steps: error 4e-9
+     1000 steps: error 2e-13
+   1 exact step: error below 1e-12: true, time 6.283185
+
+with a constant wind
+      100 steps of the root: error 3e-9
+     1000 steps of the root: error 1e-13
+   100000 ordinary steps:    error 2e2
+  1000000 ordinary steps:    error 3e0
+
+a fall into the center
+s = 0.000   t = 0.0000   U =  1.0000   x = 1.0000
+s = 0.740   t = 0.6764   U =  0.8660   x = 0.7500
+s = 1.481   t = 1.0467   U =  0.5000   x = 0.2500
+s = 2.221   t = 1.1107   U =  0.0000   x = 0.0000
+s = 2.962   t = 1.1748   U = -0.5000   x = 0.2500
+s = 3.702   t = 1.5450   U = -0.8660   x = 0.7500
+s = 4.443   t = 2.2214   U = -1.0000   x = 1.0000

@@ -1,0 +1,6 @@
+largest relative error of the energy, up to this year
+                      1       10      100     1000
+Euler              1e-1     5e-1     8e-1     9e-1
+midpoint           3e-4     5e-4     5e-3     5e-2
+Runge-Kutta 4      6e-7     5e-6     5e-5     5e-4
+leapfrog           6e-5     6e-5     6e-5     6e-5

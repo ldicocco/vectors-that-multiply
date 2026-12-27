@@ -1,0 +1,15 @@
+after 10 units of time
+   100 steps: angle between both 9e-3
+  1000 steps: angle between both 9e-5
+ 10000 steps: angle between both 9e-7
+
+time   mark on the rim   tilt of the plate against the plane of L
+0.000         0.0°           leans to 180.0°
+0.125        45.0°           leans to 270.0°
+0.250        90.0°           leans to   0.0°
+0.375       135.0°           leans to  90.0°
+0.500       180.0°           leans to 180.0°
+0.625       225.0°           leans to 270.0°
+0.750       270.0°           leans to   0.0°
+0.875       315.0°           leans to  90.0°
+1.000         0.0°           leans to 180.0°

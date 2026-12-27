@@ -12,7 +12,17 @@ The first version, 0.1.0, is not published yet.
 - Points, lines, planes and rigid motions: `pga2`, `pga3`.
 - Spheres, circles, scalings and inversions: `cga3`.
 - Curvature and the vector derivative: `calculus`.
-- Orbits and attitudes: `orbit`.
+- Orbits and attitudes: `orbit`, with `Root`, the square root of an orbit.
+- More steps in time: `mechanics::euler_step`, `midpoint_step` and `fourth_order_step`, and
+  the types `Motion` and `Many` for the states of points.
+- Bodies made of boxes and mass points, and torques: `Inertia::of_box`, `Inertia::of_points`,
+  `RigidBody::kick` and `RigidBody::step`.
+- Bodies that turn and fly, with motors: `screws`.
+- Equations of motion from a Lagrangian: `lagrange`. Normal modes: `modes`.
+- Phase space with many degrees of freedom, and Poisson brackets: `phase`.
+- A satellite in the gradient of gravity: `satellite`.
+- Derivatives by multivectors: `calculus::multivector_derivative`.
+- `dual::partials` and `dual::second_partials`.
 - `dual::derivative` and `dual::find_root`.
 - Conversions between `Vector2`, `Vector3` and arrays.
 

@@ -3,16 +3,16 @@
 **The question of the volume.** Geometric algebra is good at geometry. Is it also a good
 language for the *analytical* mechanics of Lagrange and Hamilton, whose whole point is to be
 independent of coordinates and geometry? Chapter 1 asks, Chapter 21 answers. The short
-answer, which the pilot chapters 11 and 15 already support with running code: **yes where the
-coordinates are geometric** (rotors, rigid bodies, symmetries, the area in phase space),
-**little is gained where they are not** (a double pendulum's two angles), and in phase space
-only the outer product has physical meaning, not the metric.
+answer: **yes where the coordinates are geometric** (rotors, rigid bodies, symmetries, the
+area in phase space), **little is gained where they are not** (a double pendulum's two
+angles), and in phase space only the outer product has physical meaning, not the metric.
 
 **Reader.** Volume 1, Parts I to III; Chapters 16, 18 and 20 for the chapters that say so.
 No previous Lagrangian or Hamiltonian mechanics.
 
-**Library.** `bladeworks::mechanics`. **Status.** Chapters 11 and 15 (the pilots) and
-Appendix A are written; the rest are sketches. Written first because they carry the risk.
+**Library.** `bladeworks::mechanics`, `orbit`, `screws`, `lagrange`, `modes`, `phase` and
+`satellite`. **Status.** Complete. Chapters 11 and 15 were written first, because they
+carried the risk.
 
 ## Part I — Newton
 
@@ -39,7 +39,7 @@ Appendix A are written; the rest are sketches. Written first because they carry 
    Euler–Lagrange equation; generalized coordinates; automatic derivatives of L.
 10. **Derivatives by Multivectors.** ∂/∂X; the handful of rules needed; checking them
     numerically; reading ∂L/∂Ṙ.
-11. **Lagrangians with Rotors** (written). L(R, Ω) with a rotor as the coordinate; varying a
+11. **Lagrangians with Rotors.** L(R, Ω) with a rotor as the coordinate; varying a
     rotor without leaving the rotors, δΩ = η̇ + η × Ω; Euler's equation in one line; the heavy
     top; a check of stationarity on a computed path; a variational integrator.
 12. **Symmetry and Conservation.** Noether's theorem with multivector parameters; momentum,
@@ -51,7 +51,7 @@ Appendix A are written; the rest are sketches. Written first because they carry 
 
 ## Part III — Hamilton
 
-15. **Phase Space Is a Plane** (written). x = q e₁ + p e₂ and ẋ = I ∇H; energy, area
+15. **Phase Space Is a Plane.** x = q e₁ + p e₂ and ẋ = I ∇H; energy, area
     (Liouville), Poisson bracket as ∇f ∧ ∇g; the pendulum's phase portrait; Euler's method
     creates area, leapfrog does not; what the metric of phase space is and is not.
 16. **Many Degrees of Freedom.** One plane per degree of freedom; the symplectic bivector J;
@@ -73,5 +73,5 @@ Appendix A are written; the rest are sketches. Written first because they carry 
 
 ## Appendices
 
-A Mechanics Formulas (written) · B Integrators at a Glance · C Calculus of Variations in Five
+A Mechanics Formulas · B Integrators at a Glance · C Calculus of Variations in Five
 Pages.
