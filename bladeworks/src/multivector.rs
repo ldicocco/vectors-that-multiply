@@ -3,13 +3,14 @@
 use std::fmt;
 use std::ops::{Add, AddAssign, Index, Mul, Neg, Sub};
 
-use crate::algebra::{Algebra, G2, G3, blade_name, blade_product, blades};
+use crate::algebra::{Algebra, G2, G3, blade_name, blades};
 use crate::approx::Approx;
 use crate::blade::Blade;
 use crate::display::write_terms;
 use crate::plane::{Bivector2, Even2, Vector2};
 use crate::scalar::Scalar;
 use crate::space::{Bivector3, Even3, Odd3, Trivector3, Vector3};
+use crate::table::blade_product;
 
 // ANCHOR: multivector
 /// An element of the geometric algebra `A`, with coefficients of type `T`.

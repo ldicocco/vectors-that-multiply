@@ -82,9 +82,9 @@ geometric algebra.
 subspaces, rigid motions, spheres and derivatives.
 
 > [!NOTE]
-> This edition is in progress. Chapters 17 to 23 are *sketches*: each has its opening, its
-> sections with the key formulas, the programs it will contain, and its open questions. The
-> first line of a sketch says that it is one.
+> This volume is complete in its first edition. Chapters of the later volumes that are not
+> written yet are *sketches*: their opening, their sections with the key formulas, and their
+> open questions. The first line of a sketch says that it is one.
 
 Read Parts I and II in order. If you are impatient to see the engine, you can read
 Chapters 10 to 13 right after Chapter 7. Volume 2 needs Parts I to III, and later chapters

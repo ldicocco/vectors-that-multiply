@@ -6,6 +6,9 @@ They are extras: every chapter can be understood without them.
 ```sh
 cd viewer
 cargo run --example rotor     # Volume 1, Chapter 8: what a rotor does to a vector
+cargo run --example screw     # Volume 1, Chapter 18: two poses, and the screw between them
+cargo run --example spheres   # Volume 1, Chapter 19: the circle in which two spheres meet
+cargo run --example satellite # Volume 1, Chapter 23: one pass over a river delta
 cargo run --example racket    # Volume 2, Chapter 11: the racket that flips
 ```
 

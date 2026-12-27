@@ -94,6 +94,18 @@ impl fmt::Display for Vector2 {
 }
 // ANCHOR_END: display
 
+impl From<[f64; 2]> for Vector2 {
+    fn from([x, y]: [f64; 2]) -> Self {
+        Self::new(x, y)
+    }
+}
+
+impl From<Vector2> for [f64; 2] {
+    fn from(vector: Vector2) -> Self {
+        [vector.x, vector.y]
+    }
+}
+
 impl Approx for Vector2 {
     fn deviation(&self, other: &Self) -> f64 {
         self.x.deviation(&other.x).max(self.y.deviation(&other.y))

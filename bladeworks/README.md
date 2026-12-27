@@ -1,7 +1,8 @@
 # bladeworks
 
 A geometric algebra library in Rust, built step by step in the book
-[*Vectors That Multiply*](../README.md). It has no dependencies.
+[*Vectors That Multiply*](https://github.com/ldicocco/vectors-that-multiply). It has no
+dependencies.
 
 It is written to be read: clarity comes before speed, and every module names the
 chapters that build it.
@@ -16,7 +17,13 @@ chapters that build it.
 | `subspace` | duality, meet and join, projection, reciprocal frames | Volume 1, Chapter 14 |
 | `linear` | linear maps of vectors, areas and volumes; principal axes | Volume 1, Chapter 15 |
 | `versor` | mirrors, exponentials and all the motions they make | Volume 1, Chapter 16 |
-| `dual` | dual numbers: exact derivatives | Volume 1, Chapter 20 |
+| `pga2` | points, lines and motions of the plane | Volume 1, Chapter 17 |
+| `pga3` | points, lines, planes and rigid motions of space | Volume 1, Chapter 18 |
+| `cga3` | spheres, circles, scalings and inversions | Volume 1, Chapter 19 |
+| `dual` | dual numbers: exact derivatives, roots | Volume 1, Chapter 20 |
+| `calculus` | curvature, and the vector derivative of fields | Volume 1, Chapter 21 |
+| `table` | the signs of all products, computed by the compiler | Volume 1, Chapter 22 |
+| `orbit` | orbits and attitudes of satellites | Volume 1, Chapter 23 |
 | `mechanics` | integrators, rigid bodies, phase space | Volume 2 |
 | `approx`, `random` | support for tests and examples | Volume 1, Chapter 2 |
 
@@ -29,5 +36,26 @@ let b = Vector2::new(1.0, 2.0);
 // The geometric product: a number (how parallel) plus an area (how perpendicular).
 assert_eq!((a * b).to_string(), "3 + 6 e12");
 ```
+
+## Conventions
+
+The literature does not agree on signs. This library uses the following ones everywhere:
+
+- `*` is the geometric product. The outer product is a method, `wedge`, because the operator
+  `^` binds more weakly than `+` in Rust.
+- A positive angle turns `e1` toward `e2`. The rotor for the angle θ in the unit plane `B` is
+  `e^(-θB/2)`, and it acts as `R x R̃`.
+- `second * first` is the motion that does `first`, then `second`.
+- `a × b = -I (a ∧ b)`, the usual right-handed cross product.
+- The dual is `A I⁻¹`. In the projective algebras, `wedge` intersects and `vee` joins.
+- Spacetime has the signature (+, -, -, -).
+
+Angles are in radians. An operation that can fail returns an `Option`.
+
+## Versions
+
+The version is 0.1: the interface may still change. The changes are listed in
+[CHANGELOG.md](https://github.com/ldicocco/vectors-that-multiply/blob/main/bladeworks/CHANGELOG.md).
+The oldest compiler that the library is tested with is named in `Cargo.toml`.
 
 Licensed under either the MIT license or the Apache License 2.0, at your option.

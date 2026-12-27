@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="238" viewBox="0 0 367 238" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polygon points="129.20,88.40 190.40,112.20 129.20,136.00" fill="#cbd5e1" fill-opacity="0.16" stroke="#cbd5e1" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="129.20,190.40 129.20,88.40" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="163.20,95.20 187.00,34.00 210.80,95.20" fill="#1d4ed8" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="265.20,95.20 163.20,95.20" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="27.20,190.40 51.00,129.20 74.80,190.40" fill="#cbd5e1" fill-opacity="0.16" stroke="#cbd5e1" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="129.20,190.40 27.20,190.40" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="129.20,190.40 260.28,98.64" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="265.20,95.20 254.83,97.82 259.19,104.05" fill="#475569"/>
+<polyline points="129.20,190.40 133.75,191.11 138.33,191.64 142.93,192.00 147.53,192.17 152.14,192.16 156.75,191.97 161.34,191.60 165.92,191.05 170.47,190.32 174.99,189.41 179.47,188.32 183.90,187.06 188.29,185.63 192.61,184.02 196.86,182.25 201.04,180.31 205.15,178.21 209.16,175.95 213.09,173.54 216.92,170.97 220.64,168.25 224.25,165.39 227.75,162.39 231.13,159.25 234.38,155.99 237.51,152.59 240.49,149.08 243.34,145.46 246.04,141.72 248.59,137.89 250.99,133.95 253.24,129.92 255.32,125.81 257.24,121.62 259.00,117.36 260.59,113.03 262.00,108.65 263.24,104.21 264.31,99.72 265.20,95.20" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="149.60,74.80 129.20,190.40" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="149.60,74.80 265.20,95.20" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="129.20,88.40 129.75,89.19 130.33,89.96 130.94,90.70 131.58,91.42 132.25,92.12 132.94,92.79 133.66,93.43 134.40,94.04 135.17,94.62 135.96,95.17 136.77,95.69 137.60,96.18 138.45,96.63 139.31,97.05 140.19,97.44 141.09,97.79 142.00,98.11 142.92,98.39 143.85,98.63 144.79,98.84 145.74,99.01 146.69,99.14 147.65,99.24 148.61,99.30 149.57,99.32 150.54,99.30 151.50,99.24 152.46,99.15 153.41,99.02 154.36,98.85 155.30,98.65 156.23,98.40 157.15,98.13 158.06,97.81 158.96,97.46 159.84,97.08 160.71,96.66 161.56,96.20 162.39,95.72 163.20,95.20" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="149.60,74.80 129.20,88.40" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="149.60,74.80 163.20,95.20" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="149.60" cy="74.80" r="3" fill="#15803d"/>
+<text x="142.80" y="58.90" text-anchor="middle" fill="#15803d">center</text>
+<text x="129.20" y="215.30" text-anchor="middle" fill="#475569">before</text>
+<text x="275.40" y="116.70" text-anchor="start" fill="#1d4ed8">after</text>
+</svg>

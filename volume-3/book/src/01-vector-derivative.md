@@ -88,5 +88,5 @@ numbers are exact from the start.
   worth its own type here, or are three passes clearer?
 - The overdot notation is standard but easy to misread. Try to get through this chapter with
   the product rule written out.
-- How much of this Volume 1, Chapter 21 has already said depends on how that chapter turns
-  out.
+- Volume 1, Chapter 21 has already introduced $\nabla$ with `calculus::vector_derivative`,
+  divergence, curl and the whirlpool. Start from there and do not repeat it.

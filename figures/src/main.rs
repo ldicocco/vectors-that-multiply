@@ -2,6 +2,8 @@
 //!
 //! Run with `cargo run` in `figures/`, or `python3 tools/build_book.py figures`.
 
+mod affine_figures;
+mod calculus_figures;
 mod canvas;
 mod geometry_figures;
 mod mechanics_figures;
@@ -42,6 +44,17 @@ const FIGURES: &[Figure] = &[
         geometry_figures::parallel_mirrors,
     ),
     (1, "ch16-corner", geometry_figures::corner),
+    (1, "ch17-cross-and-join", affine_figures::cross_and_join),
+    (1, "ch17-center", affine_figures::center),
+    (1, "ch17-bearings", affine_figures::bearings),
+    (1, "ch18-screw", affine_figures::screw),
+    (1, "ch19-paraboloid", affine_figures::paraboloid),
+    (1, "ch19-inversion", affine_figures::inversion),
+    (1, "ch20-differences", calculus_figures::differences),
+    (1, "ch21-track", calculus_figures::track),
+    (1, "ch21-fields", calculus_figures::fields),
+    (1, "ch23-orbit", calculus_figures::orbit),
+    (1, "ch23-ground-track", calculus_figures::ground_track),
     (2, "ch11-tennis-racket", mechanics_figures::tennis_racket),
     (2, "ch15-phase-portrait", mechanics_figures::phase_portrait),
     (2, "ch15-phase-areas", mechanics_figures::phase_areas),

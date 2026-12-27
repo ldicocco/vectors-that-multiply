@@ -77,7 +77,6 @@ The results must agree within the integrators' error.
 
 ## Open questions
 
-- This chapter depends on conventions that Volume 1, Chapter 18 has not fixed: planes as
-  vectors, which duality, the order of the six components. Do not draft formulas for the inertia
-  map before that.
+- Volume 1, Chapter 18 has fixed the conventions: planes are vectors, points are trivectors,
+  a screw is $\Theta = (\theta - dI)L$. Derive the inertia map from them.
 - An exponential integrator needs the exponential of a screw. Closed form or series?

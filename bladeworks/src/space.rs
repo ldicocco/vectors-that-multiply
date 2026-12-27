@@ -85,6 +85,18 @@ impl Vector3 {
     }
 }
 
+impl From<[f64; 3]> for Vector3 {
+    fn from([x, y, z]: [f64; 3]) -> Self {
+        Self::new(x, y, z)
+    }
+}
+
+impl From<Vector3> for [f64; 3] {
+    fn from(vector: Vector3) -> Self {
+        [vector.x, vector.y, vector.z]
+    }
+}
+
 // ANCHOR: wedge
 impl Vector3 {
     /// The outer product: the oriented area of the parallelogram on `self` and `rhs`.

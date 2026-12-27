@@ -1,0 +1,25 @@
+falling line      -4 e0 + e1 + e2
+crossing          6 e01 - 6 e02 + 3 e12
+at                Some([2.0, 2.0])
+(2, 2) directly   2 e01 - 2 e02 + e12
+
+parallel lines    -3 e01 - 3 e02, at None
+a direction       -e01 - e02
+
+p ∨ q             4 e0 - 4 e1 + 3 e2, size 5
+left              distance  3.80, foot [3.04, 2.72]
+right             distance -2.00, foot [3.40, 3.20]
+
+wall times line   0.707 + 1.414 e01 - 2.121 e02 + 0.707 e12
+
+turned            Some([8.00, 1.00])
+shifted           Some([11.00, 0.00])
+a line, turned    8.00 e0 - 1.00 e1
+
+both              0.707 - 3.536 e01 + 3.536 e02 - 0.707 e12
+one turn around   Some([5.00, 5.00])
+there and back    1.000
+back elsewhere    1.000 + 4.000 e02
+
+plate and weight  Some([3.75, 2.50])
+plate with hole   Some([3.40, 2.20])

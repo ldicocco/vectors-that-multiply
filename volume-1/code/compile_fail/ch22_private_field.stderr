@@ -1,0 +1,15 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+ --> compile_fail/ch22_private_field.rs:9:21
+  |
+9 |     let stretched = Rotor3(Even3::from(2.0));
+  |                     ^^^^^^
+  |
+  = note: a struct named `Rotor3` exists in another namespace
+note: constructor is not visible here due to private fields
+ --> src/space.rs:458:18
+  |
+  = note: private field
+help: you might have meant to use the `exp` associated function
+  |
+9 |     let stretched = Rotor3::exp(Even3::from(2.0));
+  |                           +++++

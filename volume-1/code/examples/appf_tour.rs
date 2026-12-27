@@ -3,7 +3,7 @@
 //!
 //! Run with: `cargo run --example appf_tour`
 
-use bladeworks::algebra::{G3, Sta};
+use bladeworks::algebra::{Cga3, G3, Pga3, Sta};
 use bladeworks::plane::{Even2, Rotor2, Vector2};
 use bladeworks::space::{Bivector3, Rotor3, Vector3};
 use bladeworks::{Dual, LinearMap, Multivector, Real, Versor};
@@ -64,5 +64,29 @@ fn main() -> Result<(), &'static str> {
     let motion = Versor::exp(floor * 0.5) * mirror;
     println!("motion      {:.3}", motion.apply(e1));
     // ANCHOR_END: geometry
+
+    // ANCHOR: places
+    type P = Multivector<Pga3>;
+    let [p, q, r] = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]].map(P::point);
+    let plane = p.vee(q).vee(r).normalized().ok_or("points on a line")?;
+    println!("\nplane       {plane:.3}");
+    println!(
+        "distance    {:.3}",
+        plane.vee(P::point([1.0, 1.0, 1.0])).scalar()
+    );
+    let lift = Versor::<Pga3>::translation([0.0, 0.0, 2.0]);
+    let turn = Versor::<Pga3>::rotation(p.vee(q), 1.0).ok_or("no axis")?;
+    println!("motor       {:.3}", lift * turn);
+    let balls = [0.0, 6.0].map(|x| Multivector::<Cga3>::sphere([x, 0.0, 0.0], 5.0));
+    let circle = balls[0].wedge(balls[1]);
+    println!(
+        "center      {}",
+        Vector3::from(circle.center().ok_or("no circle")?)
+    );
+    println!(
+        "radius²     {}",
+        circle.radius_squared().ok_or("no circle")?
+    );
+    // ANCHOR_END: places
     Ok(())
 }

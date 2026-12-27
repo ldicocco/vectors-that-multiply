@@ -124,6 +124,13 @@ impl<A: Algebra> From<Versor<A>> for LinearMap<A> {
 }
 // ANCHOR_END: from_map
 
+impl<A: Algebra> Versor<A> {
+    /// For modules of the library that have made sure themselves that it is a versor.
+    pub(crate) fn from_checked(element: Multivector<A>) -> Self {
+        Self(element)
+    }
+}
+
 impl<A: Algebra> From<Versor<A>> for Multivector<A> {
     fn from(versor: Versor<A>) -> Self {
         versor.0

@@ -20,7 +20,7 @@ hand-written types against it; Parts IV and V use the engine.
 rotation*: from Chapter 6 to spacetime in Volume 3. *Tests as proofs' little siblings*: laws
 are checked on random input, exactly where possible.
 
-Chapters 1–16 and the appendices are written; Chapters 17–23 are sketches.
+All chapters and appendices are written.
 
 ## Part I — The Plane
 
@@ -86,22 +86,33 @@ Chapters 1–16 and the appendices are written; Chapters 17–23 are sketches.
     *Physics:* moving clocks, reflectors on the Moon. *Code:* `versor`;
     `ch16_exponentials.rs`, `ch16_mirrors.rs`.
 17. **The Projective Plane** (`17-projective-plane.md`). `Pga2`: lines as vectors, points as
-    bivectors, intersection and join without special cases.
+    bivectors; crossing and joining without special cases; distances; every motion has a
+    center; centers of mass. *Physics:* surveying by bearings. *CS:* exact segment
+    intersection. *Code:* `pga2`; `ch17_points_and_lines.rs`, `ch17_survey.rs`.
 18. **Rigid Motions in Space** (`18-rigid-motions.md`). `Pga3`: planes, lines, points; motors;
-    screws; comparison with 4×4 matrices and dual quaternions.
+    screws and the theorem of Chasles; interpolation; comparison with matrices and dual
+    quaternions. *Code:* `pga3`; `ch18_screw.rs`, `ch18_formats.rs`; viewer `screw`.
 19. **Circles and Spheres** (`19-circles-spheres.md`). `Cga3`: distance as a dot product,
-    spheres as vectors, circles as intersections, inversion.
+    spheres as vectors, circles as intersections, scaling, inversion, precision. *Physics:*
+    image charges. *CS:* trilateration. *Code:* `cga3`; `ch19_trilateration.rs`,
+    `ch19_inversion.rs`; viewer `spheres`.
 
 ## Part V — Change
 
 20. **Dual Numbers and Derivatives** (`20-dual-numbers.md`). ε² = 0; forward-mode automatic
-    differentiation; `Real`; gradients. The module `dual` exists already.
-21. **Curves, Fields and a First Look at ∇** (`21-curves-and-fields.md`). Velocity and
-    curvature as bivectors; gradient, divergence and curl as one product.
-22. **Fast, Tested and Public** (`22-fast-and-public.md`). Measuring; constant tables;
-    documentation tests, versions, features; publishing a crate.
-23. **Capstone: A Satellite** (`23-capstone-satellite.md`). Orbit and attitude with one
-    algebra, headless and in the viewer.
+    differentiation; Newton's method; second derivatives; gradients. *Physics:* errors of
+    measurements, vibrating atoms. *Code:* `dual`; `ch20_derivatives.rs`,
+    `ch20_error_bars.rs`.
+21. **Curves, Fields and a First Look at ∇** (`21-curves-and-fields.md`). Curvature as a
+    bivector; two frames along a curve; gradient, divergence and curl as one product.
+    *Physics:* railway curves, whirlpools. *Code:* `calculus`; `ch21_track.rs`,
+    `ch21_frames.rs`, `ch21_whirlpool.rs`.
+22. **Fast, Tested and Public** (`22-fast-and-public.md`). Counting and timing; a table made by
+    the compiler; doc tests; what a public interface promises; a checklist before publishing.
+    *Code:* `table`; `ch22_measure.rs`; compile-fail `ch22_private_field.rs`.
+23. **Capstone: A Satellite** (`23-capstone-satellite.md`). Orbit, attitude, line of sight and
+    ground track of a satellite, checked in several independent ways. *Code:* `orbit`;
+    `ch23_satellite.rs`; viewer `satellite`.
 
 ## Appendices
 

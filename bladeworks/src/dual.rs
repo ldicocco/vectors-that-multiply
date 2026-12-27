@@ -3,42 +3,54 @@
 use std::fmt;
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub};
 
+use crate::display::write_terms;
 use crate::plane::Vector2;
 use crate::scalar::{Real, Scalar};
 
 // ANCHOR: dual
 /// A number `value + slope ε` with `ε² = 0`.
 ///
-/// A function computed with dual numbers carries its derivative along.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Dual {
+/// A function computed with dual numbers carries its derivative along:
+///
+/// ```
+/// use bladeworks::Dual;
+///
+/// let x = Dual::variable(3.0);
+/// let y = x * x;
+/// assert_eq!((y.value, y.slope), (9.0, 6.0));
+/// ```
+///
+/// Dual numbers are ordered by value first. If the values are equal, the slopes decide,
+/// as if `ε` were a positive number smaller than all others.
+#[derive(Clone, Copy, Debug, Default, PartialEq, PartialOrd)]
+pub struct Dual<T = f64> {
     /// The value of the function.
-    pub value: f64,
+    pub value: T,
     /// The value of its derivative.
-    pub slope: f64,
+    pub slope: T,
 }
 
-impl Dual {
+impl<T: Real> Dual<T> {
     /// The variable itself: its derivative is 1.
-    pub const fn variable(value: f64) -> Self {
-        Self { value, slope: 1.0 }
+    pub const fn variable(value: T) -> Self {
+        Self {
+            value,
+            slope: T::ONE,
+        }
     }
 
     /// A constant: its derivative is 0.
-    pub const fn constant(value: f64) -> Self {
-        Self { value, slope: 0.0 }
-    }
-
-    /// The chain rule: a function's value here, and its derivative here.
-    fn chain(self, value: f64, derivative: f64) -> Self {
+    pub const fn constant(value: T) -> Self {
         Self {
             value,
-            slope: derivative * self.slope,
+            slope: T::ZERO,
         }
     }
 }
+// ANCHOR_END: dual
 
-impl Mul for Dual {
+// ANCHOR: product
+impl<T: Real> Mul for Dual<T> {
     type Output = Self;
 
     fn mul(self, rhs: Self) -> Self {
@@ -48,22 +60,15 @@ impl Mul for Dual {
         }
     }
 }
-// ANCHOR_END: dual
+// ANCHOR_END: product
 
-impl From<f64> for Dual {
+impl<T: Real> From<f64> for Dual<T> {
     fn from(value: f64) -> Self {
-        Self::constant(value)
+        Self::constant(T::from(value))
     }
 }
 
-/// Dual numbers compare by value.
-impl PartialOrd for Dual {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.value.partial_cmp(&other.value)
-    }
-}
-
-impl Add for Dual {
+impl<T: Real> Add for Dual<T> {
     type Output = Self;
 
     fn add(self, rhs: Self) -> Self {
@@ -74,13 +79,13 @@ impl Add for Dual {
     }
 }
 
-impl AddAssign for Dual {
+impl<T: Real> AddAssign for Dual<T> {
     fn add_assign(&mut self, rhs: Self) {
         *self = *self + rhs;
     }
 }
 
-impl Neg for Dual {
+impl<T: Real> Neg for Dual<T> {
     type Output = Self;
 
     fn neg(self) -> Self {
@@ -91,7 +96,7 @@ impl Neg for Dual {
     }
 }
 
-impl Sub for Dual {
+impl<T: Real> Sub for Dual<T> {
     type Output = Self;
 
     fn sub(self, rhs: Self) -> Self {
@@ -99,30 +104,30 @@ impl Sub for Dual {
     }
 }
 
-impl Div for Dual {
+// ANCHOR: chain
+impl<T: Real> Dual<T> {
+    /// The chain rule: the outer function's value here, and its derivative here.
+    fn chain(self, value: T, derivative: T) -> Self {
+        Self {
+            value,
+            slope: derivative * self.slope,
+        }
+    }
+}
+
+impl<T: Real> Div for Dual<T> {
     type Output = Self;
 
     fn div(self, rhs: Self) -> Self {
-        self * rhs.chain(1.0 / rhs.value, -1.0 / (rhs.value * rhs.value))
+        let inverse = T::ONE / rhs.value;
+        self * rhs.chain(inverse, -inverse * inverse)
     }
 }
 
-impl fmt::Display for Dual {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({} + {} ε)", self.value, self.slope)
-    }
-}
-
-impl Scalar for Dual {
-    const ZERO: Self = Self::constant(0.0);
-    const ONE: Self = Self::constant(1.0);
-}
-
-// ANCHOR: real
-impl Real for Dual {
+impl<T: Real> Real for Dual<T> {
     fn sqrt(self) -> Self {
         let root = self.value.sqrt();
-        self.chain(root, 0.5 / root)
+        self.chain(root, T::from(0.5) / root)
     }
 
     fn exp(self) -> Self {
@@ -131,7 +136,7 @@ impl Real for Dual {
     }
 
     fn ln(self) -> Self {
-        self.chain(self.value.ln(), 1.0 / self.value)
+        self.chain(self.value.ln(), T::ONE / self.value)
     }
 
     fn sin(self) -> Self {
@@ -142,7 +147,40 @@ impl Real for Dual {
         self.chain(self.value.cos(), -self.value.sin())
     }
 }
-// ANCHOR_END: real
+// ANCHOR_END: chain
+
+impl<T: Real> Scalar for Dual<T> {
+    const ZERO: Self = Self::constant(T::ZERO);
+    const ONE: Self = Self::constant(T::ONE);
+}
+
+/// `(3 + 2 ε)`, or only `3` if the slope is zero.
+impl<T: Real> fmt::Display for Dual<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.slope == T::ZERO {
+            return fmt::Display::fmt(&self.value, f);
+        }
+        f.write_str("(")?;
+        write_terms(f, [(self.value, ""), (self.slope, "ε")])?;
+        f.write_str(")")
+    }
+}
+
+// ANCHOR: derivative
+/// The derivative of a function at `x`.
+///
+/// The number type of `x` is free, so the derivative of a derivative works as well:
+///
+/// ```
+/// use bladeworks::dual::derivative;
+///
+/// // The second derivative of x³ is 6x.
+/// assert_eq!(derivative(|x| derivative(|y| y * y * y, x), 2.0), 12.0);
+/// ```
+pub fn derivative<T: Real>(f: impl Fn(Dual<T>) -> Dual<T>, x: T) -> T {
+    f(Dual::variable(x)).slope
+}
+// ANCHOR_END: derivative
 
 // ANCHOR: gradient
 /// The gradient of a function of the plane: the vector of its slopes along `e1`, `e2`.
@@ -155,10 +193,34 @@ pub fn gradient(f: impl Fn(Dual, Dual) -> Dual, at: Vector2) -> Vector2 {
 }
 // ANCHOR_END: gradient
 
+// ANCHOR: newton
+/// A root of `f` near `start`, by Newton's method.
+///
+/// `None` if the steps do not settle within 50 rounds.
+pub fn find_root(f: impl Fn(Dual) -> Dual, start: f64) -> Option<f64> {
+    let mut x = start;
+    for _ in 0..50 {
+        let y = f(Dual::variable(x));
+        // Follow the tangent down to zero.
+        let step = y.value / y.slope;
+        x -= step;
+        // Each step squares the error, so after a tiny one there is nothing left to do.
+        if step.abs() <= 1e-9 * x.abs().max(1.0) {
+            return Some(x);
+        }
+    }
+    None
+}
+// ANCHOR_END: newton
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::assert_close;
+    use crate::algebra;
+    use crate::blade::Blade;
+    use crate::multivector::Multivector;
+    use crate::random::Random;
+    use crate::{Approx, assert_close};
 
     /// Compares the slope with a central difference.
     fn check(f: impl Fn(Dual) -> Dual, x: f64) {
@@ -177,6 +239,76 @@ mod tests {
             check(|x| (x * x + Dual::ONE).sqrt().ln(), x);
             check(|x| x.cos() / x, x);
         }
+    }
+
+    // ANCHOR: same_algebra
+    algebra! {
+        /// One basis vector, with the square 0.
+        Tiny: [eps = 0]
+    }
+
+    #[test]
+    fn dual_numbers_are_a_geometric_algebra() {
+        let pair = |x: Dual| {
+            let terms = [(Blade::SCALAR, x.value), (Blade::vector(0), x.slope)];
+            terms.into_iter().collect::<Multivector<Tiny>>()
+        };
+        let mut random = Random::new(61);
+        for _ in 0..100 {
+            let [a, b] = std::array::from_fn(|_| Dual {
+                value: random.between(-1.0, 1.0),
+                slope: random.between(-1.0, 1.0),
+            });
+            assert_eq!(pair(a + b), pair(a) + pair(b));
+            assert_close!(pair(a * b), pair(a) * pair(b));
+        }
+    }
+    // ANCHOR_END: same_algebra
+
+    #[test]
+    fn nested_dual_numbers_give_second_derivatives() {
+        let second = |x| derivative(|x| derivative(|x| x.sin() / x, x), x);
+        for x in [0.4_f64, 1.0, 2.5] {
+            // (sin x / x)'' = -sin x / x - 2 cos x / x² + 2 sin x / x³
+            let expected =
+                -x.sin() / x - 2.0 * x.cos() / (x * x) + 2.0 * x.sin() / (x * x * x);
+            assert_close!(second(x), expected);
+        }
+        let root = derivative(|x| derivative(|x| (x * x).sqrt().exp().ln(), x), 3.0);
+        assert!(root.is_close(&0.0));
+    }
+
+    #[test]
+    fn the_order_treats_epsilon_as_a_tiny_positive_number() {
+        let [zero, tiny, one] = [
+            Dual::ZERO,
+            Dual {
+                value: 0.0,
+                slope: 1.0,
+            },
+            Dual::ONE,
+        ];
+        assert!(zero < tiny && tiny < one && -tiny < zero);
+        assert!(tiny < Dual::from(1e-300));
+    }
+
+    #[test]
+    fn newton_finds_roots() {
+        let root = find_root(|x| x * x - Dual::from(2.0), 1.0);
+        assert_close!(root, Some(2.0_f64.sqrt()));
+        assert_close!(find_root(Dual::sin, 3.0), Some(std::f64::consts::PI));
+        // x² + 1 has no root, and the steps never settle.
+        assert_eq!(find_root(|x| x * x + Dual::ONE, 0.5), None);
+    }
+
+    #[test]
+    fn text_shows_a_slope_only_if_there_is_one() {
+        assert_eq!(Dual::constant(3.0).to_string(), "3");
+        assert_eq!(format!("{:.2}", Dual::variable(-0.5)), "(-0.50 + 1.00 ε)");
+        let e12 = Multivector::<algebra::G2, Dual>::basis(0)
+            * Multivector::basis(1)
+            * Dual::variable(2.0);
+        assert_eq!(e12.to_string(), "(2 + ε) e12");
     }
 
     #[test]

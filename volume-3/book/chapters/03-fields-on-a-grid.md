@@ -26,9 +26,9 @@ boundary is empty" makes $\nabla \wedge \nabla = 0$ exact, up to nothing but rou
 ## Points, edges, faces, cells
 
 A grid cell with its parts, one picture. An index scheme for the edges in each direction, in
-Rust: one array per blade of the algebra, addressed by the bit pattern of Volume 1, Chapter
-10. A face is the blade $\mathbf{e} _{12}$ at a point; its boundary edges are the two blades
-    with one bit removed. The bookkeeping of signs is the reordering sign we already have.
+Rust: one array per blade of the algebra, addressed by the bit pattern of Volume 1,
+Chapter 10. A face is the blade $\mathbf{e} _{12}$ at a point; its boundary edges are the two blades
+with one bit removed. The bookkeeping of signs is the reordering sign we already have.
 
 ## The difference that is exactly zero
 

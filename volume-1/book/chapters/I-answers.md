@@ -272,3 +272,147 @@ $8 \cdot 10^{11}$, and an `f64` keeps only 16 of its digits. With halving, the e
 $3 \cdot 10^{-15}$.
 
 **5.** By $2\delta$.
+
+## Chapter 17
+
+**1.** With $x + 2y - 7 = 0$ and $3x - y = 0$, the product is
+$-7\thinspace \mathbf{e} _{12} - 7\thinspace \mathbf{e} _{20} - 21\thinspace \mathbf{e} _{01}$. Divided by the weight
+$-7$, this is the point $(1, 3)$.
+
+**2.** The median through $A$ is $A \vee (B + C)$. Since $A \vee A = 0$, the point
+$A + B + C$ lies on it, and by symmetry on the other two. It is the center of mass of the
+corners.
+
+**3.** The product $(-Q)(-P) = QP$ is a translation by twice the vector from $P$ to $Q$.
+With $P = (1, 0)$ and $Q = (3, 1)$ the origin moves to $(4, 2)$.
+
+**4.** The edge had the direction $\mathbf{e}_1$ and now has the direction $\mathbf{e}_2$,
+so the angle is 90°. The versor is the translation by $(30, 10)$ times the quarter turn
+around the origin, and its bivector part is the point $(10, 20)$.
+
+**5.** The point lies inside if $(P_i \vee P _{i+1}) \vee X$ is positive for every edge.
+
+**6.** You see that something is wrong, but not what. With a fourth station, there are four
+groups of three. The one without the wrong bearing has a small triangle.
+
+## Chapter 18
+
+**1.** $\mathbf{e} _{13} + 2\thinspace \mathbf{e} _{01} - \mathbf{e} _{03}$. The line has the direction
+$-\mathbf{e}_2$, and its nearest point to the origin is $(1, 0, 2)$.
+
+**2.** Moving $\mathbf{e}_1$ through the four factors of $I$ needs three exchanges with
+other vectors, which changes the sign. A bivector needs six. $I^2 = 0$, because it contains
+$\mathbf{e}_0$ twice.
+
+**3.** For a unit line and a point, the size of the plane $L \vee P$ is the distance. For
+two parallel lines, take any point of the first one.
+
+**4.** `angle` is $2\frac13$ turns, 840°, and `slide` is 7. From the motor, `Screw::of`
+finds 120° and the same slide, because the motor knows only the result.
+
+**5.** Parallel axes at the distance $a$: a translation by $2a$. Axes that cross at a right
+angle: a half turn around the third perpendicular direction. Axes that pass each other at a
+right angle: the same half turn, with a slide by $2a$.
+
+**6.** Dividing by the norm repairs the coefficient of 1 in $M\widetilde{M}$, but not the
+one of $I$. The points do not notice, because $I$ anticommutes with them and the error
+cancels in the sandwich. Lines commute with $I$, so there it adds up: the result has
+$L \wedge L \neq 0$ and is no longer a line. A test that only moves points would not find
+this mistake.
+
+## Chapter 19
+
+**1.**
+$\mathbf{n}_o \wedge \mathbf{n} _\infty = \frac12(\mathbf{e}_5 - \mathbf{e}_4) \wedge (\mathbf{e}_4 + \mathbf{e}_5) = -\mathbf{e} _{45}$.
+
+**2.** $r^2 = 3^2 - 1 = 8$. The inversion maps this sphere to itself. Points outside the
+unit sphere and points inside are exchanged along it.
+
+**3.** The distance $a$ becomes $r_1^2/a$ and then $a\thinspace r_2^2/r_1^2$, so the factor is
+$(r_2/r_1)^2$.
+
+**4.** With 10,000 there is no result at all: `points` returns `None`, because rounding
+errors have changed the sign of the square. After a shift by $-10000$ and back, the answer
+is exact.
+
+**5.** The image lies outside at the distance $r^2/a$, with the charge $-q\thinspace r/a$, which is
+larger than $q$. The charge is pulled toward the nearest point of the wall.
+
+**6.** For points on a line, `radius_squared` and `center` return `None`, because a line is
+a circle through infinity.
+
+## Chapter 20
+
+**1.** $(2 + \varepsilon)(2 - \varepsilon) = 4$, so the quotient is
+$\frac12 - \frac14\varepsilon$, and $-1/x^2 = -\frac14$ at 2.
+
+**2.** Yes, up to rounding.
+
+**3.** At $x = -0.2153$ and $x = 1.5486$. The second derivative $6x - 4$ is $-5.29$ and
+$5.29$, so the first one is a maximum.
+
+**4.** The slope is $-25$ at 60 mm, $-1$ at 100 mm and $-0.0028$ at 1 m. If a near object
+moves by a millimeter, its image moves by 25 mm. For distant objects, the image hardly
+moves.
+
+**5.** $-1$, $1$ and `NaN`. At zero, the slope of the root is infinite and the slope of
+$x^2$ is zero.
+
+**6.** The origin has the velocity $(4, -4)$. Only the center $(4, 4)$ stands still.
+
+## Chapter 21
+
+**1.** With $\mathbf{v} = \mathbf{e}_1$ and $\mathbf{a} = 2\thinspace \mathbf{e}_2$, the curvature is
+$2\thinspace \mathbf{e} _{12}$. The best circle has the radius $\frac12$ and its center at
+$(0, \frac12)$.
+
+**2.** $b^2/a$ at the end of the long axis, and $a^2/b$ at the end of the short one.
+
+**3.** For a flat helix, the frame behaves as on a circle, and nothing is twisted. For a
+steep one, the twist is a full turn: the rail goes almost straight up, the frame stays as it
+is, and $\mathbf{N}$ turns around once with the staircase.
+
+**4.** $0$ and $2\thinspace \mathbf{e} _{12}$. The first field is the stream against a wall.
+
+**5.** The distance grows fastest outward, by 1 per unit. For $1/|\mathbf{x}|$ the chain
+rule gives $-\mathbf{x}/|\mathbf{x}|^3$.
+
+**6.** It remains $2\pi$. The difference between two paths is the rotation in the area
+between them, and there it is zero.
+
+## Chapter 22
+
+**2.** Two 3×4 matrices need 36 multiplications and 27 additions. Two motors need 48
+multiplications and 40 additions, if the 16 products with $\mathbf{e}_0^2$ are left out.
+
+**3.** No, it is symmetric only up to signs. In `G3` the sign changes for two different
+basis vectors, for two different planes, and for a vector with a plane that contains it. The
+scalar and $I$ commute with everything, and a vector commutes with the plane perpendicular
+to it.
+
+**4.** The result is `None`. It is a good example, because this is what a user has to know
+and would not expect.
+
+**5.** The second and the third. `Vector3` with a private field can no longer be written as
+`Vector3 { x, y, z }`. The order in `Rotor3` is invisible from outside, and a method with a
+default does not disturb existing implementations.
+
+## Chapter 23
+
+**1.** $r = \sqrt[3]{\mu\thinspace (T/2\pi)^2} = 42164$ km, which is 35,793 km above the ground.
+
+**2.** The triangle has the base $ae$ and the height $b\sin E$. So the area from the focus
+is $\frac12 ab\thinspace (E - e\sin E)$, and it grows evenly from 0 to $\pi ab$.
+
+**3.** 36 of the 92.4 minutes.
+
+**4.** 14 km for a target directly below. At 420 s the strip is 51 km wide across the line
+of sight, but on the ground it is about 300 km long in the direction in which the camera
+looks, because the line of sight is so flat.
+
+**5.** In the frame of the camera, the delta is at $(434.8, 0, 0)$ km at 600 s. The second
+and third coordinates are zero, since the camera looks along $\mathbf{e}_1$.
+
+**6.** The angle is about 40°, so it takes 20 seconds. Meanwhile the satellite flies on by
+150 km, and a better program would aim at the attitude that is needed after these 20
+seconds.

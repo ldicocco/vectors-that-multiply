@@ -52,6 +52,15 @@ pub trait Draw {
     /// A disc with the bivector's plane and size; arrowheads show its sense of turning.
     fn bivector(&mut self, bivector: Bivector3, color: Color);
 
+    /// A circle around any center, in a plane whose size does not matter.
+    fn circle_in(
+        &mut self,
+        center: Vector3,
+        plane: Bivector3,
+        radius: f64,
+        color: Color,
+    );
+
     /// A line through all the points.
     fn path(&mut self, points: impl IntoIterator<Item = Vector3>, color: Color);
 
@@ -85,6 +94,21 @@ impl Draw for Gizmos<'_, '_> {
             self.path([at(turn(i), radius * 0.93), tip], color);
             self.path([at(turn(i), radius * 1.07), tip], color);
         }
+    }
+
+    fn circle_in(
+        &mut self,
+        center: Vector3,
+        plane: Bivector3,
+        radius: f64,
+        color: Color,
+    ) {
+        let Some([u, v]) = frame(plane) else {
+            return;
+        };
+        let angles = (0..=96).map(|i| TAU * f64::from(i) / 96.0);
+        let point = |angle: f64| center + (u * angle.cos() + v * angle.sin()) * radius;
+        self.path(angles.map(point), color);
     }
 
     fn path(&mut self, points: impl IntoIterator<Item = Vector3>, color: Color) {

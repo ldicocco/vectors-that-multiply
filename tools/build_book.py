@@ -17,6 +17,7 @@ Markdown sources live in volume-N/book/src and use mdBook-style includes:
     {{#include ../../code/examples/ch05_x.rs:anchor}}
     {{#include ../../../bladeworks/src/plane.rs:anchor}}
     {{#include ../../code/output/ch05_x.txt}}
+    {{#include ../../code/output/ch05_x.txt:3:8}}   (`:3` is line 3 alone, `:3:` the rest)
 Anchors are delimited by `// ANCHOR: name` and `// ANCHOR_END: name` lines.
 
 A chapter whose source starts with the marker `> **Sketch.**` (in its first callout) is a
@@ -133,13 +134,14 @@ def extract(path: Path, selector: str | None) -> str:
     lines = path.read_text().splitlines()
     if selector is None:
         body = lines
-    elif re.fullmatch(r"\d*:\d*", selector):
-        a, b = selector.split(":")
-        start = int(a) - 1 if a else 0
-        end = int(b) if b else len(lines)
-        body = lines[start:end]
-    elif re.fullmatch(r"\d+", selector):
-        body = lines[int(selector) - 1:]
+    elif re.fullmatch(r"\d+|\d*:\d*", selector):
+        # As in mdBook: `7` is line 7 alone, `7:` everything from there on.
+        a, colon, b = selector.partition(":")
+        first = int(a) if a else 1
+        last = int(b) if b else len(lines) if colon else first
+        if not 1 <= first <= last <= len(lines):
+            raise IncludeError(f"lines {selector} are not in {path} ({len(lines)} lines)")
+        body = lines[first - 1:last]
     else:
         body, inside, found = [], False, False
         for ln in lines:
@@ -243,6 +245,7 @@ def check_file(vol: Volume, md: Path) -> list[str]:
     for m in re.finditer(r'"\$[^$\n]{1,40}', prose):
         errors.append(f"{name}: GitHub shows no formula right after a quotation mark: {m[0]!r}")
     errors += [f"{name}: {p}" for p in math_line_problems(prose)]
+    errors += [f"{name}: {p}" for p in broken_line_problems(prose)]
     errors += [f"{name}: {p}" for p in reference_problems(vol, prose)]
     # Unbalanced fences
     fences = sum(1 for ln in text.splitlines() if FENCE_RE.match(ln))
@@ -264,6 +267,19 @@ def math_line_problems(prose: str) -> list[str]:
             inside = not inside
         elif inside and re.match(r"[-+*]\s|\d+[.)]\s|[>#]|[-=]+$", text):
             problems.append(f"display math line starts like a list or heading: {text[:60]!r}")
+    return problems
+
+
+def broken_line_problems(prose: str) -> list[str]:
+    """Lines inside a paragraph that begin like a list, because the text was wrapped there."""
+    problems, in_text = [], False
+    for line in prose.splitlines():
+        text = re.sub(r"^> ?", "", line)
+        item = re.match(r"\s*([-+*]|\d+[.)])\s", text)
+        if in_text and item and not text.startswith("  "):
+            problems.append(f"a wrapped line starts like a list: {text[:60]!r}")
+        # Lines that continue a list item are indented, so a new item may follow them.
+        in_text = bool(text.strip()) and not item and not text.startswith((" ", "#", "$$"))
     return problems
 
 

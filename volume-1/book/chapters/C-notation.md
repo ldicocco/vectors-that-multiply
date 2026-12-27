@@ -30,6 +30,11 @@ this course, the reasons for them, and how to translate.
 | $M \vee N$ | meet, read "vee" | 14 | `m.vee(n)` |
 | $F$, $\overline{F}$ | a linear map and its adjoint | 15 | `LinearMap`, `f.adjoint()` |
 | $V$ | a versor | 16 | `Versor<A>` |
+| $\ell$, $\pi$, $L$, $P$ | a line of the plane, a plane, a line of space, a point | 17, 18 | `Multivector::<Pga3>::plane`, … |
+| $\mathbf{n}_o$, $\mathbf{n} _\infty$ | the origin and infinity in `Cga3` | 19 | `origin()`, `infinity()` |
+| $X$, $S$ | a point and a sphere in `Cga3` | 19 | `point(x)`, `sphere(c, r)` |
+| $\varepsilon$ | the unit of the dual numbers, $\varepsilon^2 = 0$ | 20 | `Dual` |
+| $\nabla$ | the vector derivative | 21 | `vector_derivative` |
 | $\mathcal{G}(p,q,r)$ | algebra with $p$, $q$, $r$ basis vectors of square $1$, $-1$, $0$ | 11 | `G3`, `Sta`, … |
 
 $|\mathbf{a}|$ is a length, $|B|$ the size of an area.
@@ -63,8 +68,20 @@ so that it works with whole numbers.
 
 **Spacetime.** Time has the square $1$ and space $-1$.
 
-**Points on circles and spheres** (planned in Chapter 19). Points are vectors with the
-square zero, scaled so that $X \cdot Y = -\frac12 d^2$, where $d$ is the distance.
+**Projective geometry.** Lines of the plane and planes of space are vectors, because mirrors
+are vectors. Points have the highest grade but one. Many books on computer vision do it the
+other way around, with points as vectors. What is $\wedge$ here is $\vee$ there. The line
+$P \vee Q$ runs from $P$ to $Q$, and the distance of a point from it is positive on the
+left.
+
+**Screws.** The generator is $(\theta - dI)L$. A positive $d$ goes forward like a
+right-handed screw. Other books have other signs of $I$, or other factors.
+
+**Points on circles and spheres.** Points are vectors with the square zero, scaled so that
+$X \cdot Y = -\frac12 d^2$, where $d$ is the distance. This requires
+$\mathbf{n}_o \cdot \mathbf{n} _\infty = -1$. A common alternative defines both null vectors
+without the factor $\frac12$. Spheres are vectors, positive inside; books that build a
+sphere from four points have its dual.
 
 ## From vector algebra
 
@@ -92,6 +109,8 @@ square zero, scaled so that $X \cdot Y = -\frac12 d^2$, where $d$ is the distanc
 | Pauli matrices $\sigma_1, \sigma_2, \sigma_3$ | $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ |
 | $i$ (in products of Pauli matrices) | $I = \mathbf{e} _{123}$ |
 
+| dual quaternion | an even element of `Pga3`, with $I$ in place of the dual unit |
+
 ## From linear algebra
 
 | There | Here |
@@ -104,6 +123,9 @@ square zero, scaled so that $X \cdot Y = -\frac12 d^2$, where $d$ is the distanc
 | orthogonal matrix | versor |
 | inverse transpose, for normals | not needed: map the plane, then take the dual |
 | rotation matrix | rotor; the columns are $R\thinspace \mathbf{e}_k\widetilde{R}$ |
+| 4×4 matrix of a rigid motion | motor |
+| homogeneous coordinates $(x, y, 1)$ | the coefficients of a point in `Pga2` |
+| gradient, divergence, curl | $\nabla f$, $\nabla \cdot F$, $-I(\nabla \wedge F)$ |
 | skew-symmetric 3×3 matrix | bivector |
 | $\mathbf{a}\mathbf{b}^{\mathsf T}$, a matrix | *not* $\mathbf{a}\mathbf{b}$: the notation is alike, the objects are different |
 

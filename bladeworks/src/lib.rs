@@ -3,16 +3,22 @@
 pub mod algebra;
 pub mod approx;
 pub mod blade;
+pub mod calculus;
+pub mod cga3;
 mod display;
 pub mod dual;
 pub mod linear;
 pub mod mechanics;
 pub mod multivector;
+pub mod orbit;
+pub mod pga2;
+pub mod pga3;
 pub mod plane;
 pub mod random;
 pub mod scalar;
 pub mod space;
 pub mod subspace;
+pub mod table;
 pub mod versor;
 
 pub use algebra::Algebra;

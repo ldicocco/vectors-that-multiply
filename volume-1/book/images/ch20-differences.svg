@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="529" height="256" viewBox="0 0 529 256" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="84.00,214.20 84.00,14.40" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="84.00,8.40 80.20,18.40 87.80,18.40" fill="#cbd5e1"/>
+<polyline points="84.00,214.20 481.20,214.20" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="487.20,214.20 477.20,210.40 477.20,218.00" fill="#cbd5e1"/>
+<polyline points="80.64,172.20 474.60,172.20" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="75.60" y="176.70" text-anchor="end" fill="#475569">10⁻¹²</text>
+<polyline points="80.64,130.20 474.60,130.20" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="75.60" y="134.70" text-anchor="end" fill="#475569">10⁻⁹</text>
+<polyline points="80.64,88.20 474.60,88.20" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="75.60" y="92.70" text-anchor="end" fill="#475569">10⁻⁶</text>
+<polyline points="80.64,46.20 474.60,46.20" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="75.60" y="50.70" text-anchor="end" fill="#475569">10⁻³</text>
+<text x="151.20" y="233.40" text-anchor="middle" fill="#475569">10⁻²</text>
+<text x="252.00" y="233.40" text-anchor="middle" fill="#475569">10⁻⁵</text>
+<text x="352.80" y="233.40" text-anchor="middle" fill="#475569">10⁻⁸</text>
+<text x="453.60" y="233.40" text-anchor="middle" fill="#475569">10⁻¹¹</text>
+<text x="491.40" y="218.70" text-anchor="start" fill="#475569">step</text>
+<text x="84.00" y="12.90" text-anchor="end" fill="#475569">error</text>
+<polyline points="117.60,33.24 151.20,47.00 184.80,60.98 218.40,74.98 252.00,88.98 285.60,102.98 319.20,116.86 352.80,132.92 386.40,114.49 420.00,104.48 453.60,97.72" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="117.60,52.01 151.20,80.02 184.80,108.02 218.40,136.02 252.00,162.92 285.60,156.64 319.20,145.24 352.80,132.92 386.40,114.49 420.00,104.37 453.60,97.72" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="84.00,214.20 474.60,214.20" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="197.40" y="54.90" text-anchor="start" fill="#1d4ed8">one-sided</text>
+<text x="126.00" y="162.00" text-anchor="start" fill="#c2410c">two-sided</text>
+<text x="273.00" y="206.94" text-anchor="middle" fill="#15803d">dual numbers</text>
+</svg>

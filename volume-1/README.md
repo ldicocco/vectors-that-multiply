@@ -8,7 +8,7 @@ Part III builds a general engine that multiplies in every geometric algebra. Par
 for geometry: subspaces, linear maps, points and lines, rigid motions, spheres. Part V adds
 derivatives and ends with a satellite.
 
-**Status:** Chapters 1–16 and the appendices are written; Chapters 17–23 are sketches.
+**Status:** complete, first edition.
 
 The examples are in [`code/`](code/); run them from there, for example
 `cargo run --example ch04_products`. The library is in [`bladeworks/`](../bladeworks/).
@@ -54,18 +54,18 @@ The examples are in [`code/`](code/); run them from there, for example
 | 14 | [Subspaces: Duality, Meet and Join](book/chapters/14-subspaces.md) |
 | 15 | [Linear Maps](book/chapters/15-linear-maps.md) |
 | 16 | [Versors: One Formula for Every Motion](book/chapters/16-versors.md) |
-| 17 | [The Projective Plane: Points and Lines](book/chapters/17-projective-plane.md) *(sketch)* |
-| 18 | [Rigid Motions in Space](book/chapters/18-rigid-motions.md) *(sketch)* |
-| 19 | [Circles and Spheres](book/chapters/19-circles-spheres.md) *(sketch)* |
+| 17 | [The Projective Plane: Points and Lines](book/chapters/17-projective-plane.md) |
+| 18 | [Rigid Motions in Space](book/chapters/18-rigid-motions.md) |
+| 19 | [Circles and Spheres](book/chapters/19-circles-spheres.md) |
 
 **Part V — Change**
 
 | | Chapter |
 |---|---|
-| 20 | [Dual Numbers and Derivatives](book/chapters/20-dual-numbers.md) *(sketch)* |
-| 21 | [Curves, Fields and a First Look at ∇](book/chapters/21-curves-and-fields.md) *(sketch)* |
-| 22 | [Fast, Tested and Public](book/chapters/22-fast-and-public.md) *(sketch)* |
-| 23 | [Capstone: A Satellite](book/chapters/23-capstone-satellite.md) *(sketch)* |
+| 20 | [Dual Numbers and Derivatives](book/chapters/20-dual-numbers.md) |
+| 21 | [Curves, Fields and a First Look at ∇](book/chapters/21-curves-and-fields.md) |
+| 22 | [Fast, Tested and Public](book/chapters/22-fast-and-public.md) |
+| 23 | [Capstone: A Satellite](book/chapters/23-capstone-satellite.md) |
 
 **Appendices**
 

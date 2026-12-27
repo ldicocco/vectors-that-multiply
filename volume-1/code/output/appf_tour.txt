@@ -26,3 +26,9 @@ meet        e2
 shadow      e1
 volumes     grow by 8
 motion      -0.878 e1 - 0.479 e2
+
+plane       -0.577 e0 + 0.577 e1 + 0.577 e2 + 0.577 e3
+distance    1.155
+motor       0.878 + 0.339 e01 + 0.339 e02 - 1.217 e03 + 0.339 e13 + 0.339 e23
+center      3 e1
+radius²     16

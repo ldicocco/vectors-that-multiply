@@ -70,4 +70,5 @@ the end of Chapters 2, 3 and 4.
   machine named?
 - Which outside library, if any, joins the comparison? It must be maintained and easy to
   build (Appendix A).
-- How much of this overlaps with Volume 1, Chapter 22, which also introduces constant tables?
+- Volume 1, Chapter 22 has already replaced the swap counting by a constant table (module
+  `table`) and measured the gain. Start from there, with its numbers as the baseline.

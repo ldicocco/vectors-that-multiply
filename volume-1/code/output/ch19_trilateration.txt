@@ -1,0 +1,28 @@
+X·X = 0, X·Y = -12.5
+distance 5
+X·S at y = 2: 4.5
+X·S at y = 5: 0
+X·S at y = 7: -8
+
+second ball   radius²   center
+radius 5         9.00   4.00 e1
+radius 3         0.00   5.00 e1
+radius 2        -3.22   5.31 e1
+
+either 6.321 e1 + 6.076 e2 + 5.809 e3
+or     6.000 e1 + 8.000 e2 + 1.000 e3
+
+third distance   radius²   place
+5.0                6.733   6.00 e1 + 8.00 e2 + 1.00 e3
+4.9                6.136   6.00 e1 + 8.00 e2 + 1.13 e3
+4.0                1.144   6.03 e1 + 7.82 e2 + 2.57 e3
+3.5               -1.290   the spheres do not meet
+
+ball at 1.000 e1 + 2.000 e2 + 3.000 e3, radius 3.000
+
+from origin   largest error of d²
+      1e0     7e-15
+      1e1     9e-13
+      1e2     7e-9
+      1e3     6e-5
+      1e4     1e0

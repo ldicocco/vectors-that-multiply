@@ -371,8 +371,7 @@ along the axis takes the place of the plane. Volume 2 starts from here.
 ## A full turn is minus one
 
 Put $\theta = 360°$ into the formula. The half angle is 180°, its cosine is $-1$ and its
-sine is
-0. The rotor of a full turn is not 1 but $-1$:
+sine is 0. The rotor of a full turn is not 1 but $-1$:
 
 ```rust
 let full = turn(Bivector3::E12, TAU);

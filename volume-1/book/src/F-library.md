@@ -16,7 +16,13 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `subspace` | `dual`, `complement`, `vee`, `inverse`, `along`, `join`, `meet`, `reciprocal_frame` | 14 |
 | `linear` | `LinearMap`, `PrincipalAxes` | 15 |
 | `versor` | `Versor`, and `exp` for multivectors | 16 |
-| `dual` | `Dual`, `gradient`: derivatives | 20 |
+| `pga2` | points, lines and motions of the plane, for `Multivector<Pga2>` and `Versor<Pga2>` | 17 |
+| `pga3` | the same for space, with planes, and `Screw` | 18 |
+| `cga3` | spheres, circles, scalings, inversions, for `Multivector<Cga3>` and `Versor<Cga3>` | 19 |
+| `dual` | `Dual`, `derivative`, `gradient`, `find_root` | 20 |
+| `calculus` | `Moment`, `derivative_along`, `vector_derivative` | 21 |
+| `table` | the signs of all products as a constant | 22 |
+| `orbit` | `Orbit`, `State`, `aim` | 23 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
@@ -95,6 +101,16 @@ And geometry with the engine:
 {{#include ../../code/output/appf_tour.txt:24:28}}
 ```
 
+Points, planes and motions of space, and two spheres:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:places}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:30:34}}
+```
+
 ## Conventions of the code
 
 - **`Option` for what can fail.** `inverse`, `normalized`, `along`, `reflect`, `Rotor3::new`
@@ -106,6 +122,8 @@ And geometry with the engine:
   as in `Rotor3`.
 - **`Display` for people, `Debug` for programmers.** `{}` prints `3 e1 + 2 e12`, and `{:.2}`
   sets the number of decimals.
+- **Name the algebra.** `Pga3` and `Cga3` both have a function `plane`. Write
+  `Multivector::<Pga3>::plane`, or define a type alias.
 - **No unsafe code** and no dependencies.
 
 ## From one type to another
@@ -125,3 +143,9 @@ And geometry with the engine:
 | `Versor` | `LinearMap`, `Multivector` | `LinearMap::from(versor)`, `Multivector::from(versor)` |
 | `LinearMap` that keeps lengths | `Versor` | `Versor::from_map(&map)` |
 | `Rotor2`, `Rotor3` | `Even2`, `Even3` | `Even3::from(rotor)`, and then as above |
+| `Rotor3` | `Versor<Pga3>`, `Versor<Cga3>` | `Versor::from(rotor)` |
+| vector | translation | `Versor::<Pga3>::translation(v)` |
+| `Versor<Pga3>` | matrix, `Screw` | `to_matrix()`, `Screw::of(motor)`; back with `from_matrix(rows)`, `Versor::from(screw)` |
+| `Vector2`, `Vector3` | array, point | `<[f64; 3]>::from(v)`, `Multivector::<Pga3>::point(v)` |
+| point | array | `point.position()` |
+| `f64` | `Dual` | `Dual::variable(x)`, `Dual::from(x)` for a constant |

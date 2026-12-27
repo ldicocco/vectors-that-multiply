@@ -99,7 +99,8 @@ display block per line of a calculation.
 GitHub's Markdown interferes with formulas. The build repairs `\,`, `*` and line breaks
 inside `$…$` for `book/chapters/`. You must avoid the rest, and `check` finds most of it: a formula
 right after a quotation mark, a formula inside `*emphasis*`, and a line of display math that
-begins with `+ `, `- ` or a number and a period.
+begins with `+ `, `- ` or a number and a period. Text has the same trap: a
+sentence that ends in "is 1." must not be wrapped before the number, or the rest becomes a list.
 
 | Object | Written | Example |
 |---|---|---|

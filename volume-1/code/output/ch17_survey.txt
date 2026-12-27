@@ -1,0 +1,9 @@
+A and B: (512.26, 317.87), sine of the angle 0.96
+B and C: (512.17, 317.95), sine of the angle 0.61
+C and A: (512.19, 317.82), sine of the angle 0.93
+line C misses the first crossing by 0.08 m
+triangle of error: 0.005 m²
+middle: 512.21 e1 + 317.88 e2
+
+water: crosses at x = 487200 / 8260, y = 311600 / 8260
+gas: does not cross the fence

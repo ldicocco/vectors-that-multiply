@@ -1,8 +1,8 @@
 # Capstone: An Inspection Cell
 
 > [!NOTE]
-> **Sketch.** This chapter is planned, not written. *Builds on:* Chapters 2, 5 to 10 and
-> 12. *Library:* everything so far. *Programs:* the crate `inspection-cell`: `cell`
+> **Sketch.** This chapter is planned, not written. *Builds on:* Chapters 2, 5 to 10
+> and 12. *Library:* everything so far. *Programs:* the crate `inspection-cell`: `cell`
 > (headless report), and a viewer scene.
 
 A machined part lies on a table. A robot arm carries a camera around it, and at the end a

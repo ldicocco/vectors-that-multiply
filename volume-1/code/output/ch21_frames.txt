@@ -1,0 +1,10 @@
+velocity     1.0000 e2 + 0.4775 e3
+acceleration -1.0000 e1
+curvature    -0.3509 e31 + 0.7349 e12, best circle 1.2280 m
+
+along the rail  0.9024 e2 + 0.4309 e3
+carried along   0.9024 e2 + 0.4309 e3
+the frame has turned by -155.11°
+torsion times length    155.11°
+hook before -1.0000 e1
+hook after  0.9071 e1 + 0.1813 e2 - 0.3798 e3

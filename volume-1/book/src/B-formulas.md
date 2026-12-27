@@ -1,8 +1,7 @@
 # Formulas
 
-The results of Chapters 1 to 16 on a few pages. Bold small letters are vectors, $B$ and $C$
-are bivectors, $R$ is a rotor, $V$ a versor, $F$ a linear map, $M$ and $N$ are any
-multivectors.
+The results of the volume on a few pages. Bold small letters are vectors, $B$ and $C$ are
+bivectors, $R$ is a rotor, $V$ a versor, $F$ a linear map, $M$ and $N$ are any multivectors.
 
 ## The product
 
@@ -152,6 +151,55 @@ $V = \mathbf{n}_k \cdots \mathbf{n}_1$ is a product of $k$ vectors (Chapter 16).
 | $\Theta^2 < 0$, $\Theta^2 = 0$, $\Theta^2 > 0$ | rotation, translation, boost |
 | $e^{M} = (e^{M/2})^2$ | how the library computes large exponentials |
 
+## Points, lines and motions
+
+In the projective algebras (Chapters 17 and 18), $\mathbf{e}_0^2 = 0$. Cross with $\wedge$,
+join with $\vee$. $I$ is the unit volume of the algebra, with $I^2 = 0$.
+
+| Plane, `Pga2` | Space, `Pga3` | Meaning |
+|---|---|---|
+| $a\,\mathbf{e}_1 + b\,\mathbf{e}_2 + c\,\mathbf{e}_0$ | | the line $ax + by + c = 0$ |
+| | $a\,\mathbf{e}_1 + b\,\mathbf{e}_2 + c\,\mathbf{e}_3 + d\,\mathbf{e}_0$ | the plane $ax + by + cz + d = 0$ |
+| $\mathbf{e}_{12} + x\,\mathbf{e}_{20} + y\,\mathbf{e}_{01}$ | $\mathbf{e}_{123} + x\,\mathbf{e}_{032} + y\,\mathbf{e}_{013} + z\,\mathbf{e}_{021}$ | a point |
+| $\ell_1 \wedge \ell_2$ | $\pi_1 \wedge \pi_2 \wedge \pi_3$ | the common point |
+| | $\pi_1 \wedge \pi_2$ | the common line |
+| $P \vee Q$ | $P \vee Q$ | the line through two points; its size is the distance |
+| | $P \vee Q \vee R$ | the plane through three points |
+| $\ell \vee P$ | $\pi \vee P$ | distance, for elements of size 1 |
+| $e^{-\theta P/2}$ | $e^{-\theta L/2}$ | rotation around a point or a line |
+| $1 - \frac12\,\mathbf{e}_0\,\mathbf{t}$ | $1 - \frac12\,\mathbf{e}_0\,\mathbf{t}$ | translation by $\mathbf{t}$ |
+| | $e^{-(\theta - dI)L/2}$ | screw: turn by $\theta$, slide by $d$ |
+
+## Spheres
+
+In the conformal algebra (Chapter 19), with
+$\mathbf{n}_o = \frac12(\mathbf{e}_5 - \mathbf{e}_4)$ and
+$\mathbf{n}_\infty = \mathbf{e}_4 + \mathbf{e}_5$:
+
+| Formula | Meaning |
+|---|---|
+| $X = \mathbf{n}_o + \mathbf{x} + \frac12\mathbf{x}^2\,\mathbf{n}_\infty$ | a point, $X^2 = 0$ |
+| $X \cdot Y = -\frac12\lvert\mathbf{x} - \mathbf{y}\rvert^2$ | distance |
+| $S = C - \frac12 r^2\,\mathbf{n}_\infty$ | a sphere, $S^2 = r^2$ |
+| $X \cdot S = \frac12(r^2 - \lvert\mathbf{x} - \mathbf{c}\rvert^2)$ | positive inside |
+| $\mathbf{n} + d\,\mathbf{n}_\infty$ | the plane $\mathbf{n} \cdot \mathbf{x} = d$ |
+| $S_1 \cdot S_2 = r_1 r_2 \cos\varphi$ | the angle between two spheres |
+| $S_1 \wedge S_2$, $S_1 \wedge S_2 \wedge S_3$ | circle, pair of points; not real if the square is positive |
+| $1 - \frac12\,\mathbf{t}\,\mathbf{n}_\infty$ | translation |
+| $e^{-\frac12\ln(s)\,\mathbf{n}_\infty \wedge \mathbf{n}_o}$ | scaling by $s$ |
+| the versor $S$ | inversion, $\mathbf{x} \mapsto r^2\mathbf{x}/\mathbf{x}^2$ around the origin |
+
+## Derivatives
+
+| Formula | Meaning | Chapter |
+|---|---|---|
+| $f(x + \varepsilon) = f(x) + f'(x)\,\varepsilon$ | dual numbers, $\varepsilon^2 = 0$ | 20 |
+| $K = \mathbf{v} \wedge \mathbf{a}/\lvert\mathbf{v}\rvert^3$ | curvature | 21 |
+| $\Omega = \kappa\,\mathbf{T} \wedge \mathbf{N} + \tau\,\mathbf{N} \wedge \mathbf{B}$ | turning of the frame of Frenet and Serret, per meter | 21 |
+| $\mathbf{u} \cdot \nabla f$ | slope of $f$ in the direction $\mathbf{u}$ | 21 |
+| $\nabla F = \nabla \cdot F + \nabla \wedge F$ | divergence and rotation | 21 |
+| $\nabla\,\mathbf{x} = 3$, $\nabla(\mathbf{x} \rfloor \Omega) = 2\Omega$ | in space | 21 |
+
 ## Physics
 
 | Formula | Meaning | Chapter |
@@ -167,3 +215,6 @@ $V = \mathbf{n}_k \cdots \mathbf{n}_1$ is a product of $k$ vectors (Chapter 16).
 | $2d\sin\alpha = \lambda$, $d = 1/\lvert\mathbf{b}_1\rvert$ | X-rays reflected by a crystal | 14 |
 | $\tanh\eta$, $\cosh\eta$ | speed and slowness of a clock with the rapidity $\eta$ | 16 |
 | $\frac{u + v}{1 + uv}$ | velocities combined, in units of the speed of light | 11 |
+| $q' = -q\,r/a$ at the distance $r^2/a$ | image of a charge in a grounded ball | 19 |
+| $s^2\kappa$ | sideways acceleration at the speed $s$ | 21 |
+| $\frac{2\pi}{T}t = E - e\sin E$, $T = 2\pi\sqrt{a^3/\mu}$ | Kepler's equation, period of an orbit | 23 |

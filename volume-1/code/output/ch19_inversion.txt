@@ -1,0 +1,18 @@
+  1.0 ->  4.00
+  2.0 ->  2.00
+  4.0 ->  1.00
+100.0 ->  0.04
+infinity -> 0
+
+the wall x = 4 becomes a ball:
+center 0.5 e1, radius 0.5
+
+image: -0.40 nC at 0.040 e1 m
+on the ball   alone     with image
+( 1.0, 0.0)    59.9 V      0.0 V
+( 0.6, 0.8)    43.6 V      0.0 V
+( 0.0, 1.0)    33.4 V      0.0 V
+(-0.8, 0.6)    26.8 V      0.0 V
+(-1.0, 0.0)    25.7 V      0.0 V
+at 20 cm on the far side: 5.0 V
+force on the charge: 81.5 nN, toward the ball

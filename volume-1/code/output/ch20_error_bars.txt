@@ -1,0 +1,11 @@
+g = 9.810 ± 0.050
+    from the first input  +0.010
+    from the second input -0.049
+f = 100.000 ± 0.497
+    from the first input  +0.222
+    from the second input +0.444
+
+one millimeter more in       moves the receiver by (mm)
+the first  distance    0.397 e1 + 0.952 e2 - 0.714 e3
+the second distance    -0.825 e1 + 0.619 e2 - 0.464 e3
+the third  distance    -1.250 e3

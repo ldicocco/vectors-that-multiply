@@ -16,7 +16,13 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `subspace` | `dual`, `complement`, `vee`, `inverse`, `along`, `join`, `meet`, `reciprocal_frame` | 14 |
 | `linear` | `LinearMap`, `PrincipalAxes` | 15 |
 | `versor` | `Versor`, and `exp` for multivectors | 16 |
-| `dual` | `Dual`, `gradient`: derivatives | 20 |
+| `pga2` | points, lines and motions of the plane, for `Multivector<Pga2>` and `Versor<Pga2>` | 17 |
+| `pga3` | the same for space, with planes, and `Screw` | 18 |
+| `cga3` | spheres, circles, scalings, inversions, for `Multivector<Cga3>` and `Versor<Cga3>` | 19 |
+| `dual` | `Dual`, `derivative`, `gradient`, `find_root` | 20 |
+| `calculus` | `Moment`, `derivative_along`, `vector_derivative` | 21 |
+| `table` | the signs of all products as a constant | 22 |
+| `orbit` | `Orbit`, `State`, `aim` | 23 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
@@ -150,6 +156,40 @@ volumes     grow by 8
 motion      -0.878 e1 - 0.479 e2
 ```
 
+Points, planes and motions of space, and two spheres:
+
+```rust
+type P = Multivector<Pga3>;
+let [p, q, r] = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]].map(P::point);
+let plane = p.vee(q).vee(r).normalized().ok_or("points on a line")?;
+println!("\nplane       {plane:.3}");
+println!(
+    "distance    {:.3}",
+    plane.vee(P::point([1.0, 1.0, 1.0])).scalar()
+);
+let lift = Versor::<Pga3>::translation([0.0, 0.0, 2.0]);
+let turn = Versor::<Pga3>::rotation(p.vee(q), 1.0).ok_or("no axis")?;
+println!("motor       {:.3}", lift * turn);
+let balls = [0.0, 6.0].map(|x| Multivector::<Cga3>::sphere([x, 0.0, 0.0], 5.0));
+let circle = balls[0].wedge(balls[1]);
+println!(
+    "center      {}",
+    Vector3::from(circle.center().ok_or("no circle")?)
+);
+println!(
+    "radius²     {}",
+    circle.radius_squared().ok_or("no circle")?
+);
+```
+
+```text
+plane       -0.577 e0 + 0.577 e1 + 0.577 e2 + 0.577 e3
+distance    1.155
+motor       0.878 + 0.339 e01 + 0.339 e02 - 1.217 e03 + 0.339 e13 + 0.339 e23
+center      3 e1
+radius²     16
+```
+
 ## Conventions of the code
 
 - **`Option` for what can fail.** `inverse`, `normalized`, `along`, `reflect`, `Rotor3::new`
@@ -161,6 +201,8 @@ motion      -0.878 e1 - 0.479 e2
   as in `Rotor3`.
 - **`Display` for people, `Debug` for programmers.** `{}` prints `3 e1 + 2 e12`, and `{:.2}`
   sets the number of decimals.
+- **Name the algebra.** `Pga3` and `Cga3` both have a function `plane`. Write
+  `Multivector::<Pga3>::plane`, or define a type alias.
 - **No unsafe code** and no dependencies.
 
 ## From one type to another
@@ -180,3 +222,9 @@ motion      -0.878 e1 - 0.479 e2
 | `Versor` | `LinearMap`, `Multivector` | `LinearMap::from(versor)`, `Multivector::from(versor)` |
 | `LinearMap` that keeps lengths | `Versor` | `Versor::from_map(&map)` |
 | `Rotor2`, `Rotor3` | `Even2`, `Even3` | `Even3::from(rotor)`, and then as above |
+| `Rotor3` | `Versor<Pga3>`, `Versor<Cga3>` | `Versor::from(rotor)` |
+| vector | translation | `Versor::<Pga3>::translation(v)` |
+| `Versor<Pga3>` | matrix, `Screw` | `to_matrix()`, `Screw::of(motor)`; back with `from_matrix(rows)`, `Versor::from(screw)` |
+| `Vector2`, `Vector3` | array, point | `<[f64; 3]>::from(v)`, `Multivector::<Pga3>::point(v)` |
+| point | array | `point.position()` |
+| `f64` | `Dual` | `Dual::variable(x)`, `Dual::from(x)` for a constant |

@@ -1,0 +1,36 @@
+plane   0.096 e23 - 0.778 e31 + 0.621 e12
+period  92.4 min
+speed   7.673 km/s
+
+crossing the equator northward
+round 0:    7.0° east
+round 1:  -16.2° east
+round 2:  -39.3° east
+round 3:  -62.5° east
+
+ time   distance  elevation  camera   turning
+  (s)      (km)        (°)     (°)     (°/s)
+  420    1460.0        9.7    68.1     0.116
+  480    1057.7       17.9    63.6     0.187
+  540     685.7       33.2    51.9     0.398
+  600     434.8       66.2    22.3     0.943
+  660     525.6       48.0    39.0     0.657
+  720     855.3       24.5    58.9     0.273
+  780    1246.1       13.5    66.2     0.152
+  840    1654.2        6.9    69.1     0.105
+  900    2068.1        2.1    70.1     0.080
+
+station: rises at 433 s, sets at 802 s
+
+camera off by   sees             both ways agree to
+  0.0°      31.00° N  31.00° E   1 mm
+  0.1°      31.00° N  31.01° E   1 mm
+  1.0°      31.05° N  31.06° E   1 mm
+ 60.0°     only stars
+
+  t/T    height    x ∧ v / 2      error of v
+           (km)     (km²/s)          (m/s)
+  0.0     829.0    31693.42         0.000
+  0.1    2855.7    31693.42         0.000
+  0.3    8480.0    31693.42         0.000
+  0.5   10429.0    31693.42         0.000

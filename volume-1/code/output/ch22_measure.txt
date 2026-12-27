@@ -1,0 +1,8 @@
+multiplications in one product
+all blades:  G2   16
+             G3   64
+           Pga3  192
+           Cga3 1024
+rotors:      G3   16
+motors:    Pga3   48
+           Cga3  256

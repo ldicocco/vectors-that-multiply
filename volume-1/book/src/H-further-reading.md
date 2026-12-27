@@ -32,11 +32,11 @@ begin.
 **Pertti Lounesto, *Clifford Algebras and Spinors* (second edition 2001).** The view of a
 mathematician, who was also known for finding counterexamples to published theorems.
 
-**Christian Perwass, *Geometric Algebra with Applications in Engineering* (2009).** The first
-half goes through Euclidean, projective and conformal geometry and on to conic sections; the
-second applies them to cameras and to measurements with errors, and needs some statistics. Its
-pictures come from the author's program CLUCalc, in which a formula is typed and its geometry
-appears.
+**Christian Perwass, *Geometric Algebra with Applications in Engineering* (2009).** The
+first half goes through Euclidean, projective and conformal geometry and on to conic
+sections; the second applies them to cameras and to measurements with errors, and needs some
+statistics. Its pictures come from the author's program CLUCalc, in which a formula is typed
+and its geometry appears.
 
 ### Articles
 
@@ -76,7 +76,16 @@ our Chapter 5. Volume III discusses spin with little more than complex numbers.
 **Simon Altmann, *Rotations, Quaternions, and Double Groups* (1986).** Everything about
 rotations and the sign of $-R$, with a careful history of quaternions.
 
+**David Vallado, *Fundamentals of Astrodynamics and Applications* (first edition 1997).**
+Orbits as engineers calculate them, with all the disturbances that Chapter 23 leaves out.
+
 For mechanics beyond school, the reading list is in Volume 2.
+
+## Computing
+
+**Andreas Griewank and Andrea Walther, *Evaluating Derivatives* (second edition 2008).**
+Automatic differentiation, forward and backward, by two people who shaped the field. The
+dual numbers of Chapter 20 are its first step.
 
 ## Rust
 
@@ -84,9 +93,9 @@ For mechanics beyond school, the reading list is in Volume 2.
 [free on the web](https://doc.rust-lang.org/book/). If you have read its first half, you are
 prepared for this volume.
 
-**Jim Blandy, Jason Orendorff and Leonora Tindall, *Programming Rust* (second edition
-2021).** A thorough second book. Its chapters on operator overloading and on traits and
-generics go well with Chapters 2, 11 and 12.
+**Jim Blandy, Jason Orendorff and Leonora Tindall, *Programming Rust* (second edition 2021).**
+A thorough second book. Its chapters on operator overloading and on traits and generics go
+well with Chapters 2, 11 and 12.
 
 **Jon Gjengset, *Rust for Rustaceans* (2021).** For the step from using libraries to
 designing them.

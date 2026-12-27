@@ -220,8 +220,9 @@ algebra itself, `G3`, takes no space, as promised.
 
 Memory is the smaller part of the cost. The engine asks at run time which blades are
 present, looks up squares and counts swaps, for a product that the module `space` does in
-nine multiplications. Volume 4 measures the difference and shows how to remove it, by
-letting the compiler do the work of the loop. Until then the rule is simple:
+nine multiplications. Chapter 22 measures the difference and removes a part of it with a
+table. Volume 4 removes the rest, by letting the compiler do the work of the loop. Until
+then the rule is simple:
 
 - Use `plane` and `space` for programs that calculate a lot in two or three dimensions.
   Their types also say more: a `Rotor3` is a rotation, while a `Multivector<G3>` can be

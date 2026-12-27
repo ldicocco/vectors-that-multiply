@@ -24,14 +24,19 @@ impl Camera {
         let Vector3 { x, y, .. } = self.0.rotate(point);
         Vector2::new(x, y)
     }
+
+    /// Does the point lie in front of the origin, or behind it?
+    pub fn is_in_front(&self, point: Vector3) -> bool {
+        self.0.rotate(point).z > 0.0
+    }
 }
 
-fn s(x: f64, y: f64, z: f64) -> Vector3 {
+pub fn s(x: f64, y: f64, z: f64) -> Vector3 {
     Vector3::new(x, y, z)
 }
 
 /// A circle in a plane, as points around the origin.
-fn circle(
+pub fn circle(
     plane: Bivector3,
     start: Vector3,
     turn: f64,
@@ -43,7 +48,7 @@ fn circle(
 }
 
 /// A disk with a circulating arrow: the picture of a bivector.
-fn disk(
+pub fn disk(
     c: &mut Canvas,
     camera: &Camera,
     center: Vector3,
