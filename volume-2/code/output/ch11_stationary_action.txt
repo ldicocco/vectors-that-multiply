@@ -1,0 +1,2 @@
+true motion: S = 4.4200, dS = 0.000
+steady turn: S = 1.1840, dS = -0.222

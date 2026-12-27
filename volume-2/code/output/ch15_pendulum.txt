@@ -1,0 +1,6 @@
+flow at angle 1: -0.8415 e2
+release   period   energy drift below 1e-9
+0.1       6.29     true
+1.0       6.70     true
+2.0       8.35     true
+3.0       16.16     true

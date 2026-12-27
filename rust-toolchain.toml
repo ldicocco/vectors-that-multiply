@@ -1,0 +1,7 @@
+# The book shows real compiler diagnostics, so the exact compiler is pinned.
+# rustup installs it automatically the first time you run cargo here.
+# The library itself supports older compilers: see `rust-version` in
+# bladeworks/Cargo.toml, which CI checks.
+[toolchain]
+channel = "1.101.0"
+components = ["rustfmt", "clippy", "rust-src"]

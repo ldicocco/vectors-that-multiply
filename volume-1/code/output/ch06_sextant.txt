@@ -1,0 +1,6 @@
+the pair turns light by 60.0°
+ray in    ray out   turned by
+-40.0°     20.0°    60.0°
+-10.0°     50.0°    60.0°
+ 15.0°     75.0°    60.0°
+on a rolling ship: 60.0°

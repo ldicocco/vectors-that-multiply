@@ -1,0 +1,11 @@
+{
+    // Every program is a package of its own, and some lie deeper than rust-analyzer
+    // searches. The viewer builds Bevy: remove its line if you do not use it.
+    "rust-analyzer.linkedProjects": [
+        "bladeworks/Cargo.toml",
+        "volume-1/code/Cargo.toml",
+        "volume-2/code/Cargo.toml",
+        "figures/Cargo.toml",
+        "viewer/Cargo.toml"
+    ]
+}

@@ -1,0 +1,25 @@
+powers of 1 + u
+u² = -1 1 + i,  2 i,  -2 + 2 i,  -4,  -4 - 4 i
+u² = 1  1 + j,  2 + 2 j,  4 + 4 j,  8 + 8 j,  16 + 16 j
+u² = 0  1 + eps,  1 + 2 eps,  1 + 3 eps,  1 + 4 eps,  1 + 5 eps
+
+4/5 and 4/5: 41 + 40 j
+4/5 and 1:   9 + 9 j
+
+squares of the basis blades
+plane
+   1: 1 e1 e2
+  -1: e12
+space
+   1: 1 e1 e2 e3
+  -1: e12 e13 e23 e123
+spacetime
+   1: 1 g0 g01 g02 g03 g123
+  -1: g1 g2 g3 g12 g13 g23 g012 g013 g023 g0123
+projective space
+   1: 1 e1 e2 e3
+  -1: e12 e13 e23 e123
+   0: e0 e01 e02 e03 e012 e013 e023 e0123
+
+(g0 + g1)² = 0
+(e4 + e5)² = 0

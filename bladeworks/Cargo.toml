@@ -1,0 +1,21 @@
+[package]
+name = "bladeworks"
+version = "0.1.0"
+edition = "2024"
+# The oldest compiler the library is tested with (CI job `msrv`).
+rust-version = "1.85"
+description = "Geometric algebra, built step by step in the book Vectors That Multiply"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ldicocco/vectors-that-multiply"
+readme = "README.md"
+keywords = ["geometric-algebra", "clifford", "rotor", "multivector", "physics"]
+categories = ["mathematics", "science"]
+# Not on crates.io while the first edition is being written.
+publish = false
+
+# No dependencies: the book builds everything it uses.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

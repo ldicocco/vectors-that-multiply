@@ -1,0 +1,12 @@
+[package]
+name = "figures"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Draws the geometric figures of Vectors That Multiply with bladeworks"
+publish = false
+
+[dependencies]
+bladeworks = { path = "../bladeworks" }
+
+[workspace]

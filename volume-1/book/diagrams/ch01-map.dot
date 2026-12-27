@@ -1,0 +1,12 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.5, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", arrowsize=0.7];
+  rule  [label="a² = |a|²", color="#1d4ed8", fillcolor="#dbeafe"];
+  v1    [label="Volume 1\nThe Algebra of Space", color="#15803d", fillcolor="#dcfce7"];
+  v2    [label="Volume 2\nMechanics: Newton,\nLagrange, Hamilton", color="#c2410c", fillcolor="#ffedd5"];
+  v3    [label="Volume 3\nFields, Spacetime\nand Quanta", color="#c2410c", fillcolor="#ffedd5"];
+  v4    [label="Volume 4\nGeometric Computing", color="#7e22ce", fillcolor="#f3e8ff"];
+  rule -> v1 -> v2 -> v3;
+  v1 -> v4;
+}

@@ -1,0 +1,8 @@
+a b   = 2 - e12 - 6 e13 - 3 e23
+a b a = 3 e1 + 4 e2 + 15 e3
+(a + b)(a - b) = -5 + 2 e12 + 12 e13 + 6 e23
+a a - b b      = -5
+(5 g0 + 3 g1)² = 16
+engine:  96.559 - 60.022 e12 + 36.441 e13 + 1.176 e23
+by hand: 96.559 - 60.022 e12 + 36.441 e13 + 1.176 e23
+bytes: Vector3 24, Multivector<G3> 64, Multivector<Sta> 128, G3 0

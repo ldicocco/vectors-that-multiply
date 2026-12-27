@@ -1,0 +1,7 @@
+error[E0308]: mismatched types
+ --> compile_fail/ch02_vector_plus_number.rs:7:16
+  |
+7 |     position + 1.0
+  |     --------   ^^^ expected `Vector2`, found floating-point number
+  |     |
+  |     expected because this is `Vector2`

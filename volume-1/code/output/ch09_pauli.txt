@@ -1,0 +1,2 @@
+1000 of 1000 products agree exactly
+e1 e2 e3 is the matrix [[(0, 1), (0, 0)], [(0, 0), (0, 1)]]

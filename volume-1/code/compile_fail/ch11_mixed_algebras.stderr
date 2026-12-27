@@ -1,0 +1,15 @@
+error[E0308]: mismatched types
+  --> compile_fail/ch11_mixed_algebras.rs:12:20
+   |
+12 |     length_squared(event)
+   |     -------------- ^^^^^ expected `Multivector<G3>`, found `Multivector<Sta>`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected struct `Multivector<G3>`
+              found struct `Multivector<Sta>`
+note: function defined here
+  --> compile_fail/ch11_mixed_algebras.rs:7:4
+   |
+ 7 | fn length_squared(vector: Multivector<G3>) -> f64 {
+   |    ^^^^^^^^^^^^^^ -----------------------

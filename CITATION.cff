@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this course or its library, please cite it as below."
+title: "Vectors That Multiply: Geometric Algebra for Physics and Computer Science, Built Step by Step in Rust"
+type: book
+authors:
+  - family-names: "Di Cocco"
+    given-names: "Luciano"
+year: 2026
+url: "https://github.com/ldicocco/vectors-that-multiply"
+license: CC-BY-NC-SA-4.0

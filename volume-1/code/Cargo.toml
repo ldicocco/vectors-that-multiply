@@ -1,0 +1,15 @@
+[package]
+name = "volume-1"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "The runnable examples of Vectors That Multiply, Volume 1"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bladeworks = { path = "../../bladeworks" }
+
+[workspace]

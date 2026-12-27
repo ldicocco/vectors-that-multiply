@@ -1,0 +1,22 @@
+product     5 + 5 e12
+parts       5 and 5 e12
+along b     1.000 e1 + 2.000 e2
+mirrored    1.000 e1 - 3.000 e2
+rotated     2.153 e1 + 2.316 e2
+as complex  1.755 + 0.959 e12
+
+plane       2 e23 - e31, normal 2 e1 - e2
+rotor       0.969 - 0.221 e23 + 0.111 e31
+applied     0.449 e1 + 0.898 e2 + 2.827 e3
+logarithm   0.447 e23 - 0.224 e31
+u to v      3.000 e3
+halfway     0.548 e1 + 1.095 e2 + 2.739 e3
+same plane  -0.183 e23 - 0.365 e31 + 0.913 e12
+
+M           2 e1 - e2 - e3 + 2 e123
+grade 3     2 e123
+reverse     2 e1 - e2 - e3 - 2 e123
+e1 ⌋ M      2 + 2 e23
+in Sta      1.5
+
+x² + √x     5.4142, slope 4.3536

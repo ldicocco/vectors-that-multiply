@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="395" height="224" viewBox="0 0 395 224" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="125.86,184.88 321.75,132.39" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="326.78" y="135.54" text-anchor="start" fill="#475569">first mirror</text>
+<polyline points="138.10,202.36 254.43,36.23" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="257.41" y="36.47" text-anchor="start" fill="#475569">second mirror</text>
+<polyline points="156.00,176.80 289.89,188.51" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="295.87,189.04 286.23,184.38 285.57,191.95" fill="#1d4ed8"/>
+<polyline points="156.00,176.80 266.09,99.71" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="271.01,96.27 260.64,98.89 265.00,105.12" fill="#cbd5e1"/>
+<polyline points="156.00,176.80 190.79,46.98" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="192.34,41.18 186.08,49.86 193.42,51.83" fill="#1d4ed8"/>
+<polyline points="216.27,160.65 216.03,159.77 215.78,158.90 215.51,158.04 215.23,157.17 214.94,156.31 214.64,155.46 214.32,154.61 213.99,153.76 213.65,152.92 213.30,152.08 212.93,151.25 212.55,150.43 212.16,149.61 211.76,148.79 211.35,147.99 210.92,147.18 210.49,146.39 210.04,145.60 209.58,144.82 209.11,144.04 208.63,143.27 208.13,142.51 207.63,141.76 207.12,141.01 206.59,140.27 206.05,139.54 205.51,138.81 204.95,138.10 204.38,137.39 203.80,136.69 203.21,136.00 202.61,135.32 202.01,134.64 201.39,133.98 200.76,133.32 200.12,132.68 199.48,132.04 198.82,131.41 198.16,130.79 197.48,130.19 196.80,129.59 196.11,129.00 195.41,128.42 194.70,127.85 193.99,127.29 193.26,126.75 192.53,126.21 191.79,125.68" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="191.79,125.68 197.22,134.90 201.97,128.97" fill="#475569"/>
+<text x="217.76" y="138.05" text-anchor="middle" fill="#475569">θ/2</text>
+<polyline points="264.78,186.32 265.02,183.15 265.15,179.98 265.20,176.80 265.15,173.62 265.02,170.45 264.78,167.28 264.46,164.12 264.05,160.97 263.54,157.84 262.94,154.72 262.26,151.62 261.48,148.54 260.61,145.48 259.66,142.45 258.61,139.45 257.48,136.48 256.27,133.55 254.97,130.65 253.58,127.79 252.12,124.97 250.57,122.20 248.94,119.47 247.24,116.79 245.45,114.17 243.59,111.59 241.66,109.07 239.65,106.61 237.58,104.20 235.43,101.86 233.22,99.58 230.94,97.37 228.60,95.22 226.19,93.15 223.73,91.14 221.21,89.21 218.63,87.35 216.01,85.56 213.33,83.86 210.60,82.23 207.83,80.68 205.01,79.22 202.15,77.83 199.25,76.53 196.32,75.32 193.35,74.19 190.35,73.14 187.32,72.19 184.26,71.32" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="184.26,71.32 192.70,77.89 194.94,70.63" fill="#c2410c"/>
+<text x="222.02" y="78.47" text-anchor="middle" fill="#c2410c">θ</text>
+<text x="302.11" y="196.14" text-anchor="start" fill="#1d4ed8">𝐱</text>
+<text x="276.21" y="98.17" text-anchor="start" fill="#475569">one reflection</text>
+<text x="187.14" y="39.44" text-anchor="end" fill="#1d4ed8">𝐱′ = R𝐱R̃</text>
+</svg>

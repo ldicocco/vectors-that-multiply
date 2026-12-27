@@ -1,0 +1,6 @@
+after 10 minutes: 5295316 e1 + 4250145 e2 m
+speed:        7654 m/s
+acceleration: 8.63 m/s²
+v by formula:    -4790.895 e1 + 5969.044 e2 m/s
+v by difference: -4790.895 e1 + 5969.044 e2 m/s
+a · x / |a||x| = -1.000

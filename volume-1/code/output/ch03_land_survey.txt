@@ -1,0 +1,4 @@
+field: 6280.0 m²
+from elsewhere: 6280.0 m²
+water pipe crosses the fence: true
+gas pipe crosses the fence:   false

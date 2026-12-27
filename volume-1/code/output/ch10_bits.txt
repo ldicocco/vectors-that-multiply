@@ -1,0 +1,16 @@
+e13 = 101, e23 = 110
+shared factors: 100
+what is left:   011
+swaps to sort:  1
+sign:           -1
+
+blades of each grade
+2 dimensions: [1, 2, 1], together 4
+3 dimensions: [1, 3, 3, 1], together 8
+4 dimensions: [1, 4, 6, 4, 1], together 16
+5 dimensions: [1, 5, 10, 10, 5, 1], together 32
+
+electrons in slots
+0010, then 1000: -1 times 1010
+1000, then 0010: +1 times 1010
+0010, then 0010: impossible

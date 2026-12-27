@@ -1,0 +1,9 @@
+a ∧ b     = 6 e23 - 3 e31 + e12
+a × b     = 6 e1 - 3 e2 + e3
+a ∧ b ∧ c = 13 e123
+the wheel:  plane e12, axis e3
+its image:  plane -e12, axis -e3
+reflected:  plane -e12, axis e3
+field plane:  40.0 e31 µT
+field vector: 40.0 e2 µT
+force:        -1.28 e1 aN

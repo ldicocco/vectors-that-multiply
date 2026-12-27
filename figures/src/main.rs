@@ -1,0 +1,44 @@
+//! Draws the geometric figures of the book with the library the book builds.
+//!
+//! Run with `cargo run` in `figures/`, or `python3 tools/build_book.py figures`.
+
+mod canvas;
+mod mechanics_figures;
+mod plane_figures;
+mod space_figures;
+
+use std::path::Path;
+use std::{fs, io};
+
+use canvas::Canvas;
+
+/// The volume, the file name and the function that draws the figure.
+type Figure = (u32, &'static str, fn() -> Canvas);
+
+const FIGURES: &[Figure] = &[
+    (1, "ch01-sum-and-product", plane_figures::sum_and_product),
+    (1, "ch02-ferry", plane_figures::ferry),
+    (1, "ch03-orientation", plane_figures::orientation),
+    (1, "ch03-kepler", plane_figures::kepler),
+    (1, "ch04-along-across", plane_figures::along_and_across),
+    (1, "ch05-circular", plane_figures::circular),
+    (1, "ch06-two-mirrors", plane_figures::two_mirrors),
+    (1, "ch07-basis-planes", space_figures::basis_planes),
+    (1, "ch07-wheel-and-mirror", space_figures::wheel_and_mirror),
+    (1, "ch08-rotor", space_figures::rotor),
+    (1, "ch11-three-circles", plane_figures::three_circles),
+    (2, "ch11-tennis-racket", mechanics_figures::tennis_racket),
+    (2, "ch15-phase-portrait", mechanics_figures::phase_portrait),
+    (2, "ch15-phase-areas", mechanics_figures::phase_areas),
+];
+
+fn main() -> io::Result<()> {
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    for (volume, name, draw) in FIGURES {
+        let folder = repository.join(format!("volume-{volume}/book/images"));
+        fs::create_dir_all(&folder)?;
+        fs::write(folder.join(name).with_extension("svg"), draw().into_svg())?;
+    }
+    println!("drew {} figures", FIGURES.len());
+    Ok(())
+}

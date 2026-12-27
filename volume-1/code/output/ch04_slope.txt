@@ -1,0 +1,6 @@
+angle   frictionless   friction 0.3
+   0°    0.00 m/s²      0.00 m/s²
+  10°    1.70 m/s²      0.00 m/s²
+  20°    3.36 m/s²      0.59 m/s²
+  30°    4.90 m/s²      2.36 m/s²
+  45°    6.94 m/s²      4.86 m/s²
