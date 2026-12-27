@@ -320,12 +320,17 @@ fn error<V: Version>(start: V, exact: Satellite, evaluations: u32) -> String {
 /// One line of the table.
 fn report<V: Version>(name: &str, start: V, exact: Satellite) {
     println!(
-        "{name:<18} {:>7}  {:>7}    {:>7}  {:>7}",
+        "{name:<18} {:>7}  {:>7}    {:>7}",
         error(start, exact, 240),
         error(start, exact, 480),
-        drift(start, 10, 240),
-        drift(start, 100, 240)
+        drift(start, 10, 240)
     );
+}
+
+/// One line about runs of different lengths.
+fn long_runs<V: Version>(name: &str, start: V, evaluations: u32, orbits: [u32; 3]) {
+    let [a, b, c] = orbits.map(|n| drift(start, n, evaluations));
+    println!("{name:<17} {a:>4}   {b:>5}   {c:>5}");
 }
 // ANCHOR_END: report
 
@@ -351,8 +356,8 @@ fn main() -> Result<(), &'static str> {
         );
 
         let exact = run(Fourth(start), 3, 30_000).ok_or("no reference")?.end;
-        println!("                    error, 3 orbits     drift of the budget");
-        println!("evaluations/orbit      240      480     10 orb.  100 orb.");
+        println!("                    error, 3 orbits     drift, 10 orbits");
+        println!("evaluations/orbit      240      480        240");
         report("Newton, space", Newton::new(start, Frame::Space), exact);
         report("Newton, body", Newton::new(start, Frame::Body), exact);
         report("Lagrange, angles", lagrange, exact);
@@ -360,27 +365,28 @@ fn main() -> Result<(), &'static str> {
         report("Hamilton, fourth", Fourth(start), exact);
         println!();
     }
+    println!("Lagrange after 20 orbits: {}\n", drift(wild, 20, 240));
     // ANCHOR_END: main
+
+    // ANCHOR: long
+    let quiet = released([0.1, 0.05, 0.02], [0.05, 0.02, 0.01]);
+    let start = quiet.satellite();
+    let [space, body] = [Frame::Space, Frame::Body].map(|f| Newton::new(start, f));
+    println!("a quiet release: drift of the budget");
+    println!("orbits               1      10     100");
+    long_runs("Newton, space", space, 240, [1, 10, 100]);
+    long_runs("Newton, body", body, 240, [1, 10, 100]);
+    long_runs("Lagrange, angles", quiet, 240, [1, 10, 100]);
+    long_runs("Hamilton, split", start, 240, [1, 10, 100]);
+    long_runs("Hamilton, fourth", Fourth(start), 240, [1, 10, 100]);
+    // ANCHOR_END: long
 
     // ANCHOR: time
     // An evaluation costs Hamilton's version about seven times as much time.
-    let start = gentle.satellite();
-    let newton = Newton::new(start, Frame::Body);
-    println!("the same time: drift of the budget");
-    println!("orbits              100    1000   10000");
-    for (name, drifts) in [
-        (
-            "Newton, body",
-            [100, 1000, 10_000].map(|n| drift(newton, n, 1680)),
-        ),
-        (
-            "Hamilton, fourth",
-            [100, 1000, 10_000].map(|n| drift(Fourth(start), n, 240)),
-        ),
-    ] {
-        let [a, b, c] = drifts;
-        println!("{name:<17} {a:>5}   {b:>5}   {c:>5}");
-    }
+    println!("\nthe same time: drift of the budget");
+    println!("orbits             100    1000   10000");
+    long_runs("Newton, body", body, 1680, [100, 1000, 10_000]);
+    long_runs("Hamilton, fourth", Fourth(start), 240, [100, 1000, 10_000]);
     // ANCHOR_END: time
     Ok(())
 }

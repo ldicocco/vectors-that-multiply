@@ -52,8 +52,7 @@ drops out of it (Chapter 13).
 The other side of the comparison was visible in the last two chapters with a rigid body. For
 the sleeping top, the upright position is the place where Euler's angles divide by zero. For
 a rotor it is a start value like any other (Chapter 18). And the satellite with three angles
-was lost somewhere before its hundredth orbit, although nothing happened to the satellite
-(Chapter 20).
+was lost before its twentieth orbit, although nothing happened to the satellite (Chapter 20).
 
 But angles are an easy opponent. Rotation matrices and quaternions avoid the poles as well,
 and quaternions *are* rotors (Volume 1, Chapter 9). Someone who uses quaternions has all the
@@ -136,7 +135,7 @@ without the measurements.
 
 *First, it depends on the kind of work.* If the force is cheap, computing time and the
 number of forces are two different things. For the satellite, the standard method can take
-seven times as many steps in the same time. Then it wins for the first few thousand orbits.
+seven times as many steps in the same time. Then it wins for the first ten thousand orbits.
 
 *Second, the structure is what counts, and not the notation.* A splitting method written
 with matrices or quaternions has the same virtues. What the algebra offers is that a good

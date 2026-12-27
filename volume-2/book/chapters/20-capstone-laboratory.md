@@ -464,36 +464,29 @@ Now the race. Each version gets 240 evaluations of the torque per orbit, or of t
 accelerations in Lagrange's case. For the Runge–Kutta methods this means 60 steps per orbit,
 for the simple splitting 240, and for the fourth-order one 80. The first two columns show
 the error of the attitude after three orbits, compared with a run at very small steps, for
-240 and for 480 evaluations. The other two show the largest drift of the budget during 10
-and during 100 orbits.
+240 and for 480 evaluations. The third shows the largest drift of the budget during ten
+orbits.
 
 ```text
 a gentle release: budget 0.076994
 from the Lagrangian: 0.076994
 
-                    error, 3 orbits     drift of the budget
-evaluations/orbit      240      480     10 orb.  100 orb.
-Newton, space       1.892°   0.114°       2e-4     2e-3
-Newton, body        0.229°   0.011°       1e-4     1e-3
-Lagrange, angles    0.060°   0.003°       5e-5     7e-4
-Hamilton, split     0.074°   0.018°       8e-5     8e-5
-Hamilton, fourth    0.034°   0.002°       2e-6     2e-6
+                    error, 3 orbits     drift, 10 orbits
+evaluations/orbit      240      480        240
+Newton, space       1.892°   0.114°       2e-4
+Newton, body        0.229°   0.011°       1e-4
+Lagrange, angles    0.060°   0.003°       5e-5
+Hamilton, split     0.074°   0.018°       8e-5
+Hamilton, fourth    0.034°   0.002°       2e-6
 ```
 
-Read the columns from left to right.
-
-*Accuracy.* All versions approach the same motion. With twice the work, the error of the
-fourth-order methods becomes about sixteen times smaller, and that of the simple splitting
-four times, as it should be. The best and the worst differ by a factor of fifty. But look at
-who is where. The first two lines are the same physics, the same style and the same
-integrator, and they differ by a factor of eight, only because the momentum is written down
-in another frame. Lagrange's version uses the same integrator again and is better still. *Which
-variables you choose* matters more here than whose name is on the method.
-
-*Long runs.* In the last two columns the picture is different. For all three versions with
-Runge–Kutta, the drift is about ten times larger after ten times as many orbits. For the two
-splittings it stays the same. This is what Chapter 17 promised. It does not depend on the
-variables but on the structure of the step.
+All versions approach the same motion. With twice the work, the error of the fourth-order
+methods becomes about sixteen times smaller, and that of the simple splitting four times, as
+it should be. The best and the worst differ by a factor of fifty. But look at who is where.
+The first two lines are the same physics, the same style and the same integrator, and they
+differ by a factor of eight, only because the momentum is written down in another frame.
+Lagrange's version uses the same integrator again and is better still. *Which variables you
+choose* matters more here than whose name is on the method.
 
 The second experiment is less friendly. The satellite is released with a fast tilt, more
 than twice the rate of the orbit. It tumbles, and its long axis comes close to the direction
@@ -503,21 +496,41 @@ perpendicular to the orbit, which is the pole of our angles:
 over the pole: budget 2.175500
 from the Lagrangian: 2.175500
 
-                    error, 3 orbits     drift of the budget
-evaluations/orbit      240      480     10 orb.  100 orb.
-Newton, space       1.862°   0.112°       5e-3     5e-2
-Newton, body        0.475°   0.022°       1e-3     8e-3
-Lagrange, angles    3.223°   0.215°       1e-1   failed
-Hamilton, split     3.496°   0.907°       6e-4     6e-4
-Hamilton, fourth    0.170°   0.011°       3e-5     4e-5
+                    error, 3 orbits     drift, 10 orbits
+evaluations/orbit      240      480        240
+Newton, space       1.862°   0.112°       5e-3
+Newton, body        0.475°   0.022°       1e-3
+Lagrange, angles    3.223°   0.215°       1e-1
+Hamilton, split     3.496°   0.907°       6e-4
+Hamilton, fourth    0.170°   0.011°       3e-5
+
+Lagrange after 20 orbits: failed
 ```
 
 Lagrange's version loses its lead and later its life. At a tilt of 90°, pitch and spin turn
 in the same plane, and no combination of the three rates describes a turn in the third. In
 the eighth orbit the satellite comes within two degrees of this pole. The rates become very
-large, the steps are too coarse for them, and somewhere before the hundredth orbit the
-numbers are no longer finite. Nothing special happens to the satellite there. Only the
-coordinates fail. The versions with rotors do not notice.
+large, the steps are too coarse for them, and before the twentieth orbit the numbers are no
+longer finite. Nothing special happens to the satellite there. Only the coordinates fail.
+The versions with rotors do not notice.
+
+The third experiment is about long runs. The satellite is released almost at rest, close to
+the vertical, and we watch the budget for 1, 10 and 100 orbits, always with 240 evaluations
+per orbit:
+
+```text
+a quiet release: drift of the budget
+orbits               1      10     100
+Newton, space     1e-6    8e-6    8e-5
+Newton, body      4e-7    4e-6    4e-5
+Lagrange, angles  4e-7    4e-6    4e-5
+Hamilton, split   6e-6    7e-6    7e-6
+Hamilton, fourth  2e-7    3e-7    3e-7
+```
+
+For all three versions with Runge–Kutta, the drift is about ten times larger after ten times
+as many orbits. For the two splittings it stays the same. This is what Chapter 17 promised.
+It does not depend on the variables but on the structure of the step.
 
 ## What did we count?
 
@@ -538,14 +551,14 @@ Then the comparison looks like this:
 
 ```text
 the same time: drift of the budget
-orbits              100    1000   10000
-Newton, body       6e-8    7e-7    6e-6
-Hamilton, fourth   2e-6    3e-6    3e-6
+orbits             100    1000   10000
+Newton, body      2e-9    2e-8    2e-7
+Hamilton, fourth  3e-7    3e-7    3e-7
 ```
 
-For a thousand orbits, more than two months of flight, the standard method wins. Its drift
-grows and that of the splitting does not, so the lines must cross. But they cross only after
-several thousand orbits.
+Even after ten thousand orbits, almost two years of flight, the standard method is still
+ahead. Its drift grows and that of the splitting does not, so the lines must cross. But for
+this quiet motion they cross only beyond the end of the table.
 
 This does not contradict Chapter 17. Both statements are correct: the splitting step has the
 better long-term behavior, and for this problem you may never live long enough to need it.
@@ -571,6 +584,13 @@ but one can keep an honest log. Here is ours.
   `Bivector3` stores $\mathbf{e} _{31}$. Lagrange's version uses the general type because it
   must work with dual numbers, so one minus sign is needed when the results are translated.
   The comparison of the budgets was the test for it.
+- **A second computer.** At first we measured the long runs with the release of the first
+  experiment. On another computer, the program printed other digits. Its sine and cosine
+  differ from ours in the sixteenth digit, and that was enough, because the motion after
+  that release is chaotic in the sense of Chapter 19. A change of the start by $10^{-15}$
+  had the same effect. The quiet release of the third experiment is regular, and its digits
+  are the same everywhere. A number that depends on the last digit of the sine does not
+  belong in a table.
 - **The size.** Without the shared parts, Hamilton's version has about 45 lines, and that
   includes the step that is now in the library. Newton's and Lagrange's have about twice as
   many. Newton's needs addition and scaling for its state, Lagrange's a translation from
@@ -687,9 +707,8 @@ arrow.
 
 **"The version with the conserved budget is the most accurate one."** A small drift says
 that the calculated motion lies close to the right surface in phase space. It may still be
-at the wrong place on that surface. In the first table, the simple splitting has a smaller
-drift than Lagrange's version after a hundred orbits and a slightly larger error after
-three.
+at the wrong place on that surface. In the second table, the simple splitting has half the
+drift of Newton's version in the body, and seven times its error.
 
 **"All three versions gave the same result, so the model is right."** They share the model.
 If we had made a mistake in the potential, all three would agree on the wrong satellite.
@@ -710,7 +729,7 @@ and only a real satellite could check the assumptions behind it.
 - Angles fail at their poles. Runge–Kutta methods drift in proportion to the time,
   splittings do not.
 - Counted in torques, the splitting wins. Counted in time, the standard method wins for the
-  first thousands of orbits. Always ask what was counted.
+  first ten thousand orbits. Always ask what was counted.
 
 ## Exercises
 
