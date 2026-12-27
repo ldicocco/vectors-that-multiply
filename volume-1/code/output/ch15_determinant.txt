@@ -1,0 +1,25 @@
+shear of e1, e2, e3: e1, e1 + e2, e3
+shear of e12:        e12
+shear of e23:        e13 + e23
+F(a b)   = 1 + e12
+F(a)F(b) = 3 + e12
+rotation of e1:      1.0 e2
+rotation of e12:     1.0 e12
+
+start     det        volume 0.1667
+stretch   2.0    -> volume 0.3333
+shear     1.0    -> volume 0.3333
+rotation  1.0    -> volume 0.3333
+mirror    -1.0   -> volume -0.3333
+in one map: det -2.0
+triangles turned over: volume 0.3333
+
+roof e12 - e23, normal -e1 + e3
+stretched roof line:   2 e1 + e3
+normal as an arrow:    -2 e1 + e3, off by -3
+normal from the plane: -e1 + 2 e3, off by 0
+
+x        = 2 e1 - e2 + 0.5 e3
+F(x)     = -1.00 e1 + 3.00 e2 + 0.50 e3
+back     = 2.00 e1 - 1.00 e2 + 0.50 e3
+an area  = e12 + 2 e23, there and back 1.00 e12 + 2.00 e23

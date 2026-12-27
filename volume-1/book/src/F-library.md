@@ -13,13 +13,16 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `algebra` | the trait `Algebra`, the macro `algebra!`, `G2`, `G3`, `Pga2`, `Pga3`, `Sta`, `Cga3` | 11 |
 | `multivector` | `Multivector<A, T>`, the general engine | 12, 13 |
 | `scalar` | the traits `Scalar` and `Real` | 12, 20 |
+| `subspace` | `dual`, `complement`, `vee`, `inverse`, `along`, `join`, `meet`, `reciprocal_frame` | 14 |
+| `linear` | `LinearMap`, `PrincipalAxes` | 15 |
+| `versor` | `Versor`, and `exp` for multivectors | 16 |
 | `dual` | `Dual`, `gradient`: derivatives | 20 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
 
-`Algebra`, `Approx`, `Blade`, `Dual`, `Multivector`, `Real` and `Scalar` can also be
-imported directly from `bladeworks`.
+`Algebra`, `Approx`, `Blade`, `Dual`, `LinearMap`, `Multivector`, `Real`, `Scalar` and
+`Versor` can also be imported directly from `bladeworks`.
 
 ## Which type is it?
 
@@ -72,7 +75,7 @@ The engine, with whole numbers and with another algebra:
 {{#include ../../code/output/appf_tour.txt:16:20}}
 ```
 
-And a derivative:
+A derivative:
 
 ```rust
 {{#include ../../code/examples/appf_tour.rs:dual}}
@@ -82,13 +85,23 @@ And a derivative:
 {{#include ../../code/output/appf_tour.txt:22:22}}
 ```
 
+And geometry with the engine:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:geometry}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:24:28}}
+```
+
 ## Conventions of the code
 
 - **`Option` for what can fail.** `inverse`, `normalized`, `along`, `reflect`, `Rotor3::new`
   and `Rotor3::between` return `None` where the mathematics has no answer, usually for a
   zero vector.
-- **Everything is `Copy`.** Vectors, rotors and multivectors behave like numbers, and
-  methods take `self`.
+- **Elements are `Copy`.** Vectors, rotors, multivectors and versors behave like numbers,
+  and their methods take `self`. A `LinearMap` stores a list and is passed by reference.
 - **Public fields where every value is valid,** as in `Vector3`. Private fields where not,
   as in `Rotor3`.
 - **`Display` for people, `Debug` for programmers.** `{}` prints `3 e1 + 2 e12`, and `{:.2}`
@@ -106,4 +119,9 @@ And a derivative:
 | `Rotor3` | matrix, quaternion | `to_matrix()`, `to_quaternion()` |
 | quaternion `[w, x, y, z]` | `Rotor3` | `Rotor3::from_quaternion(q)` |
 | any type of `plane` or `space`, except rotors | `Multivector` | `Multivector::from(value)` |
+| normal vector | `Versor` | `Versor::mirror(normal)` |
+| bivector of any algebra | `Versor` | `Versor::exp(turn)` |
+| `Rotor3` | `Versor<G3>` | `Versor::from(rotor)` |
+| `Versor` | `LinearMap`, `Multivector` | `LinearMap::from(versor)`, `Multivector::from(versor)` |
+| `LinearMap` that keeps lengths | `Versor` | `Versor::from_map(&map)` |
 | `Rotor2`, `Rotor3` | `Even2`, `Even3` | `Even3::from(rotor)`, and then as above |

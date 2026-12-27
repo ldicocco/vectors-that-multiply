@@ -73,6 +73,6 @@ and rate, because then the conserved quantity is stored and not computed.
 
 ## Open questions
 
-- How are principal planes found for a real body? That needs the eigenvalues of a symmetric map
-  (Volume 1, Chapter 15). Here: only bodies with known axes.
+- Principal planes of a real body: `LinearMap::principal_axes` of Volume 1, Chapter 15 finds them.
+  Here: only bodies with known axes, or one example that starts from that chapter's bracket?
 - Derive the formula for the period of the flips, or only measure it?

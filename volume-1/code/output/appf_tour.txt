@@ -20,3 +20,9 @@ e1 ⌋ M      2 + 2 e23
 in Sta      1.5
 
 x² + √x     5.4142, slope 4.3536
+
+normal      e3
+meet        e2
+shadow      e1
+volumes     grow by 8
+motion      -0.878 e1 - 0.479 e2

@@ -217,3 +217,58 @@ of the cube.
 **5.** $(1 + \mathbf{e}_1)^2 = 2 + 2\mathbf{e}_1$ has the squared size 8, not $2^2 = 4$. It
 can also be smaller, even zero: $(\mathbf{e}_2 - \mathbf{e} _{12})^2 = 0$, although
 $\mathbf{e}_2 - \mathbf{e} _{12}$ is not zero.
+
+## Chapter 14
+
+**1.** They agree for the grades 2 and 3 and have opposite signs for 0 and 1. For example,
+the dual of $\mathbf{e}_1$ is $-\mathbf{e} _{23}$ and its complement $\mathbf{e} _{23}$, and
+for $\mathbf{e} _{12}$ both are $\mathbf{e}_3$.
+
+**2.** $\mathbf{e} _{12} \vee \mathbf{e} _{34} = 1$, a number: the planes span everything and
+share only the origin. $\mathbf{e} _{12} \vee \mathbf{e} _{23} = 0$, because the two planes
+span only three of the four dimensions. `join` finds $\mathbf{e} _{123}$, and `meet` finds
+$\mathbf{e}_2$.
+
+**3.** If $\mathbf{a}$ lies in $B$, then $\mathbf{a} \wedge B = 0$ and
+$\mathbf{a} \rfloor B = \mathbf{a}B$, so $P_B(\mathbf{a}) = \mathbf{a}BB^{-1} = \mathbf{a}$.
+The projection of a blade is zero if it contains a direction perpendicular to $B$.
+
+**4.** The reciprocal frame of the cube is $\mathbf{e}_k/s$ with the side $s$. The distances
+are 2.0269, 1.4332 and 1.1702 Å, and the angles 44.67°, 65.02° and 82.33°.
+
+## Chapter 15
+
+**1.** The determinant is $2 \cdot 2 - 1 \cdot 1 = 3$. The eigenvectors are
+$\mathbf{e}_1 + \mathbf{e}_2$ with the eigenvalue 3 and $\mathbf{e}_1 - \mathbf{e}_2$ with 1.
+The determinant is the product of the eigenvalues.
+
+**2.** The determinant is 0. The eigenvalues are 1, 1 and 0: vectors of the plane stay, and
+the normal disappears. An area becomes its shadow, as computed by `along`.
+
+**3.**
+$\mathbf{a} \cdot F(G(\mathbf{b})) = \overline{F}(\mathbf{a}) \cdot G(\mathbf{b}) = \overline{G}(\overline{F}(\mathbf{a})) \cdot \mathbf{b}$.
+The adjoint of $\overline{F}F$ is $\overline{F}\enspace \overline{\overline{F}} = \overline{F}F$.
+
+**4.** $S'(\mathbf{a}) = S(\mathbf{a}) + m\thinspace (\mathbf{a} \cdot \mathbf{c})\thinspace \mathbf{c}$. For
+a plane in which the body turns, the moment of inertia grows by $m$ times the square of the
+part of $\mathbf{c}$ that lies in this plane, which is the square of the distance between
+the two axes.
+
+## Chapter 16
+
+**1.** For an even number of dimensions, since $I$ has as many factors as there are
+dimensions. In the plane it is the half turn.
+
+**2.** The line $x = c$ goes to $x = c + 2$, and $y = c$ to $y = -c$: a shift combined with
+a mirror along the way. It is the motion from each footprint to the next one of the other
+foot.
+
+**3.** The product has the terms $1$, `g01`, `g02` and `g12`. The last one squares to $-1$
+and belongs to a rotation: two boosts in different directions are a boost *and* a rotation.
+
+**4.** With 18 terms the result is of the order $10^{10}$, and with 100 terms the error is
+still $2 \cdot 10^{-4}$, no matter how many more you add. The largest term is about
+$8 \cdot 10^{11}$, and an `f64` keeps only 16 of its digits. With halving, the error is
+$3 \cdot 10^{-15}$.
+
+**5.** By $2\delta$.

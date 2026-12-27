@@ -1,0 +1,12 @@
+Ω = e12: L = 14.86 e12 + 1.15 e13 + 4.15 e23
+spread 15.86 along 0.918 e1 - 0.081 e2 - 0.387 e3
+spread  0.57 along -0.009 e1 + 0.975 e2 - 0.224 e3
+spread  4.20 along 0.396 e1 + 0.209 e2 + 0.894 e3
+moment  4.77 in the plane -0.387 e12 + 0.081 e13 + 0.918 e23
+moment 20.06 in the plane -0.224 e12 - 0.975 e13 - 0.009 e23
+moment 16.43 in the plane 0.894 e12 - 0.209 e13 + 0.396 e23
+Inertia { yz: 4.77, zx: 20.06, xy: 16.43 }
+
+normal of the table    -0.1955 e1 + 0.0975 e2 + 0.9758 e3
+true normal            -0.1952 e1 + 0.0976 e2 + 0.9759 e3
+roughness              0.108 cm

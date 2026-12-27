@@ -1,0 +1,22 @@
+A = a ∧ b            = e12 + e13 - e23
+(a + b) ∧ (a - b)    = -2 e12 - 2 e13 + 2 e23
+(2a - 3b) ∧ A        = 0
+e1 ∧ A               = -e123
+normal n = A*        = -e1 - e2 + e3
+n ⌋ A                = 0
+
+L = A ∨ floor        = -e1 + e2
+L ∧ A, L ∧ floor     = 0, 0
+floor ∨ A            = e1 - e2
+A ∨ 2A               = 0
+tolerance 1e-6: they share 1.0 e12
+tolerance 1e-12: they share 1.0 e1
+
+x = 3 e1 + e2 + 2 e3 = (2.333 e1 + 0.333 e2 + 2.667 e3) + (0.667 e1 + 0.667 e2 - 0.667 e3)
+shadow of e12: 0.333 e12 + 0.333 e13 - 0.333 e23, size 0.577
+
+edge b1              = -1.4332 e1 + 1.4332 e2 + 1.4332 e3
+reciprocal of b1     = 0.3489 e2 + 0.3489 e3
+products with edges  = [1.0, 0.0, 0.0]
+distance of planes   = 2.0269 Å
+X-rays turned by     = 44.67°

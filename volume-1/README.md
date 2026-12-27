@@ -8,7 +8,7 @@ Part III builds a general engine that multiplies in every geometric algebra. Par
 for geometry: subspaces, linear maps, points and lines, rigid motions, spheres. Part V adds
 derivatives and ends with a satellite.
 
-**Status:** Chapters 1–13 and the appendices are written; Chapters 14–23 are sketches.
+**Status:** Chapters 1–16 and the appendices are written; Chapters 17–23 are sketches.
 
 The examples are in [`code/`](code/); run them from there, for example
 `cargo run --example ch04_products`. The library is in [`bladeworks/`](../bladeworks/).
@@ -51,9 +51,9 @@ The examples are in [`code/`](code/); run them from there, for example
 
 | | Chapter |
 |---|---|
-| 14 | [Subspaces: Duality, Meet and Join](book/chapters/14-subspaces.md) *(sketch)* |
-| 15 | [Linear Maps](book/chapters/15-linear-maps.md) *(sketch)* |
-| 16 | [Versors: One Formula for Every Motion](book/chapters/16-versors.md) *(sketch)* |
+| 14 | [Subspaces: Duality, Meet and Join](book/chapters/14-subspaces.md) |
+| 15 | [Linear Maps](book/chapters/15-linear-maps.md) |
+| 16 | [Versors: One Formula for Every Motion](book/chapters/16-versors.md) |
 | 17 | [The Projective Plane: Points and Lines](book/chapters/17-projective-plane.md) *(sketch)* |
 | 18 | [Rigid Motions in Space](book/chapters/18-rigid-motions.md) *(sketch)* |
 | 19 | [Circles and Spheres](book/chapters/19-circles-spheres.md) *(sketch)* |

@@ -13,13 +13,16 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `algebra` | the trait `Algebra`, the macro `algebra!`, `G2`, `G3`, `Pga2`, `Pga3`, `Sta`, `Cga3` | 11 |
 | `multivector` | `Multivector<A, T>`, the general engine | 12, 13 |
 | `scalar` | the traits `Scalar` and `Real` | 12, 20 |
+| `subspace` | `dual`, `complement`, `vee`, `inverse`, `along`, `join`, `meet`, `reciprocal_frame` | 14 |
+| `linear` | `LinearMap`, `PrincipalAxes` | 15 |
+| `versor` | `Versor`, and `exp` for multivectors | 16 |
 | `dual` | `Dual`, `gradient`: derivatives | 20 |
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
 
-`Algebra`, `Approx`, `Blade`, `Dual`, `Multivector`, `Real` and `Scalar` can also be
-imported directly from `bladeworks`.
+`Algebra`, `Approx`, `Blade`, `Dual`, `LinearMap`, `Multivector`, `Real`, `Scalar` and
+`Versor` can also be imported directly from `bladeworks`.
 
 ## Which type is it?
 
@@ -111,7 +114,7 @@ e1 ⌋ M      2 + 2 e23
 in Sta      1.5
 ```
 
-And a derivative:
+A derivative:
 
 ```rust
 let x = Dual::variable(2.0);
@@ -123,13 +126,37 @@ println!("\nx² + √x     {:.4}, slope {:.4}", y.value, y.slope);
 x² + √x     5.4142, slope 4.3536
 ```
 
+And geometry with the engine:
+
+```rust
+let [e1, e2, e3] = [0, 1, 2].map(Multivector::<G3>::basis);
+let (floor, wall) = (e1.wedge(e2), e2.wedge(e3));
+println!("\nnormal      {}", floor.dual());
+println!("meet        {}", floor.vee(wall));
+let slope = (e1 + e3).along(floor).ok_or("the floor is zero")?;
+println!("shadow      {slope}");
+let double = LinearMap::from_fn(|v: Multivector<G3>| v * 2.0);
+println!("volumes     grow by {}", double.determinant());
+let mirror = Versor::mirror(e1).ok_or("the normal is zero")?;
+let motion = Versor::exp(floor * 0.5) * mirror;
+println!("motion      {:.3}", motion.apply(e1));
+```
+
+```text
+normal      e3
+meet        e2
+shadow      e1
+volumes     grow by 8
+motion      -0.878 e1 - 0.479 e2
+```
+
 ## Conventions of the code
 
 - **`Option` for what can fail.** `inverse`, `normalized`, `along`, `reflect`, `Rotor3::new`
   and `Rotor3::between` return `None` where the mathematics has no answer, usually for a
   zero vector.
-- **Everything is `Copy`.** Vectors, rotors and multivectors behave like numbers, and
-  methods take `self`.
+- **Elements are `Copy`.** Vectors, rotors, multivectors and versors behave like numbers,
+  and their methods take `self`. A `LinearMap` stores a list and is passed by reference.
 - **Public fields where every value is valid,** as in `Vector3`. Private fields where not,
   as in `Rotor3`.
 - **`Display` for people, `Debug` for programmers.** `{}` prints `3 e1 + 2 e12`, and `{:.2}`
@@ -147,4 +174,9 @@ x² + √x     5.4142, slope 4.3536
 | `Rotor3` | matrix, quaternion | `to_matrix()`, `to_quaternion()` |
 | quaternion `[w, x, y, z]` | `Rotor3` | `Rotor3::from_quaternion(q)` |
 | any type of `plane` or `space`, except rotors | `Multivector` | `Multivector::from(value)` |
+| normal vector | `Versor` | `Versor::mirror(normal)` |
+| bivector of any algebra | `Versor` | `Versor::exp(turn)` |
+| `Rotor3` | `Versor<G3>` | `Versor::from(rotor)` |
+| `Versor` | `LinearMap`, `Multivector` | `LinearMap::from(versor)`, `Multivector::from(versor)` |
+| `LinearMap` that keeps lengths | `Versor` | `Versor::from_map(&map)` |
 | `Rotor2`, `Rotor3` | `Even2`, `Even3` | `Even3::from(rotor)`, and then as above |

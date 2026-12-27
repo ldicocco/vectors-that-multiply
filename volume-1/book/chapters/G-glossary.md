@@ -1,5 +1,9 @@
 # Appendix G · Glossary
 
+**Adjoint.** The partner $\overline{F}$ of a linear map, with
+$\mathbf{a} \cdot F(\mathbf{b}) = \overline{F}(\mathbf{a}) \cdot \mathbf{b}$. For matrices,
+the transpose. Chapter 15.
+
 **Algebra.** A set of things that can be added, scaled and multiplied, with the usual rules
 except that the order of factors may matter. Chapter 1.
 
@@ -30,6 +34,9 @@ Chapter 11, and Volume 3.
 **Commutator product.** Half of the difference $AB - BA$. For two bivectors it is a
 bivector. Chapter 13.
 
+**Complement.** The missing factors of a blade: $A \wedge \overline{A} = I$. It replaces the
+dual in algebras with a zero square. Chapter 14.
+
 **Contraction.** $A \rfloor B$: what remains of $B$ when $A$ is taken out of it. Chapters 7
 and 13.
 
@@ -40,10 +47,13 @@ product of the columns of its matrix. Chapters 3, 13 and 15.
 product of two vectors. Chapters 2 and 4.
 
 **Dual.** The perpendicular counterpart: in space, the normal of a plane or the plane of a
-normal. Found by multiplying by $I$, up to a sign. Chapter 7.
+normal; in general, everything perpendicular to a blade. $A^\ast = A\thinspace I^{-1}$. Chapters 7 and 14.
 
 **Dual number.** $a + b\varepsilon$ with $\varepsilon^2 = 0$. It calculates derivatives. Not
 related to the *dual* above. Chapters 11 and 20.
+
+**Eigenvector, eigenvalue.** A vector that a linear map only stretches, and the factor. The
+same can be said of a plane. Chapter 15.
 
 **Even element.** A sum of terms with even grades: products of an even number of vectors.
 Chapter 4.
@@ -68,6 +78,15 @@ Chapter 6.
 
 **Inverse.** $\mathbf{a}^{-1}$ with $\mathbf{a}\mathbf{a}^{-1} = 1$. Chapter 1.
 
+**Join.** The smallest subspace that contains two others. Chapter 14.
+
+**Linear map.** A map that respects sums and multiples of vectors. Chapter 15.
+
+**Marker trait.** A trait without methods that records a fact about a type, such as
+`Nondegenerate`. Chapter 14.
+
+**Meet.** The subspace that two others have in common. Chapter 14.
+
 **Multivector.** A sum of terms of any grades; the general element of a geometric algebra.
 Chapter 12.
 
@@ -82,6 +101,12 @@ sign. Chapter 3.
 **Outer product.** $\mathbf{a} \wedge \mathbf{b}$, the area that two vectors span; for more
 factors, the volume and so on. Zero if the factors are linearly dependent. Chapters 3 and 13.
 
+**Outermorphism.** A linear map of vectors, extended to all blades by
+$F(\mathbf{a} \wedge \mathbf{b}) = F(\mathbf{a}) \wedge F(\mathbf{b})$. Chapter 15.
+
+**Principal planes, principal axes.** The perpendicular planes in which a body turns without
+wobbling, and their normals. Chapter 15.
+
 **Property test.** A test that checks a law on many random values. Chapter 2.
 
 **Pseudoscalar.** The usual name for multiples of $I$, the elements of the highest grade.
@@ -89,6 +114,13 @@ This course says "unit area" or "unit volume" where it can. Chapter 7.
 
 **Quaternion.** A number $w + xi + yj + zk$ with Hamilton's rules; an even element of the
 algebra of space. Chapter 9.
+
+**Rapidity.** The "angle" $\eta$ of a boost; the speed is $\tanh\eta$ in units of the speed
+of light. Chapter 16.
+
+**Reciprocal frame.** Vectors $\mathbf{b}_i$ that read off the components in a frame
+$\mathbf{a}_j$ that need not be perpendicular: $\mathbf{b}_i \cdot \mathbf{a}_j$ is 1 for
+$i = j$ and otherwise 0. Chapter 14.
 
 **Representation.** A set of concrete objects, often matrices, that multiply like the
 elements of an algebra. Chapter 9.
@@ -114,11 +146,14 @@ Chapter 9.
 **Spinor.** In this course an even element that is multiplied by a rotor from one side only.
 Chapter 9, and Volume 3.
 
+**Subspace.** A line, a plane or a space through the origin. Blades represent subspaces.
+Chapter 14.
+
 **Trivector.** An element of grade 3: an oriented volume. Chapter 7.
 
 **Vector.** An element of grade 1: a length with a direction. Chapters 1 and 2.
 
-**Versor.** A product of vectors that have inverses. It describes a sequence of reflections.
-Chapter 16.
+**Versor.** A product of vectors that have inverses. It describes a sequence of reflections:
+every rotation, translation and boost is one. Chapter 16.
 
 **Zero-sized type.** A type whose values need no memory, such as `G3`. Chapter 11.

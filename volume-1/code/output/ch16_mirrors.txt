@@ -1,0 +1,13 @@
+ray in       0.2 e1 - 0.3 e2 - 0.9 e3
+one mirror   -0.2 e1 - 0.3 e2 - 0.9 e3
+two mirrors  -0.2 e1 + 0.3 e2 - 0.9 e3
+all three    -0.2 e1 + 0.3 e2 + 0.9 e3
+V            -e123
+tilted       -0.200000 e1 + 0.300000 e2 + 0.900000 e3
+crooked: off by 5.0 km at the distance of the Moon
+
+half turn    turns by 180.0°, V = -0.707 e13 + 0.707 e23
+camera axes  turns by 90.0°, V = 0.707 - 0.707 e23
+y and z swap contains a mirror, V = 0.707 e2 - 0.707 e3
+from a file  turns by 73.7°, V = 0.800 - 0.400 e12 + 0.400 e13 + 0.200 e23
+with a typo  changes lengths or angles

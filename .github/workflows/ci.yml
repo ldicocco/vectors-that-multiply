@@ -92,5 +92,6 @@ jobs:
           workspaces: viewer
       - run: cargo clippy --all-targets -- -D warnings
         working-directory: viewer
-      - run: cargo test
+      # The profile of the viewer optimizes Bevy. For the tests that only costs time.
+      - run: cargo test --config 'profile.dev.package."*".opt-level=0'
         working-directory: viewer

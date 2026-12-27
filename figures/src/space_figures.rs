@@ -9,10 +9,10 @@ use crate::canvas::{Anchor, Canvas, Color};
 use crate::plane_figures::v;
 
 /// A camera that looks at the origin from the front, the right and above.
-struct Camera(Rotor3);
+pub struct Camera(Rotor3);
 
 impl Camera {
-    fn new() -> Self {
+    pub fn new() -> Self {
         let turn = |plane, degrees: f64| {
             Rotor3::new(plane, degrees.to_radians()).expect("the plane is not zero")
         };
@@ -20,7 +20,7 @@ impl Camera {
         Self(turn(Bivector3::E23, -68.0) * turn(Bivector3::E12, -115.0))
     }
 
-    fn see(&self, point: Vector3) -> Vector2 {
+    pub fn see(&self, point: Vector3) -> Vector2 {
         let Vector3 { x, y, .. } = self.0.rotate(point);
         Vector2::new(x, y)
     }

@@ -20,7 +20,7 @@ projective geometric algebra, and its rules are the ones you know.
 - how a line $ax + by + c = 0$ becomes a vector, and a point a bivector;
 - intersection and join, without a special case for parallel lines;
 - how to read distances and angles off a product;
-- why the dual of Chapter 14 fails here, and the complement that replaces it;
+- how the complement of Chapter 14 joins points where the dual fails;
 - rotations around any point, and translations, as products of two mirrors.
 
 ## Lines are vectors
@@ -89,8 +89,7 @@ with a negative weight: it is the same point, with the opposite sense of rotatio
 
 ## Open questions
 
-- The name and home of the complement: next to `dual` in Chapter 14's module, or here.
 - Types: `Line2` and `Point2` as wrappers around `Multivector<Pga2>`, for clearer signatures?
   The wrappers would prepare Volume 4, Chapter 2.
-- Fix the orientation of the join once (the library uses $P \vee Q$ from $P$ to $Q$) and test
-  it, since the literature disagrees.
+- Test the orientation of the join. With the library's `vee`, the points $(0,0)$ and $(1,0)$ give
+  the line $\mathbf{e}_2$, positive above. The literature disagrees about the sign.

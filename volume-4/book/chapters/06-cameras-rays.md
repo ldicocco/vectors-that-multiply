@@ -62,8 +62,8 @@ and writes the image file by hand.
 
 ## Open questions
 
-- Sign conventions for the join in `Pga3`: fix them in Volume 1, Chapter 14, and test the
-  triangle criterion for both orientations.
+- The sign of the join in `Pga3` follows from `vee` (Volume 1, Chapter 14). Test the triangle
+  criterion for both orientations.
 - Which image format needs no dependency and displays on GitHub? Perhaps a small PNG
   writer without compression.
 - Is a path tracer too much for one chapter? Direct light with shadows may be enough.

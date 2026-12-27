@@ -3,6 +3,7 @@
 //! Run with `cargo run` in `figures/`, or `python3 tools/build_book.py figures`.
 
 mod canvas;
+mod geometry_figures;
 mod mechanics_figures;
 mod plane_figures;
 mod space_figures;
@@ -27,6 +28,20 @@ const FIGURES: &[Figure] = &[
     (1, "ch07-wheel-and-mirror", space_figures::wheel_and_mirror),
     (1, "ch08-rotor", space_figures::rotor),
     (1, "ch11-three-circles", plane_figures::three_circles),
+    (1, "ch14-meet", geometry_figures::meet),
+    (1, "ch14-reciprocal", geometry_figures::reciprocal),
+    (
+        1,
+        "ch15-square-and-circle",
+        geometry_figures::square_and_circle,
+    ),
+    (1, "ch15-normals", geometry_figures::normals),
+    (
+        1,
+        "ch16-parallel-mirrors",
+        geometry_figures::parallel_mirrors,
+    ),
+    (1, "ch16-corner", geometry_figures::corner),
     (2, "ch11-tennis-racket", mechanics_figures::tennis_racket),
     (2, "ch15-phase-portrait", mechanics_figures::phase_portrait),
     (2, "ch15-phase-areas", mechanics_figures::phase_areas),

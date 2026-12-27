@@ -96,8 +96,8 @@ TeX between dollars, readable both on GitHub (MathJax) and in the PDF (pandoc �
 Display math has `$$` on lines of its own. No `aligned`, `align` or `\boldsymbol`: write one
 display block per line of a calculation.
 
-GitHub's Markdown interferes with formulas. The build repairs `\,` and line breaks inside
-`$…$` for `book/chapters/`. You must avoid the rest, and `check` finds most of it: a formula
+GitHub's Markdown interferes with formulas. The build repairs `\,`, `*` and line breaks
+inside `$…$` for `book/chapters/`. You must avoid the rest, and `check` finds most of it: a formula
 right after a quotation mark, a formula inside `*emphasis*`, and a line of display math that
 begins with `+ `, `- ` or a number and a period.
 
@@ -112,6 +112,10 @@ begins with `+ `, `- ` or a number and a period.
 | outer product, contraction, commutator product | $\wedge$, $\rfloor$, $\times$ between bivectors | |
 | reverse | $\widetilde{R}$ | |
 | part of grade $k$ | $\langle M \rangle_k$, $\langle M \rangle$ for $k = 0$ | |
+| dual, complement | $A^* = A\,I^{-1}$, $\overline{A}$ with $A \wedge \overline{A} = I$ | |
+| meet | $A \vee B = B^* \rfloor A$ | `vee` |
+| linear map, adjoint | $F$, $\overline{F}$ | |
+| versor | $V$; acts by $V M V^{-1}$, with $\widehat{M}$ if odd | |
 | algebra | $\mathcal{G}(p,q,r)$ | |
 
 Volume 3 writes spacetime vectors in plain italics ($x$, $p$), and says so.

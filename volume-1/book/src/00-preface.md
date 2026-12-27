@@ -82,13 +82,13 @@ geometric algebra.
 subspaces, rigid motions, spheres and derivatives.
 
 > [!NOTE]
-> This edition is in progress. Chapters 14 to 23 are *sketches*: each has its opening, its
+> This edition is in progress. Chapters 17 to 23 are *sketches*: each has its opening, its
 > sections with the key formulas, the programs it will contain, and its open questions. The
 > first line of a sketch says that it is one.
 
 Read Parts I and II in order. If you are impatient to see the engine, you can read
-Chapters 10 to 13 right after Chapter 7. Volume 2 needs Parts I to III, and Volume 4 needs
-nothing beyond this volume.
+Chapters 10 to 13 right after Chapter 7. Volume 2 needs Parts I to III, and later chapters
+of this volume only where it says so. Volume 4 needs nothing beyond this volume.
 
 ## Conventions
 

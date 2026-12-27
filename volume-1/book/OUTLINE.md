@@ -20,7 +20,7 @@ hand-written types against it; Parts IV and V use the engine.
 rotation*: from Chapter 6 to spacetime in Volume 3. *Tests as proofs' little siblings*: laws
 are checked on random input, exactly where possible.
 
-Chapters 1–13 and the appendices are written; Chapters 14–23 are sketches.
+Chapters 1–16 and the appendices are written; Chapters 17–23 are sketches.
 
 ## Part I — The Plane
 
@@ -75,10 +75,16 @@ Chapters 1–13 and the appendices are written; Chapters 14–23 are sketches.
 
 14. **Subspaces** (`14-subspaces.md`). Blades as subspaces; duality; meet and join;
     projection; factoring blades; reciprocal frames; linear systems by outer products.
+    *Physics:* X-rays and crystals. *Code:* `subspace`; `ch14_planes_and_lines.rs`,
+    `ch14_linear_system.rs`; compile-fail `ch14_dual_needs_squares.rs`.
 15. **Linear Maps** (`15-linear-maps.md`). Outermorphisms; the determinant as the factor of the
     pseudoscalar; adjoint and inverse; eigenvectors and eigenplanes; the inertia map.
+    *Computer science:* meshes, normals, fitting a plane to points. *Code:* `linear`;
+    `ch15_determinant.rs`, `ch15_inertia.rs`.
 16. **Versors** (`16-versors.md`). Every orthogonal map is a product of reflections; Pin and
     Spin; exponentials of bivectors in any signature: rotation, boost, translation.
+    *Physics:* moving clocks, reflectors on the Moon. *Code:* `versor`;
+    `ch16_exponentials.rs`, `ch16_mirrors.rs`.
 17. **The Projective Plane** (`17-projective-plane.md`). `Pga2`: lines as vectors, points as
     bivectors, intersection and join without special cases.
 18. **Rigid Motions in Space** (`18-rigid-motions.md`). `Pga3`: planes, lines, points; motors;

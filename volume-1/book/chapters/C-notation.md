@@ -25,6 +25,11 @@ this course, the reasons for them, and how to translate.
 | $\widehat{M}$ | grade involution | 13 | `m.involute()` |
 | $\langle M \rangle_k$, $\langle M \rangle$ | part of grade $k$, of grade 0 | 13 | `m.grade(k)`, `m.scalar()` |
 | $\mathbf{a}^{-1}$ | inverse | 1 | `a.inverse()` |
+| $M^\ast$ | dual, $M\thinspace I^{-1}$ | 14 | `m.dual()`, back with `undual` |
+| $\overline{M}$ | complement | 14 | `m.complement()` |
+| $M \vee N$ | meet, read "vee" | 14 | `m.vee(n)` |
+| $F$, $\overline{F}$ | a linear map and its adjoint | 15 | `LinearMap`, `f.adjoint()` |
+| $V$ | a versor | 16 | `Versor<A>` |
 | $\mathcal{G}(p,q,r)$ | algebra with $p$, $q$, $r$ basis vectors of square $1$, $-1$, $0$ | 11 | `G3`, `Sta`, … |
 
 $|\mathbf{a}|$ is a length, $|B|$ the size of an area.
@@ -43,7 +48,12 @@ by the sign of $\mathbf{e} _{31}$.
 
 **Duality.** In space, the plane that belongs to a vector is $I\mathbf{a}$, and the normal
 of a plane is $-IB$. Since $I$ commutes with everything in space, the side does not matter.
-In other dimensions it does.
+In other dimensions it does, and there the dual is $M\thinspace I^{-1}$, with $I^{-1}$ on the right.
+
+**Meet.** $A \vee B = B^\ast \rfloor A$, so that a common factor in the middle comes out with a
+plus sign:
+$(\mathbf{a} \wedge \mathbf{c}) \vee (\mathbf{c} \wedge \mathbf{b}) = [\mathbf{a} \wedge \mathbf{c} \wedge \mathbf{b}]\thinspace \mathbf{c}$.
+Other books take the factors in the other order.
 
 **Contraction.** We use the left contraction, which takes the first factor out of the second
 one. Its result is zero if the first has the higher grade.
@@ -76,7 +86,7 @@ square zero, scaled so that $X \cdot Y = -\frac12 d^2$, where $d$ is the distanc
 |---|---|
 | $i$ (plane geometry) | $\mathbf{e} _{12}$, acting on vectors from the right |
 | $z = x + iy$ | $\mathbf{e}_1\mathbf{x}$ |
-| conjugate $\bar{z}$, $q^*$ | reverse |
+| conjugate $\bar{z}$, $q^\ast$ | reverse |
 | quaternion units $i, j, k$ | $-\mathbf{e} _{23}, -\mathbf{e} _{31}, -\mathbf{e} _{12}$ |
 | $q\thinspace v\thinspace q^{-1}$ with a pure quaternion $v$ | $R\thinspace \mathbf{x}\thinspace \widetilde{R}$ with a vector $\mathbf{x}$ |
 | Pauli matrices $\sigma_1, \sigma_2, \sigma_3$ | $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ |
@@ -88,6 +98,11 @@ square zero, scaled so that $X \cdot Y = -\frac12 d^2$, where $d$ is the distanc
 |---|---|
 | determinant of the columns $\mathbf{a}, \mathbf{b}, \dots$ | their outer product, divided by $I$ |
 | linearly dependent | outer product zero |
+| subspace spanned by vectors | their outer product, a blade |
+| orthogonal complement | dual |
+| transposed matrix | adjoint |
+| orthogonal matrix | versor |
+| inverse transpose, for normals | not needed: map the plane, then take the dual |
 | rotation matrix | rotor; the columns are $R\thinspace \mathbf{e}_k\widetilde{R}$ |
 | skew-symmetric 3×3 matrix | bivector |
 | $\mathbf{a}\mathbf{b}^{\mathsf T}$, a matrix | *not* $\mathbf{a}\mathbf{b}$: the notation is alike, the objects are different |

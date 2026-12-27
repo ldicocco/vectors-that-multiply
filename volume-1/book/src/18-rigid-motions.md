@@ -89,7 +89,7 @@ so with a measurement.
 
 ## Open questions
 
-- A `Motor` type of eight numbers, or a wrapper around `Multivector<Pga3>` with sixteen? The
-  wrapper is shorter; Volume 4, Chapter 2 is about the other choice.
+- Is `Versor<Pga3>` from Chapter 16 enough, or does the chapter need a type `Motor` with eight
+  numbers? The first exists already; Volume 4, Chapter 2 is about the second.
 - The logarithm near zero angle: a closed formula with two thresholds, and tests on both sides.
 - How to normalize an element that is almost a motor; the formula takes a dual square root.

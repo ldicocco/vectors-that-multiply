@@ -1,0 +1,26 @@
+plane: the plane squares to -1
+  0.0: 1.000 e1
+  0.5: 0.878 e1 + 0.479 e2
+  1.0: 0.540 e1 + 0.841 e2
+  1.5: 0.071 e1 + 0.997 e2
+projective plane: the plane squares to 0
+  0.0: 1.000 e1
+  0.5: -0.500 e0 + 1.000 e1
+  1.0: -1.000 e0 + 1.000 e1
+  1.5: -1.500 e0 + 1.000 e1
+spacetime: the plane squares to 1
+  0.0: 1.000 g0
+  0.5: 1.128 g0 + 0.521 g1
+  1.0: 1.543 g0 + 1.175 g1
+  1.5: 2.352 g0 + 2.129 g1
+
+two parallel mirrors: V = 1 - 3 e01
+x = 1 goes to -7 e0 + e1
+y = 5 goes to -5 e0 + e2
+
+  speed   one second of the traveler takes
+  0.0997  1.0050 s
+  0.4621  1.1276 s
+  0.7616  1.5431 s
+  0.9640  3.7622 s
+  0.9999  74.2099 s

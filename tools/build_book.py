@@ -364,6 +364,8 @@ def github_math(text: str) -> str:
         # `}_{` can begin or end emphasis; after a space it can only begin it, so that no
         # pair is ever found. Inline formulas must also stay on one line.
         tex = re.sub(r"(?<=\S)_(?=[^A-Za-z0-9])", " _", tex)
+        # Two stars in a paragraph, as in `$A^*$ … $B^*$`, are emphasis as well.
+        tex = re.sub(r"\*(?=([A-Za-z])?)", lambda c: r"\ast " if c[1] else r"\ast", tex)
         return re.sub(r"\s*\n\s*(> ?)?", " ", tex)
 
     parts, prose, inside = [], [], False

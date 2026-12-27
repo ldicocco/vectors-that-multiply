@@ -1,0 +1,8 @@
+error[E0599]: the method `dual` exists for struct `Multivector<Pga3>`, but its trait bounds were not satisfied
+ --> compile_fail/ch14_dual_needs_squares.rs:8:11
+  |
+8 |     plane.dual()
+  |           ^^^^ method cannot be called on `Multivector<Pga3>` due to unsatisfied trait bounds
+  |
+  = note: the following trait bounds were not satisfied:
+          `Pga3: Nondegenerate`

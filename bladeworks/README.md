@@ -13,6 +13,9 @@ chapters that build it.
 | `blade` | basis blades as bit patterns | Volume 1, Chapter 10 |
 | `algebra` | signatures, and algebras as types | Volume 1, Chapter 11 |
 | `scalar`, `multivector` | general multivectors over any algebra | Volume 1, Chapters 12–13 |
+| `subspace` | duality, meet and join, projection, reciprocal frames | Volume 1, Chapter 14 |
+| `linear` | linear maps of vectors, areas and volumes; principal axes | Volume 1, Chapter 15 |
+| `versor` | mirrors, exponentials and all the motions they make | Volume 1, Chapter 16 |
 | `dual` | dual numbers: exact derivatives | Volume 1, Chapter 20 |
 | `mechanics` | integrators, rigid bodies, phase space | Volume 2 |
 | `approx`, `random` | support for tests and examples | Volume 1, Chapter 2 |

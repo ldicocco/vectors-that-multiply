@@ -6,7 +6,7 @@
 use bladeworks::algebra::{G3, Sta};
 use bladeworks::plane::{Even2, Rotor2, Vector2};
 use bladeworks::space::{Bivector3, Rotor3, Vector3};
-use bladeworks::{Dual, Multivector, Real};
+use bladeworks::{Dual, LinearMap, Multivector, Real, Versor};
 
 fn main() -> Result<(), &'static str> {
     // ANCHOR: plane
@@ -50,5 +50,19 @@ fn main() -> Result<(), &'static str> {
     let y = x * x + x.sqrt();
     println!("\nx² + √x     {:.4}, slope {:.4}", y.value, y.slope);
     // ANCHOR_END: dual
+
+    // ANCHOR: geometry
+    let [e1, e2, e3] = [0, 1, 2].map(Multivector::<G3>::basis);
+    let (floor, wall) = (e1.wedge(e2), e2.wedge(e3));
+    println!("\nnormal      {}", floor.dual());
+    println!("meet        {}", floor.vee(wall));
+    let slope = (e1 + e3).along(floor).ok_or("the floor is zero")?;
+    println!("shadow      {slope}");
+    let double = LinearMap::from_fn(|v: Multivector<G3>| v * 2.0);
+    println!("volumes     grow by {}", double.determinant());
+    let mirror = Versor::mirror(e1).ok_or("the normal is zero")?;
+    let motion = Versor::exp(floor * 0.5) * mirror;
+    println!("motion      {:.3}", motion.apply(e1));
+    // ANCHOR_END: geometry
     Ok(())
 }
