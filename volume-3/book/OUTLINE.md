@@ -18,7 +18,7 @@ sketches. Signature of spacetime (+,−,−,−); units with c = 1 from Chapter 
 ## Part II — Electromagnetism
 
 4. **Static Fields.** Coulomb, Biot–Savart; the magnetic field as a bivector; field lines.
-5. **Maxwell in One Equation.** (∂/∂t + ∇)F = J with F = E + IB in space's own algebra; what
+5. **Maxwell in One Equation.** (∂/∂t + ∇)F = ρ − J with F = E + IB in space's own algebra; what
    the single equation contains and what it does not add.
 6. **Light.** Plane waves, polarization as a rotor in time, reflection and Fresnel, energy flow.
 7. **Simulating Waves.** Yee's scheme as geometric calculus on a grid; a waveguide, an antenna.

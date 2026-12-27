@@ -12,8 +12,7 @@ only the outer product has physical meaning, not the metric.
 No previous Lagrangian or Hamiltonian mechanics.
 
 **Library.** `bladeworks::mechanics`. **Status.** Chapters 11 and 15 (the pilots) and
-Appendix A are being written; the rest are sketches. They come first because they carry the
-risk.
+Appendix A are written; the rest are sketches. Written first because they carry the risk.
 
 ## Part I — Newton
 
@@ -56,12 +55,12 @@ risk.
     (Liouville), Poisson bracket as ∇f ∧ ∇g; the pendulum's phase portrait; Euler's method
     creates area, leapfrog does not; what the metric of phase space is and is not.
 16. **Many Degrees of Freedom.** One plane per degree of freedom; the symplectic bivector J;
-    ẋ = ∇H ⌋ J up to sign; Poisson brackets; canonical transformations; the balanced algebra
+    ẋ = −∇H ⌋ J; Poisson brackets; canonical transformations; the balanced algebra
     𝒢(n,n), which needs no metric on phase space.
 17. **Integrators That Keep the Area.** Splitting; leapfrog, Yoshida's fourth order; shadow
-    Hamiltonians; the solar system for a million years.
-18. **Hamilton's Rigid Body.** The Lie–Poisson bracket on bivectors, {f, g}(M) = −M · (∇f × ∇g)
-    up to sign; Casimirs; the splitting integrator already in `RigidBody::free_step`; the top.
+    Hamiltonians; the solar system for 100,000 years.
+18. **Hamilton's Rigid Body.** The Lie–Poisson bracket on bivectors, {f, g}(M) = M · (∇f × ∇g);
+    Casimirs; the splitting integrator already in `RigidBody::free_step`; the top.
 19. **Order, Chaos and Waves.** Poincaré sections; the double pendulum; action–angle variables;
     Hamilton–Jacobi and the road to wave mechanics (Volume 3).
 

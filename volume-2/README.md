@@ -11,9 +11,8 @@ The volume has a question: geometric algebra is good at geometry, but is it also
 language for Lagrangian and Hamiltonian mechanics? Chapter 1 asks it, Chapter 21 answers
 it, and the chapters in between collect the evidence, for and against.
 
-**Status:** in progress. Chapters 11 and 15 and Appendix A come first, because they carry
-the riskiest claims. Their programs run already (`code/examples/`), and their text is being
-written. The other chapters are sketches: plans with
+**Status:** in progress. Chapters 11 and 15 and Appendix A are written, because they carry
+the riskiest claims and had to come first. The other chapters are sketches: plans with
 draft prose, whose key formulas have been checked numerically unless they are marked
 "(check)".
 
@@ -49,7 +48,7 @@ You need Volume 1, Parts I to III. The few chapters that use more of it say so.
 |---|---|
 | 9 | [Least Action](book/chapters/09-least-action.md) *(sketch)* |
 | 10 | [Derivatives by Multivectors](book/chapters/10-multivector-derivatives.md) *(sketch)* |
-| 11 | Lagrangians with Rotors (planned) |
+| 11 | [Lagrangians with Rotors](book/chapters/11-rotor-lagrangians.md) |
 | 12 | [Symmetry and Conservation](book/chapters/12-symmetry.md) *(sketch)* |
 | 13 | [Constraints](book/chapters/13-constraints.md) *(sketch)* |
 | 14 | [Small Oscillations](book/chapters/14-small-oscillations.md) *(sketch)* |
@@ -58,7 +57,7 @@ You need Volume 1, Parts I to III. The few chapters that use more of it say so.
 
 | | Chapter |
 |---|---|
-| 15 | Phase Space Is a Plane (planned) |
+| 15 | [Phase Space Is a Plane](book/chapters/15-phase-plane.md) |
 | 16 | [Many Degrees of Freedom](book/chapters/16-many-degrees-of-freedom.md) *(sketch)* |
 | 17 | [Integrators That Keep the Area](book/chapters/17-symplectic-integrators.md) *(sketch)* |
 | 18 | [Hamilton's Rigid Body](book/chapters/18-hamiltons-rigid-body.md) *(sketch)* |
@@ -75,7 +74,7 @@ You need Volume 1, Parts I to III. The few chapters that use more of it say so.
 
 | | Chapter |
 |---|---|
-| A | Mechanics Formulas (planned) |
+| A | [Mechanics Formulas](book/chapters/A-mechanics-formulas.md) |
 | B | [Integrators at a Glance](book/chapters/B-integrators.md) *(sketch)* |
 | C | [Calculus of Variations in Five Pages](book/chapters/C-variations.md) *(sketch)* |
 <!-- toc:end -->

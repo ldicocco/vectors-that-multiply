@@ -1,0 +1,96 @@
+name: CI
+
+# On every push to main and every pull request, and by hand (Actions > CI > Run workflow).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  library:
+    name: Library
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: -D warnings
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v5
+      # rust-toolchain.toml names the compiler and its components; rustup installs it.
+      - run: rustup show active-toolchain || rustup toolchain install
+      - name: Formatting
+        run: |
+          for package in bladeworks figures viewer volume-1/code volume-2/code; do
+            (cd "$package" && cargo fmt --check)
+          done
+      - name: Lints
+        run: |
+          for package in bladeworks figures volume-1/code volume-2/code; do
+            (cd "$package" && cargo clippy --all-targets)
+          done
+      - run: cargo test
+        working-directory: bladeworks
+      - run: cargo doc --no-deps
+        working-directory: bladeworks
+
+  msrv:
+    name: Library with the oldest supported compiler
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check with the rust-version of Cargo.toml
+        working-directory: bladeworks
+        run: |
+          version=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+          rustup toolchain install "$version" --profile minimal
+          cargo "+$version" check
+
+  book:
+    name: Book
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup show active-toolchain || rustup toolchain install
+      - name: Examples print what the book shows, and rejected programs are rejected
+        run: python3 tools/run_examples.py
+      - name: Includes, formulas, links and references
+        run: python3 tools/build_book.py check
+      - name: Generated chapters, figures and contents are up to date
+        run: |
+          python3 tools/build_book.py figures
+          python3 tools/build_book.py md
+          python3 tools/build_book.py readme
+          git diff --exit-code -- 'volume-*/book/chapters' 'volume-*/book/images' 'volume-*/README.md' README.md
+
+  viewer:
+    name: Viewer
+    runs-on: ubuntu-latest
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup show active-toolchain || rustup toolchain install
+      - name: Install Bevy's Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ pkg-config libx11-dev libasound2-dev libudev-dev libxkbcommon-x11-0 \
+            libwayland-dev libxkbcommon-dev
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: viewer
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: viewer
+      - run: cargo test
+        working-directory: viewer

@@ -20,7 +20,7 @@ hand-written types against it; Parts IV and V use the engine.
 rotation*: from Chapter 6 to spacetime in Volume 3. *Tests as proofs' little siblings*: laws
 are checked on random input, exactly where possible.
 
-Chapters 1–13 are written; Chapters 14–23 are sketches; the appendices come next.
+Chapters 1–13 and the appendices are written; Chapters 14–23 are sketches.
 
 ## Part I — The Plane
 

@@ -1,0 +1,109 @@
+# The Library at a Glance
+
+This appendix is a map of `bladeworks`. The full documentation of every item is a command
+away: `cargo doc --open` in the directory `bladeworks/`.
+
+## Modules
+
+| Module | Contents | Chapters |
+|---|---|---|
+| `plane` | `Vector2`, `Bivector2`, `Even2`, `Rotor2`, `polygon_area` | 2 to 6 |
+| `space` | `Vector3`, `Bivector3`, `Trivector3`, `Even3`, `Odd3`, `Rotor3` | 7 to 9 |
+| `blade` | `Blade`: a basis blade as a bit pattern | 10 |
+| `algebra` | the trait `Algebra`, the macro `algebra!`, `G2`, `G3`, `Pga2`, `Pga3`, `Sta`, `Cga3` | 11 |
+| `multivector` | `Multivector<A, T>`, the general engine | 12, 13 |
+| `scalar` | the traits `Scalar` and `Real` | 12, 20 |
+| `dual` | `Dual`, `gradient`: derivatives | 20 |
+| `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
+| `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
+| `random` | `Random`: reproducible random numbers for tests | 2 |
+
+`Algebra`, `Approx`, `Blade`, `Dual`, `Multivector`, `Real` and `Scalar` can also be
+imported directly from `bladeworks`.
+
+## Which type is it?
+
+The types of the plane and of space record in their name what an element contains. The
+operator `*` chooses the result:
+
+| Left | Right | Result in the plane | Result in space |
+|---|---|---|---|
+| vector | vector | `Even2` | `Even3` |
+| even | vector | `Vector2` | `Odd3` |
+| vector | even | `Vector2` | `Odd3` |
+| even | even | `Even2` | `Even3` |
+| vector | bivector | `Vector2` | `Odd3` |
+| rotor | rotor | `Rotor2` | `Rotor3` |
+
+An odd element of space has two parts, a vector and a volume, and they are the fields
+`vector` and `trivector` of `Odd3`. If you know that one of them is zero, take the other:
+`(a * b * a).vector`.
+
+## A tour
+
+The program `code/examples/appf_tour.rs` uses the most important functions once. First, the
+plane:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:plane}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:1:6}}
+```
+
+Space:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:space}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:8:14}}
+```
+
+The engine, with whole numbers and with another algebra:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:engine}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:16:20}}
+```
+
+And a derivative:
+
+```rust
+{{#include ../../code/examples/appf_tour.rs:dual}}
+```
+
+```text
+{{#include ../../code/output/appf_tour.txt:22:22}}
+```
+
+## Conventions of the code
+
+- **`Option` for what can fail.** `inverse`, `normalized`, `along`, `reflect`, `Rotor3::new`
+  and `Rotor3::between` return `None` where the mathematics has no answer, usually for a
+  zero vector.
+- **Everything is `Copy`.** Vectors, rotors and multivectors behave like numbers, and
+  methods take `self`.
+- **Public fields where every value is valid,** as in `Vector3`. Private fields where not,
+  as in `Rotor3`.
+- **`Display` for people, `Debug` for programmers.** `{}` prints `3 e1 + 2 e12`, and `{:.2}`
+  sets the number of decimals.
+- **No unsafe code** and no dependencies.
+
+## From one type to another
+
+| From | To | How |
+|---|---|---|
+| angle | `Rotor2` | `Rotor2::new(angle)` |
+| plane and angle | `Rotor3` | `Rotor3::new(plane, angle)` |
+| bivector whose size is the angle | `Rotor3` | `Rotor3::exp(turn)`, and back with `log` |
+| vector | its perpendicular plane | `v.plane()`, and back with `dual` |
+| `Rotor3` | matrix, quaternion | `to_matrix()`, `to_quaternion()` |
+| quaternion `[w, x, y, z]` | `Rotor3` | `Rotor3::from_quaternion(q)` |
+| any type of `plane` or `space`, except rotors | `Multivector` | `Multivector::from(value)` |
+| `Rotor2`, `Rotor3` | `Even2`, `Even3` | `Even3::from(rotor)`, and then as above |

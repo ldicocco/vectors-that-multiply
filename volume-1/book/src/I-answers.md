@@ -1,0 +1,219 @@
+# Answers to Selected Exercises
+
+These are results and short arguments, not complete solutions. Where an exercise asks for a
+program, the answer says what it should print. The numbers were checked with the library.
+
+## Chapter 1
+
+**1.** $\mathbf{a}\mathbf{b} = 2 + 2\,\mathbf{e}_{12}$ and
+$\mathbf{b}\mathbf{a} = 2 - 2\,\mathbf{e}_{12}$. The sum is 4, the difference
+$4\,\mathbf{e}_{12}$.
+
+**2.**
+$\mathbf{a}\mathbf{b} + \mathbf{b}\mathbf{a} = (\mathbf{a} + \mathbf{b})^2 - \mathbf{a}^2 - \mathbf{b}^2$,
+and the right side contains only squares of vectors.
+
+**3.** The law of cosines:
+$|\mathbf{c}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 - 2|\mathbf{a}||\mathbf{b}|\cos\theta$.
+
+**4.** $\mathbf{e}_{12}\mathbf{a} = \mathbf{e}_1 - 3\mathbf{e}_2$, a quarter turn clockwise.
+From the right, $\mathbf{a}\,\mathbf{e}_{12} = -\mathbf{e}_1 + 3\mathbf{e}_2$, a quarter
+turn counterclockwise.
+
+## Chapter 2
+
+**2.** The wind has a component of 21.2 m/s along the route and 21.2 m/s across it. The
+pilot must cancel the second one, and steers by $\arcsin(21.2/250) = 4.9°$ to the left of
+the route, at 40.1° from north. The plane covers 270 m/s over ground.
+
+**3.** Yes. For parallel vectors both sides are equal on paper, and rounding can make the
+left one larger by a tiny amount.
+
+**4.** Both sides compute `x * x + y * y` with the same operations in the same order, so
+even the rounding errors are equal.
+
+## Chapter 3
+
+**1.** From the first corner the edges are $(3, 1)$ and $(1, 4)$, and
+$\frac12(3 \cdot 4 - 1 \cdot 1) = 5.5$. From the origin, the three outer products are $-2$,
+$16$ and $-3$, with the sum 11.
+
+**2.** With $\mathbf{p}_i + \mathbf{t}$, each term gets the additional parts
+$\mathbf{t} \wedge \mathbf{p}_{i+1} + \mathbf{p}_i \wedge \mathbf{t} = \mathbf{t} \wedge (\mathbf{p}_{i+1} - \mathbf{p}_i)$.
+The sum over all edges of a closed polygon is $\mathbf{t} \wedge 0 = 0$.
+
+**3.** $x = \dfrac{\mathbf{c} \wedge \mathbf{b}}{\mathbf{a} \wedge \mathbf{b}}$ and
+$y = \dfrac{\mathbf{a} \wedge \mathbf{c}}{\mathbf{a} \wedge \mathbf{b}}$, which are ratios
+of areas.
+
+**4.** The point is inside if the three outer products (edge) $\wedge$ (point $-$ corner)
+have the same sign. Whether it is plus or minus depends on the order of the corners.
+
+**5.** If the extra force is $k\mathbf{v}$, then the area per time changes at the rate
+$\mathbf{x} \wedge k\mathbf{v}$, which is $k$ times itself. It grows or shrinks
+exponentially.
+
+## Chapter 4
+
+**1.** $-2\,\mathbf{e}_{12}$. The middle terms are
+$-\mathbf{e}_1\mathbf{e}_2 + \mathbf{e}_2\mathbf{e}_1$.
+
+**2.** $\mathbf{a}\mathbf{b}\mathbf{a} = 3\mathbf{e}_1 - 2\mathbf{e}_2$. The component along
+$\mathbf{a}$ stays, the other one is reversed.
+
+**3.** Multiplying by $\mathbf{b}$ from the right gives $\mathbf{a} \wedge \mathbf{b}$, a
+pure area. The number part of the product of the two vectors is zero, and that is their dot
+product.
+
+**4.** On the one hand
+$\mathbf{a}\mathbf{b}\mathbf{b}\mathbf{a} = |\mathbf{a}|^2|\mathbf{b}|^2$. On the other hand
+$(\mathbf{a} \cdot \mathbf{b} + \mathbf{a} \wedge \mathbf{b})(\mathbf{a} \cdot \mathbf{b} - \mathbf{a} \wedge \mathbf{b})$
+is the square of the number minus the square of the area, and the square of an area is
+negative.
+
+**5.** With a force $F$ at the angle $\beta$ above a ramp with the slope $\alpha$ and the
+friction $\mu$, the crate moves up if
+$F(\cos\beta + \mu\sin\beta) > mg(\sin\alpha + \mu\cos\alpha)$.
+
+## Chapter 5
+
+**1.**
+$\cos 3\theta = \cos^3\theta - 3\cos\theta\sin^2\theta = 4\cos^3\theta - 3\cos\theta$.
+
+**2.** $1$ and $-\frac12 \pm \frac{\sqrt3}{2}I$, the corners of an equilateral triangle on
+the unit circle.
+
+**3.** $\mathbf{v} = \mathbf{x}(-\gamma + I\omega)$. The angle is that of the even element,
+`omega.atan2(-gamma)`. It is more than 90° and does not depend on the time.
+
+**5.** $f = \frac{1}{2\pi\sqrt{LC}} = 503.3$ Hz. At this frequency only the resistance is
+left, so half of it doubles the current.
+
+## Chapter 6
+
+**1.** $\mathbf{e}_1 + 3\mathbf{e}_2$.
+
+**2.** A single reflection. The first two make a rotation, which can also be made with two
+mirrors of which the second equals the third reflection's. These two cancel.
+
+**3.** For parallel mirrors, $\mathbf{n}\mathbf{m} = \pm1$, and the direction does not
+change. At a right angle, $\mathbf{n}\mathbf{m}$ is a unit area, the rotor of a half turn.
+
+**4.** `Rotor2::from_mirrors(halfway, to)` with `halfway` the sum of the two unit vectors.
+It does not exist if one vector is zero or if they are opposite, because then the sum is
+zero.
+
+**5.** The error says that the tuple struct's constructor is not visible because its field
+is private (E0423). `normalize` divides by the length, so every value it returns has length
+1, and it returns `None` for zero.
+
+## Chapter 7
+
+**1.** $\mathbf{e}_{12}\mathbf{e}_{23} = -\mathbf{e}_{31}$ and
+$\mathbf{e}_{23}\mathbf{e}_{12} = \mathbf{e}_{31}$. Different basis planes anticommute.
+
+**3.** $\sqrt3 \approx 1.732$.
+
+**4.** The three vectors are dependent exactly if they lie in one plane, and then the box is
+flat. Angles fail for a zero vector, and they need three comparisons.
+
+**5.** The plane of the wheel is unchanged, and the wheel in the mirror turns in the same
+way. The arrow of the axis is reversed by the mirror, although the turning is not. So this
+time the axis points the wrong way.
+
+## Chapter 8
+
+**1.** A half turn in the plane $\mathbf{e}_{31}$.
+
+**2.** By $2\alpha$. The number in the product of the rotors is
+$\pm\mathbf{m} \cdot \mathbf{n} = \pm\cos\alpha$, the cosine of half the angle.
+
+**3.** In the plane $\mathbf{e}_{23}$, in which no command was given. The angle is close to
+$h^2$: 0.00999 for $h = 0.1$ and 0.0001000 for $h = 0.01$.
+
+**4.** With $R = s + C$, the sum $\sum_k \mathbf{e}_k\widetilde{R}\,\mathbf{e}_k$ is
+$3s + C = 4s - \widetilde{R}$. Multiplied by $R$ from the left and with 1 added, this gives
+$4sR$. It is zero for half turns, where $s = 0$.
+
+## Chapter 9
+
+**1.** $ki = \mathbf{e}_{12}\mathbf{e}_{23} = -\mathbf{e}_{31} = j$ and
+$ji = \mathbf{e}_{31}\mathbf{e}_{23} = \mathbf{e}_{12} = -k$.
+
+**2.** With the number first, it is zero: a half turn about the axis $(0, 1, 1)$. With the
+number last, it is a quarter turn about the third axis.
+
+**3.** The angle is $2\arccos|q \cdot p|$. Without the absolute value, two equal rotations
+with opposite signs would seem to be 360° apart.
+
+**4.** $\sigma_1\sigma_2 = i\sigma_3$ and $\sigma_2\sigma_3 = i\sigma_1$, for
+$\mathbf{e}_{12}$ and $\mathbf{e}_{23}$. The matrix of the rotor has the entries
+$e^{-i\theta/2}$ and $e^{i\theta/2}$ in its diagonal.
+
+**5.** With $R = s + C$, compute $\mathbf{t} = -\mathbf{x} \rfloor C$ and then
+$\mathbf{x}' = \mathbf{x} + 2s\,\mathbf{t} - 2\,\mathbf{t} \rfloor C$. Each contraction
+takes six multiplications.
+
+## Chapter 10
+
+**1.** Shared: `0010`. Left: `1101`, which is $\mathbf{e}_{134}$. Two swaps, so the sign is
+$+$.
+
+**2.** The number and $\mathbf{e}_{123}$ commute with everything, and every blade with
+itself. In addition a vector commutes with the plane perpendicular to it: $\mathbf{e}_1$
+with $\mathbf{e}_{23}$, $\mathbf{e}_2$ with $\mathbf{e}_{13}$, $\mathbf{e}_3$ with
+$\mathbf{e}_{12}$.
+
+**3.** A factor of $a$ that $b$ does not contain passes $s$ others, one that it contains
+only $s - 1$. Together $rs - m$ swaps.
+
+**4.** $I$ commutes with all vectors if $n$ is odd. If all basis vectors have the square 1,
+then $I^2 = +1$ for $n = 1, 4, 5, 8, 9, \dots$, when the remainder of $n$ divided by 4 is 0
+or 1.
+
+## Chapter 11
+
+**1.** Split-complex numbers with $a = \pm b$, because $(a + bj)(a - bj) = a^2 - b^2$. Dual
+numbers with $a = 0$.
+
+**2.** The bivector `tx` squares to 1, where that of the plane squares to $-1$. It generates
+boosts.
+
+**3.** $365 + 364j$, so the speed is $\frac{364}{365}$ of the speed of light. $a^2 - b^2$ is
+$9^3 = 729$ after three steps and always positive. For light it would have to be 0.
+
+**4.** For example $\mathcal{G}(2,1,0)$. Three is odd, so $I$ commutes with vectors. The
+sign from sorting is $-1$, and an odd number of negative squares cancels it.
+
+## Chapter 12
+
+**1.** 9 for two vectors, $32 \cdot 32 = 1024$ for two general elements of `Cga3`.
+
+**3.** Three tests fail: `counting_agrees_with_sorting`, `unit_blades_square_as_expected`,
+and `the_engine_agrees_with_the_hand_written_types`. The laws still hold. The changed
+function counts each shared factor as an additional swap, so every square gets the opposite
+sign. The result is a consistent geometric algebra with a different signature. Laws can show
+that a product is *a* geometric product, but not that it is the one you meant.
+
+**5.** The traveling clock shows $4 + 4 = 8$ seconds, the other one 10.
+$\mathbf{u} + \mathbf{v} = 10\gamma_0$ is *longer* than the sum of the two parts, in
+contrast to a triangle on paper.
+
+## Chapter 13
+
+**1.** In space 0 and 2: $\mathbf{e}_{12}\mathbf{e}_{12} = -1$ and
+$\mathbf{e}_{12}\mathbf{e}_{23} = \mathbf{e}_{13}$. Two planes in space always share a
+direction. In four dimensions also 4: $\mathbf{e}_{12}\mathbf{e}_{34}$.
+
+**2.** The number part is not zero only if both blades are equal, and then $ab = ba$. A
+bilinear statement that holds for the basis holds for all elements.
+
+**3.**
+$x = \dfrac{\mathbf{d} \wedge \mathbf{b} \wedge \mathbf{c}}{\mathbf{a} \wedge \mathbf{b} \wedge \mathbf{c}}$.
+
+**4.** 2.70 g/cm³. The primitive cell has the volume 2 in units of half the side, a quarter
+of the cube.
+
+**5.** $(1 + \mathbf{e}_1)^2 = 2 + 2\mathbf{e}_1$ has the squared size 8, not $2^2 = 4$. It
+can also be smaller, even zero: $(\mathbf{e}_2 - \mathbf{e}_{12})^2 = 0$, although
+$\mathbf{e}_2 - \mathbf{e}_{12}$ is not zero.

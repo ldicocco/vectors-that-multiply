@@ -3,7 +3,8 @@
 > [!NOTE]
 > **Sketch.** This chapter is planned, not written. *Builds on:* Chapters 8, 16 and 17.
 > *Library:* new module `pga3`, with `Motor`. *Programs:* `ch18_screw`,
-> `ch18_formats` (headless); a view of a screw motion.
+> `ch18_formats` (headless); a view of a screw motion, with its axis as a line and a mirror
+> as a plane.
 
 Pick up a book and put it down somewhere else, turned any way you like. However complicated
 your movement was, the same result can be reached by one simple motion: a turn around some

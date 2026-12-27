@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Sketch.** This chapter is planned, not written. *Builds on:* Chapters 11, 14, 16 and 18.
 > *Library:* new module `cga3`. *Programs:* `ch19_trilateration`, `ch19_inversion`
-> (headless).
+> (headless); a view of two spheres and the circle in which they meet.
 
 A receiver hears three transmitters and knows its distance from each. Where is it? Each
 distance puts it on a sphere; three spheres meet in two points, and common sense picks one.

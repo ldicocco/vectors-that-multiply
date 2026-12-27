@@ -96,6 +96,11 @@ TeX between dollars, readable both on GitHub (MathJax) and in the PDF (pandoc â†
 Display math has `$$` on lines of its own. No `aligned`, `align` or `\boldsymbol`: write one
 display block per line of a calculation.
 
+GitHub's Markdown interferes with formulas. The build repairs `\,` and line breaks inside
+`$â€¦$` for `book/chapters/`. You must avoid the rest, and `check` finds most of it: a formula
+right after a quotation mark, a formula inside `*emphasis*`, and a line of display math that
+begins with `+ `, `- ` or a number and a period.
+
 | Object | Written | Example |
 |---|---|---|
 | number | italic lower case, Greek | $s$, $\theta$ |

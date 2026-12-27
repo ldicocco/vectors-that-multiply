@@ -1,0 +1,124 @@
+# Glossary
+
+**Algebra.** A set of things that can be added, scaled and multiplied, with the usual rules
+except that the order of factors may matter. Chapter 1.
+
+**Anticommute.** Two elements anticommute if exchanging them changes the sign: $ab = -ba$.
+Perpendicular vectors do. Chapter 1.
+
+**Associated type, associated constant.** A type or a constant that belongs to a trait's
+implementation. Chapter 11.
+
+**Associative.** $(ab)c = a(bc)$: brackets are not needed. Chapters 4 and 10.
+
+**Axial vector.** A vector that stands for a turning or an area, such as a torque or a
+magnetic field, and that behaves differently from an arrow in a mirror. In geometric algebra
+it is a bivector. Chapter 7.
+
+**Basis blade.** A product of different basis vectors, such as $\mathbf{e}_{13}$. An algebra
+with $n$ basis vectors has $2^n$. Chapter 10.
+
+**Bivector.** An element of grade 2: an oriented area, with a plane, a size and a sense of
+turning. Chapter 3.
+
+**Blade.** An outer product of vectors. It stands for the line, the plane or the space that
+they span. In space every bivector is a blade, in four dimensions not. Chapters 10 and 14.
+
+**Boost.** A change of velocity in relativity; a "rotation" in a plane that contains time.
+Chapter 11, and Volume 3.
+
+**Commutator product.** Half of the difference $AB - BA$. For two bivectors it is a
+bivector. Chapter 13.
+
+**Contraction.** $A \rfloor B$: what remains of $B$ when $A$ is taken out of it. Chapters 7
+and 13.
+
+**Determinant.** The factor by which a linear map changes areas or volumes; the outer
+product of the columns of its matrix. Chapters 3, 13 and 15.
+
+**Dot product.** The number $|\mathbf{a}||\mathbf{b}|\cos\theta$; the symmetric part of the
+product of two vectors. Chapters 2 and 4.
+
+**Dual.** The perpendicular counterpart: in space, the normal of a plane or the plane of a
+normal. Found by multiplying by $I$, up to a sign. Chapter 7.
+
+**Dual number.** $a + b\varepsilon$ with $\varepsilon^2 = 0$. It calculates derivatives. Not
+related to the *dual* above. Chapters 11 and 20.
+
+**Even element.** A sum of terms with even grades: products of an even number of vectors.
+Chapter 4.
+
+**Geometric product.** The associative product in which a vector times itself is the square
+of its length. Chapter 1.
+
+**Gimbal lock.** The loss of one direction of motion when a rotation is described by three
+angles and two of the axes coincide. Chapter 8.
+
+**Grade.** The number of vectors in a blade: 0 for numbers, 1 for vectors, 2 for areas, 3
+for volumes. Chapters 3 and 10.
+
+**Grade involution.** Replaces every vector by its opposite, so that odd grades change their
+sign. Chapter 13.
+
+**Impedance.** The ratio of voltage and current in a circuit with alternating current, an
+even element. Chapter 5.
+
+**Invariant.** A condition that all values of a type satisfy, such as "the length is 1".
+Chapter 6.
+
+**Inverse.** $\mathbf{a}^{-1}$ with $\mathbf{a}\mathbf{a}^{-1} = 1$. Chapter 1.
+
+**Multivector.** A sum of terms of any grades; the general element of a geometric algebra.
+Chapter 12.
+
+**Newtype.** A struct with a single field that gives an existing type a new meaning or an
+invariant. Chapters 6 and 10.
+
+**Normal.** A vector perpendicular to a line or to a plane. Chapter 6.
+
+**Orientation.** The sense of turning of an area, or the handedness of a volume. It is the
+sign. Chapter 3.
+
+**Outer product.** $\mathbf{a} \wedge \mathbf{b}$, the area that two vectors span; for more
+factors, the volume and so on. Zero if the factors are linearly dependent. Chapters 3 and 13.
+
+**Property test.** A test that checks a law on many random values. Chapter 2.
+
+**Pseudoscalar.** The usual name for multiples of $I$, the elements of the highest grade.
+This course says "unit area" or "unit volume" where it can. Chapter 7.
+
+**Quaternion.** A number $w + xi + yj + zk$ with Hamilton's rules; an even element of the
+algebra of space. Chapter 9.
+
+**Representation.** A set of concrete objects, often matrices, that multiply like the
+elements of an algebra. Chapter 9.
+
+**Reverse.** Writes all products backward. For rotors it is the inverse, for complex numbers
+the conjugate. Chapters 5 and 13.
+
+**Rotor.** A product of an even number of unit vectors. It rotates by
+$R\,\mathbf{x}\,\widetilde{R}$. Chapters 6 and 8.
+
+**Sandwich.** A product of the form $R\,\mathbf{x}\,\widetilde{R}$ or
+$\mathbf{n}\,\mathbf{x}\,\mathbf{n}^{-1}$. Chapter 6.
+
+**Scalar.** A number, when it is contrasted with vectors; an element of grade 0. Also the
+library's trait for types of coefficients. Chapter 12.
+
+**Signature.** The numbers $(p, q, r)$ of basis vectors with the squares $1$, $-1$ and $0$.
+Chapter 11.
+
+**Spin ½.** The property of particles whose state changes its sign after a full turn.
+Chapter 9.
+
+**Spinor.** In this course an even element that is multiplied by a rotor from one side only.
+Chapter 9, and Volume 3.
+
+**Trivector.** An element of grade 3: an oriented volume. Chapter 7.
+
+**Vector.** An element of grade 1: a length with a direction. Chapters 1 and 2.
+
+**Versor.** A product of vectors that have inverses. It describes a sequence of reflections.
+Chapter 16.
+
+**Zero-sized type.** A type whose values need no memory, such as `G3`. Chapter 11.

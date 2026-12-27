@@ -71,7 +71,7 @@ science: compensated summation, because after millions of steps rounding becomes
 
 ## Open questions
 
-- A million years, as the outline promises, takes a few million steps: fine in release mode, too
+- A million years would take a few million steps: fine in release mode, too
   slow for a snapshot test in debug mode. Shorten the run or give the example its own profile?
 - Initial data for the planets need a citable source.
 - Results must be the same on every processor for the snapshot. After so many steps, print few

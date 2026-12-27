@@ -4,6 +4,8 @@
 
 by Luciano Di Cocco
 
+[![CI](https://github.com/ldicocco/vectors-that-multiply/actions/workflows/ci.yml/badge.svg)](https://github.com/ldicocco/vectors-that-multiply/actions/workflows/ci.yml)
+
 Vectors can be added. This course is about what happens when they can also be
 **multiplied and divided**. The answer, geometric algebra, puts dot products, cross
 products, complex numbers, quaternions, rotation matrices and the spin matrices of quantum
@@ -19,8 +21,8 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 <!-- volumes:start -->
 | Volume | Title | Contents | Read |
 |---|---|---|---|
-| [1](volume-1/README.md) | The Algebra of Space | 13 of 23 chapters written, 0 of 9 appendices written | [PDF](volume-1/book/Vectors-That-Multiply-Volume-1.pdf) · [chapters](volume-1/README.md#contents) |
-| [2](volume-2/README.md) | Mechanics: Newton, Lagrange, Hamilton | 0 of 21 chapters written, 0 of 3 appendices written | [PDF](volume-2/book/Vectors-That-Multiply-Volume-2.pdf) · [chapters](volume-2/README.md#contents) |
+| [1](volume-1/README.md) | The Algebra of Space | 13 of 23 chapters written, 9 appendices | [PDF](volume-1/book/Vectors-That-Multiply-Volume-1.pdf) · [chapters](volume-1/README.md#contents) |
+| [2](volume-2/README.md) | Mechanics: Newton, Lagrange, Hamilton | 2 of 21 chapters written, 1 of 3 appendices written | [PDF](volume-2/book/Vectors-That-Multiply-Volume-2.pdf) · [chapters](volume-2/README.md#contents) |
 | [3](volume-3/README.md) | Fields, Spacetime and Quanta | 0 of 20 chapters written, 2 appendices | [PDF](volume-3/book/Vectors-That-Multiply-Volume-3.pdf) · [chapters](volume-3/README.md#contents) |
 | [4](volume-4/README.md) | Geometric Computing | 0 of 16 chapters written, 2 appendices | [PDF](volume-4/book/Vectors-That-Multiply-Volume-4.pdf) · [chapters](volume-4/README.md#contents) |
 <!-- volumes:end -->
@@ -37,17 +39,17 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 - **Volume 4, *Geometric Computing*,** turns to computer science: fast code, code generation,
   graphics, robotics, estimation, learning and qubits. It needs Volume 1 only.
 
-**Status: first edition, in progress.** Parts I to III of Volume 1 are written. Its appendices
-come next, and two pilot chapters of Volume 2: Chapter 11 (Lagrangians with rotors) and
-Chapter 15 (Hamilton's equations in the phase plane), whose programs exist already. Every
-other chapter has a *sketch*: its opening, its sections and key formulas, its programs and its
-open questions. Sketches are marked as such on their first line.
+**Status: first edition, in progress.** Parts I to III of Volume 1 and its appendices are
+written, and so are two pilot chapters of Volume 2: Chapter 11 (Lagrangians with rotors) and
+Chapter 15 (Hamilton's equations in the phase plane). Every other chapter has a *sketch*: its
+opening, its sections and key formulas, its programs and its open questions. Sketches are
+marked as such on their first line.
 
 ## What you need to know
 
 Mathematics and physics from the end of high school, the dot product and 2×2 matrices, and
-enough Rust to read structs, traits, generics and iterators. An appendix of Volume 1 will
-refresh the mathematics.
+enough Rust to read structs, traits, generics and iterators. Volume 1's
+[Appendix D](volume-1/book/chapters/D-mathematics.md) refreshes the mathematics.
 
 ## Running the code
 
@@ -64,8 +66,13 @@ cargo test                                  # the library's tests
 cargo doc --open                            # its documentation
 ```
 
-Interactive 3D views with [Bevy](https://bevy.org) are planned, in a package of their own
-(`viewer/`), so that nothing else depends on it.
+The interactive 3D views use [Bevy](https://bevy.org) and are optional; the first build
+takes a few minutes on most machines. See [`viewer/`](viewer/README.md):
+
+```sh
+cd viewer
+cargo run --example rotor
+```
 
 ## Repository layout
 
@@ -82,6 +89,7 @@ volume-N/
     Vectors-That-Multiply-Volume-N.pdf   generated: the whole volume
   code/           the volume's examples, rejected programs and output snapshots
 figures/          draws the geometric figures, with the library itself
+viewer/           interactive 3D views with Bevy, a package of its own
 tools/            build the books, verify the programs; AUTHORING.md has the conventions
 ```
 

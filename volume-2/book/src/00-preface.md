@@ -55,16 +55,12 @@ the question.
 The volume is being written in the open. Two chapters came first, because the project
 depended on them: Chapter 11, *Lagrangians with Rotors*, and Chapter 15, *Phase Space Is a
 Plane*. If geometric algebra had failed there, this volume would have been a different one.
-Appendix A collects their formulas.
-
-> [!NOTE]
-> The programs of both chapters are complete and in `code/examples/`. The text of the two
-> chapters and of Appendix A is being written and is not in this edition yet.
+Both are complete, with their code, and so is Appendix A, which collects the formulas.
 
 The other chapters are **sketches**, and each says so in a box at its top. A sketch has a
 draft of its opening, the order of its sections, the formulas it will prove and a list of
 open questions. The formulas were checked with small programs before they were written
 down; the ones still to be checked are marked "(check)".
 
-Chapter 15 needs only the plane, from Volume 1, Part I.
+You can read Chapters 11 and 15 now. Chapter 15 needs only the plane, from Volume 1, Part I.
 Chapter 11 needs rotors in space, and the sketches of Chapters 7 and 9 as an introduction.

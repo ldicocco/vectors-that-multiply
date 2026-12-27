@@ -8,7 +8,7 @@ Part III builds a general engine that multiplies in every geometric algebra. Par
 for geometry: subspaces, linear maps, points and lines, rigid motions, spheres. Part V adds
 derivatives and ends with a satellite.
 
-**Status:** Chapters 1–13 are written; Chapters 14–23 are sketches; the appendices come next.
+**Status:** Chapters 1–13 and the appendices are written; Chapters 14–23 are sketches.
 
 The examples are in [`code/`](code/); run them from there, for example
 `cargo run --example ch04_products`. The library is in [`bladeworks/`](../bladeworks/).
@@ -71,13 +71,13 @@ The examples are in [`code/`](code/); run them from there, for example
 
 | | Chapter |
 |---|---|
-| A | Setup (planned) |
-| B | Formulas (planned) |
-| C | Notation and Dictionary (planned) |
-| D | Mathematics Refresher (planned) |
-| E | Multiplication Tables (planned) |
-| F | The Library at a Glance (planned) |
-| G | Glossary (planned) |
-| H | Further Reading (planned) |
-| I | Answers to Selected Exercises (planned) |
+| A | [Setup](book/chapters/A-setup.md) |
+| B | [Formulas](book/chapters/B-formulas.md) |
+| C | [Notation and Dictionary](book/chapters/C-notation.md) |
+| D | [Mathematics Refresher](book/chapters/D-mathematics.md) |
+| E | [Multiplication Tables](book/chapters/E-tables.md) |
+| F | [The Library at a Glance](book/chapters/F-library.md) |
+| G | [Glossary](book/chapters/G-glossary.md) |
+| H | [Further Reading](book/chapters/H-further-reading.md) |
+| I | [Answers to Selected Exercises](book/chapters/I-answers.md) |
 <!-- toc:end -->
