@@ -27,8 +27,8 @@ $y < x$ on the other. Between ½ and 1, floats have a distance of $2^{-53}$. The
 moves the point in these smallest possible steps, and asks the formula of Volume 1:
 
 ```rust
-/// Two points of the line `y = x`, and a point next to it: `i` and `j` count the smallest
-/// steps that floats between ½ and 1 can make.
+/// Two points of the line `y = x`, and a point next to it: `i` and `j` count the
+/// smallest steps that floats between ½ and 1 can make.
 fn points(i: u32, j: u32) -> [Vector2; 3] {
     let step = f64::EPSILON / 2.0;
     let near = |i: u32| 0.5 + f64::from(i) * step;
@@ -81,7 +81,7 @@ some places, the answer is not only undecided but the opposite of the truth.
 ![The answers of plain floats next to a line that is given by three different pairs of points. Blue: left. Red: right. White: on the line. The true border is the dashed diagonal.](../images/ch05-orientation.svg)
 
 The size of the errors is no scandal. A point is misjudged only if its distance from the
-line is below $10^{-15}$. The trouble is that the answers *contradict each other*. For three
+line is below $10^{-14}$. The trouble is that the answers *contradict each other*. For three
 points in line, one call may say "left" for $(a, b, c)$ and another one "left" for
 $(c, b, a)$. No arrangement of three points in the plane has this property. An algorithm
 that was proved correct for points knows nothing about such a situation.
@@ -201,7 +201,7 @@ single float can represent. Such a sum is called an *expansion*:
 
 ```rust
 /// A number as an exact sum of floats that do not overlap, with the smallest first.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default)]
 pub struct Expansion {
     parts: Vec<f64>,
 }
@@ -290,9 +290,9 @@ Arithmetic and Fast Robust Geometric Predicates* (1997). His version is faster t
 avoids the lists, and uses the first approximation instead of starting again.
 
 The method works as long as no number becomes too large or too small for a float. For
-coordinates between about $10^{-50}$ and $10^{50}$ in size, or zero, there is no danger.
-And note what "exact" means here. The *input* is taken at face value. If the points were
-rounded before, the answer is right for the rounded points.
+coordinates between about $10^{-48}$ and $10^{50}$ in size, or zero, there is no danger. And
+note what "exact" means here. The *input* is taken at face value. If the points were rounded
+before, the answer is right for the rounded points.
 
 ## First quick, then exact
 
@@ -396,8 +396,8 @@ fn outer<A: Algebra, T: Coefficient + From<f64>, const N: usize>(
     coefficient.unwrap_or_else(|| T::from(0.0))
 }
 
-/// On which side of the plane through `a`, `b` and `c` does `d` lie? Positive if `d` sees
-/// them in counterclockwise order.
+/// On which side of the plane through `a`, `b` and `c` does `d` lie? Positive if `d`
+/// sees them in counterclockwise order.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Side(pub [Vector3; 4]);
 
@@ -415,8 +415,8 @@ impl Question for Side {
     }
 }
 
-/// Is `d` inside the circle through `a`, `b` and `c`? Positive if it is, for three points in
-/// counterclockwise order.
+/// Is `d` inside the circle through `a`, `b` and `c`? Positive if it is, for three
+/// points in counterclockwise order.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct InCircle(pub [Vector2; 4]);
 
@@ -433,8 +433,8 @@ impl Question for InCircle {
     }
 }
 
-/// Is `e` inside the sphere through the other points? Positive if it is, for four points
-/// for which [`Side`] is positive.
+/// Is `e` inside the sphere through the other points? Positive if it is, for four
+/// points for which [`Side`] is positive.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct InSphere(pub [Vector3; 5]);
 
@@ -597,7 +597,8 @@ exact signs. On a straight road, everything depends on that answer. The marks ar
 except that their coordinates were rounded:
 
 ```rust
-/// Marks along a straight road, rounded to floats: they are in line up to rounding errors.
+/// Marks along a straight road, rounded to floats: they are in line up to rounding
+/// errors.
 fn road(random: &mut Random) -> Vec<Vector2> {
     let (start, direction) = (Vector2::new(0.5, 0.3), Vector2::new(0.7, 0.1));
     let mark = |_| start + direction * random.between(0.0, 1.0);
@@ -680,8 +681,9 @@ structure of something. For positions, lengths and angles, ordinary floats are r
    are `from_b` and `from_a`? *Hint:* $1 + 10^{-30}$ is rounded to 1.
 
 2. Find three points for which `plain` answers "left" for $(a, b, c)$ and also for
-   $(c, b, a)$. *Hint:* search among the points of `ch05_orientation_map`. Nearly one in a
-   hundred of them does it. Can this happen with `Turn`?
+   $(c, b, a)$. *Hint:* search the grid of 256 by 256 points in `ch05_orientation_map`.
+   About one in 230 of them does it. The small map in the text has none. Can this happen
+   with `Turn`?
 
 3. Sort the marks of the road along the *direction* of the road instead of by $x$. Is the
    comparison of two marks still exact? *Hint:* the inner product with the direction is

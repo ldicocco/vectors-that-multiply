@@ -41,7 +41,8 @@ impl Satellite {
 
 // ANCHOR: conserved
 impl Satellite {
-    /// The part of the potential energy that depends on the attitude: `3 n² ½ H · 𝓘(H)`.
+    /// The part of the potential energy that depends on the attitude:
+    /// `3 n² ½ H · 𝓘(H)`.
     pub fn potential(self) -> f64 {
         3.0 * self.orbit * self.orbit * self.body.inertia.energy(self.seen())
     }
@@ -126,17 +127,16 @@ mod tests {
             .map(|_| (random.between(0.5, 2.0), direction(&mut random)))
             .collect();
         let mass: f64 = points.iter().map(|(m, _)| m).sum();
-        let center = points
-            .iter()
-            .fold(Vector3::default(), |sum, &(m, x)| sum + x * (m / mass));
+        let center: Vector3 = points.iter().map(|&(m, x)| x * (m / mass)).sum();
         points.iter_mut().for_each(|(_, x)| *x = *x - center);
 
         let distance = 7e6;
         let up = direction(&mut random).normalized().expect("a direction");
-        let sum = points.iter().fold(Bivector3::default(), |sum, &(m, y)| {
+        let torques = points.iter().map(|&(m, y)| {
             let place = up * distance + y;
-            sum + y.wedge(place * (-m / place.length().powi(3)))
+            y.wedge(place * (-m / place.length().powi(3)))
         });
+        let sum: Bivector3 = torques.sum();
         let (inertia, axes) = Inertia::of_points(&points).expect("finite masses");
         let seen = axes.inverse().rotate_plane(up.plane());
         let turn = inertia.momentum(seen).commutator(seen);

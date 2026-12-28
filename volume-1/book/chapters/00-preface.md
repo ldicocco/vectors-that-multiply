@@ -33,7 +33,7 @@ Rust suits the task. Its types can say that the product of two vectors is not a 
 that a multivector of spacetime must not be added to one of space, and the compiler checks
 it. Its traits let `a * b` mean the geometric product. And it is fast enough that the clear
 version of an algorithm is usually good enough. Nothing in the library depends on another
-crate: you will have seen every line.
+crate, so there is no line that you cannot read.
 
 ## Who this book is for
 

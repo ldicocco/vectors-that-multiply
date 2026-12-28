@@ -26,8 +26,8 @@ fn mobility(i: usize) -> f64 {
 // ANCHOR: solve
 /// Solves a linear system in which every row touches only its two neighbors.
 ///
-/// `middle` is the diagonal. `side[i]` holds the two entries that couple the rows `i` and
-/// `i + 1`: first the one in row `i`, then the one in row `i + 1`.
+/// `middle` is the diagonal. `side[i]` holds the two entries that couple the rows `i`
+/// and `i + 1`: first the one in row `i`, then the one in row `i + 1`.
 fn solve_chain(middle: &[f64], side: &[(f64, f64)], right: &[f64]) -> Vec<f64> {
     // Going down, each row removes its first entry with the help of the row above.
     let mut rows: Vec<(f64, f64)> = Vec::with_capacity(middle.len());

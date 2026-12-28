@@ -3,9 +3,9 @@
 A weather model does not know the wind everywhere. It knows it at the points of a grid, a
 few kilometers apart. The same is true for a program that calculates the field in a cable,
 the currents in a motor or the waves around an antenna. Such programs replace derivatives by
-differences between neighbors. That is easily said, and for a long time everybody did it in
-the obvious way: all components at all points, and half the difference between the left and
-the right neighbor.
+differences between neighbors. That is easily said, and there is an obvious way to do it:
+all components at all points, and half the difference between the left and the right
+neighbor.
 
 It works, more or less. But the obvious way has blind spots. There are fields that jump
 wildly from point to point, and the program takes them for constant. There is a better way,
@@ -44,9 +44,12 @@ simple:
 ```rust
 /// A field on a grid with `D` directions: a list of numbers for each blade that occurs.
 ///
-/// The number for `e1` at a point belongs to the *edge* that leaves the point along `e1`,
-/// the number for `e12` to the *face* between two such edges, and so on. The grid closes
-/// in itself: after the last point of a row comes the first.
+/// The number for `e1` at a point belongs to the *edge* that leaves the point along
+/// `e1`, the number for `e12` to the *face* between two such edges, and so on. The grid
+/// closes in itself: after the last point of a row comes the first.
+///
+/// A blade whose numbers are all zero may be stored or not, and `==` sees the
+/// difference.
 #[derive(Clone, Debug, PartialEq)]
 pub struct GridField<T, const D: usize> {
     size: [usize; D],
@@ -398,19 +401,25 @@ impl<const D: usize> GridField<f64, D> {
     /// Solves `map(x) = right` by the method of conjugate gradients, and says how many
     /// steps it took.
     ///
-    /// The map must be linear and symmetric, and `x · map(x)` must be positive.
+    /// The map must be linear and symmetric, and `x · map(x)` must be positive. `None`
+    /// if the error does not get small enough, for example because there is no
+    /// solution.
     pub fn solve(
         map: impl Fn(&Self) -> Self,
         right: &Self,
         tolerance: f64,
-    ) -> (Self, u32) {
+    ) -> Option<(Self, usize)> {
         let mut x = Self::zero(right.size);
         let mut rest = right.clone();
         let mut direction = right.clone();
         let mut size = rest.dot(&rest);
         let goal = size * tolerance * tolerance;
-        let mut steps = 0;
-        while size > goal {
+        // Without rounding errors, one step for each unknown would always be enough.
+        let limit = 2 * right.numbers().count();
+        for steps in 0..=limit {
+            if size <= goal {
+                return Some((x, steps));
+            }
             let image = map(&direction);
             let step = size / direction.dot(&image);
             x.add_scaled(&direction, step);
@@ -420,31 +429,30 @@ impl<const D: usize> GridField<f64, D> {
             let mut next = rest.clone();
             next.add_scaled(&direction, size / before);
             direction = next;
-            steps += 1;
         }
-        (x, steps)
+        None
     }
 }
 ```
 
 The method does not need a matrix. In a textbook, there would be one here, with a row and a
-column for each unknown. For a grid of 128 by 128 points, that is about 150 million numbers,
+column for each unknown. For a grid of 128 by 128 points, that is about 140 million numbers,
 nearly all of them zero. We need only the function that applies it, and this function is
 $-\nabla\nabla$. The cable has these few lines to add:
 
 ```rust
 impl Cable {
     /// The same equation, solved by conjugate gradients.
-    fn solve(&self, tolerance: f64) -> (Field, u32) {
+    fn solve(&self, tolerance: f64) -> Option<(Field, usize)> {
         let mut potential = self.start();
         let map = |free: &Field| {
             let mut result = Field::zero(free.size());
             result.add_scaled(&self.error(free), -1.0);
             result
         };
-        let (free, steps) = Field::solve(map, &self.error(&potential), tolerance);
+        let (free, steps) = Field::solve(map, &self.error(&potential), tolerance)?;
         potential.add_scaled(&free, 1.0);
-        (potential, steps)
+        Some((potential, steps))
     }
 }
 ```

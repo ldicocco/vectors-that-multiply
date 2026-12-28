@@ -155,20 +155,20 @@ println!("release   period   energy drift below 1e-9");
 for release in [0.1, 1.0, 2.0, 3.0] {
     let (dt, start) = (0.001, at_rest(release));
     let mut state = start;
-    let mut time = 0.0;
+    let mut steps = 1_u32;
     // Half a period ends when the momentum is back at zero, on the other side.
     loop {
         let next = rk4_step(state, dt, |x| hamilton_flow(hamiltonian, x));
-        time += dt;
         if state.y < 0.0 && next.y >= 0.0 {
             break;
         }
         state = next;
+        steps += 1;
     }
     let drift = energy(state.x, state.y) - energy(start.x, start.y);
     println!(
         "{release:.1}       {:.2}     {}",
-        2.0 * time,
+        2.0 * f64::from(steps) * dt,
         drift.abs() < 1e-9
     );
 }
@@ -361,7 +361,7 @@ solar system over millions of years it adds up.
 Leapfrog keeps the area. The last digit of its row comes from measuring a curved patch with
 a polygon of 2000 corners.
 
-That does not make leapfrog more *accurate*. At each moment, Runge–Kutta is closer to the
+That does not make leapfrog more *accurate*. For a while, Runge–Kutta is even closer to the
 true state. But leapfrog's errors behave as if it calculated the exact motion of a slightly
 different pendulum, and so it cannot lose or gain energy in the long run. Chapter 17
 explains this remarkable statement. Which method is better depends on the question: where

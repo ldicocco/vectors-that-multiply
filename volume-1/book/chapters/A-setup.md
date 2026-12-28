@@ -28,7 +28,7 @@ cargo run --example ch01_first_product
 ```
 
 The library and the examples depend on no other crates, so after the compiler is installed
-no network is needed.
+no network is needed. Only the last two packages of the following table download others.
 
 There is no single Cargo workspace. These directories are separate packages, and Cargo
 commands are run inside them:
@@ -38,7 +38,11 @@ commands are run inside them:
 | `bladeworks/` | the library | `cargo test`, `cargo doc --open` |
 | `volume-1/code/` | the examples of this volume | `cargo run --example ch08_attitude` |
 | `volume-2/code/` | the examples of Volume 2 | `cargo run --example ch15_pendulum` |
+| `volume-3/code/` | the examples of Volume 3 | `cargo run --example ch06_polarization` |
+| `volume-4/code/` | the examples of Volume 4 | `cargo run --example ch16_tour` |
 | `figures/` | the program that draws the figures | `cargo run --release` |
+| `volume-4/gpu/` | programs for the graphics card, with other crates | `cargo run --release` |
+| `viewer/` | figures in three dimensions, with other crates | `cargo run --example rotor` |
 
 ## An editor
 

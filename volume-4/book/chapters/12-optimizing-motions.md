@@ -175,9 +175,10 @@ that follows slopes, scaling the coefficients is perfectly fine.
 
 The difference is in the last row. Gauss–Newton needs six steps instead of forty, and *no
 rate* that must be found first. And here the bivector is not only elegant. The linear
-equations need unknowns that are free. With four coefficients, a step in the direction of the
-rotor itself does nothing at first order, and the equations leave it open. With three, there
-is exactly one solution.
+equations need unknowns that are free. With four coefficients, one of the unknowns is the
+length of the rotor, which means nothing. If the length is divided out, the equations leave
+this direction open. If not, a step changes a length that has to be scaled away again. With
+three, there is exactly one solution.
 
 ## The tool
 
@@ -185,11 +186,11 @@ Now we make it general. A problem consists of a *guess* for all its unknowns, of
 type. We must know the equations for a small step, and what the guess is after the step:
 
 ```rust
-/// Values for all the unknowns of a problem. They can be of any type, as long as one can
-/// make small steps with plain numbers.
+/// Values for all the unknowns of a problem. They can be of any type, as long as one
+/// can make small steps with plain numbers.
 pub trait Guess: Sized {
-    /// Linear equations for the best small step. The values on their right sides are the
-    /// errors that are left.
+    /// Linear equations for the best small step. The values on their right sides are
+    /// the errors that are left.
     ///
     /// `None` if the guess makes no sense, for example with a point behind a camera.
     fn equations(&self) -> Option<LeastSquares>;
@@ -208,8 +209,8 @@ form that adapts itself. If a step made things better, reduce the damping. If it
 forget the step, and try a more careful one:
 
 ```rust
-/// Makes the sum of the squared errors as small as possible: the method of Levenberg and
-/// Marquardt.
+/// Makes the sum of the squared errors as small as possible: the method of Levenberg
+/// and Marquardt.
 ///
 /// Returns the best guess, and the sum at the start and after every step. `None` if the
 /// start makes no sense.
@@ -354,9 +355,10 @@ offset of the gyroscope: found, except for 0.162 degrees per second
 ```
 
 With the directions alone, the attitude is wrong by 10°. With the gyroscope alone, it is
-wrong by 11° after half a minute, and this will grow. Together, the error is less than 1°.
-And the offset of the gyroscope has come out as well, although nobody measured it. A
-different error in the first place would not fit together with the directions at the end.
+wrong by 11° after half a minute, and this will grow. Together, the typical error is 0.8°,
+and 1.5° at the end. And two thirds of the offset of the gyroscope have come out as well,
+although nobody measured it. (It was 0.5 degrees per second.) With another offset, the turns
+would not fit together with the directions at the end.
 
 A drone cannot wait until the end of the flight. It uses a filter that only looks back, and
 improves the last attitude with each new reading. The best known one is the Kalman filter,
@@ -462,7 +464,7 @@ impl Guess for Bundle<'_> {
         let cameras = self.cameras.iter().zip(of_cameras.as_chunks::<6>().0);
         let cameras = cameras.map(|(camera, step)| {
             let parts = simple_motions().into_iter().zip(step);
-            let motion = parts.fold(Line::default(), |sum, (m, &x)| sum + m * x);
+            let motion = parts.map(|(m, &x)| m * x).sum();
             let pose = Motor::exp(motion) * camera.pose;
             Camera { pose, ..*camera }
         });

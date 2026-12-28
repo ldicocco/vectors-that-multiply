@@ -276,9 +276,10 @@ vector: $B\widetilde{B}$ is a number, so $B^{-1} = \widetilde{B}/(B\widetilde{B}
 {{#include ../../../bladeworks/src/subspace.rs:inverse}}
 ```
 
-`inverse` works for blades and for products of vectors, and refuses everything else. A sum
-such as $1 + \mathbf{e}_1$ may have an inverse or not (this one does not), but the formula
-with the reverse would give a wrong answer for it.
+`inverse` works whenever $M\widetilde{M}$ is a number, as it is for blades and for products
+of vectors, and refuses everything else. A sum such as $1 + \mathbf{e}_1$ may have an
+inverse or not (this one does not), but the formula with the reverse would give a wrong
+answer for it.
 
 The formula projects not only vectors. A blade can be projected onto a blade, and the result
 is its shadow:

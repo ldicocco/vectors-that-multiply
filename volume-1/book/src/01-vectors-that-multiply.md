@@ -35,6 +35,9 @@ $$
 (\mathbf{a} + \mathbf{b})\mathbf{c} = \mathbf{a}\mathbf{c} + \mathbf{b}\mathbf{c}
 $$
 
+The first law says that brackets do not matter: the product is **associative**. The other
+two say that sums can be multiplied out: it is **distributive**.
+
 Numbers should move freely through a product: $\mathbf{a}(2\mathbf{b}) =
 2(\mathbf{a}\mathbf{b})$. One familiar rule is missing from the list on purpose. We do *not*
 demand $\mathbf{a}\mathbf{b} = \mathbf{b}\mathbf{a}$. If it holds, we will find out.

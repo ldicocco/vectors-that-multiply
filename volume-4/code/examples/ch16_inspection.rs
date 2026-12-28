@@ -52,7 +52,8 @@ fn verdict([place, diameter]: Finding) -> Verdict {
 // ANCHOR_END: judge
 
 // ANCHOR: inspect
-/// Takes all photos, finds all unknowns at once, and compares the holes with the drawing.
+/// Takes all photos, finds all unknowns at once, and compares the holes with the
+/// drawing.
 fn inspect(
     world: &World,
     views: &[View],
@@ -113,12 +114,22 @@ fn main() -> Result<(), &'static str> {
     // ANCHOR: hundred
     println!("\nhole   true deviations   good   open   bad   in 100 runs");
     let mut counts = [[0; 3]; 6];
+    // The squares of the claimed spreads and of the real errors.
+    let mut squares = [[[0.0; 2]; 2]; 6];
     for seed in 0..100 {
         let mut random = Random::new(1000 + seed);
         let world = World::new(&mut random);
         let report = inspect(&world, &views, ANGLE, &mut random).ok_or("no start")?;
-        for (count, finding) in counts.iter_mut().zip(report) {
+        for (count, &finding) in counts.iter_mut().zip(&report) {
             count[verdict(finding) as usize] += 1;
+        }
+        for ((sums, finding), truth) in
+            squares.iter_mut().zip(report).zip(truth(&world))
+        {
+            for ((sum, value), truth) in sums.iter_mut().zip(finding).zip(truth) {
+                sum[0] += value.spread.powi(2);
+                sum[1] += (value.size - truth).powi(2);
+            }
         }
     }
     for (i, ([good, open, bad], [place, diameter])) in
@@ -129,6 +140,14 @@ fn main() -> Result<(), &'static str> {
         );
     }
     // ANCHOR_END: hundred
+    println!(
+        "\nhole   error of the place: claimed, real   of the diameter: claimed, real"
+    );
+    for (i, sums) in (1..).zip(squares) {
+        let [[a, b], [c, d]] =
+            sums.map(|pair| pair.map(|x| 1000.0 * (x / 100.0_f64).sqrt()));
+        println!("{i:4} {a:28.1} {b:6.1} {c:26.1} {d:6.1}");
+    }
 
     // ANCHOR: sources
     println!("\nerrors of                typical error in µm: place   diameter");
@@ -147,7 +166,8 @@ fn main() -> Result<(), &'static str> {
                 ..World::new(&mut random)
             };
             let report = inspect(&world, &views, angle_error, &mut random);
-            // The last hole is far from the first one, from which everything is measured.
+            // The last hole is far from the first one, from which everything is
+            // measured.
             let last = report.and_then(|report| report.last().copied());
             let (last, truth) = (last.ok_or("no start")?, truth(&world));
             for (axis, sum) in sums.iter_mut().enumerate() {

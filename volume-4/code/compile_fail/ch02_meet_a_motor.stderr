@@ -7,9 +7,9 @@ error[E0277]: the trait bound `Plane: Meet<Motor>` is not satisfied
   |                     required by a bound introduced by this call
   |
 help: `Plane` implements trait `Meet<Rhs>`
- --> src/rigid.rs:187:0
+ --> src/rigid.rs:190:0
   |
   = note: `Meet<Plane>`
- ::: src/rigid.rs:198:0
+ ::: src/rigid.rs:201:0
   |
   = note: `Meet<Line>`

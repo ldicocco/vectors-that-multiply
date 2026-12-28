@@ -41,8 +41,8 @@ fn walls() -> Plane {
 // ANCHOR: run
 /// The electric field in the channel, driven with one frequency for a long time.
 ///
-/// The frequency is given as a multiple of the one whose half wave fits into the channel.
-/// The result is two snapshots, about a quarter of a period apart.
+/// The frequency is given as a multiple of the one whose half wave fits into the
+/// channel. The result is two snapshots, about a quarter of a period apart.
 fn run(frequency: f64) -> Snapshots {
     let width = SIZE[1] as f64;
     let rate = frequency * PI / width;
@@ -60,7 +60,7 @@ fn run(frequency: f64) -> Snapshots {
             field.leap(1, DT);
             field.leap(0, DT);
             // Switched on smoothly, so that only one frequency is left in the end.
-            let strength = (PI / 2.0 * (time / 1000.0).min(1.0)).sin().powi(2);
+            let strength = (PI / 2.0 * (time / 4000.0).min(1.0)).sin().powi(2);
             field.add_scaled(&antenna, strength * (rate * time).sin() * DT);
             field = field.times(&walls);
         }
@@ -68,8 +68,8 @@ fn run(frequency: f64) -> Snapshots {
     };
     let quarter = (PI / 2.0 / rate / DT).round() as u32;
     Snapshots {
-        first: run_until(0..3000),
-        second: run_until(3000..3000 + quarter),
+        first: run_until(0..9000),
+        second: run_until(9000..9000 + quarter),
         turn: rate * f64::from(quarter) * DT,
     }
 }

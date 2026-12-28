@@ -142,7 +142,7 @@ No. From 10,000 steps on, the error stays at $3 \cdot 10^{-14}$. An `f64` has ab
 digits, every addition loses a little in the last one, and these *rounding errors* add up.
 More steps mean more of them. Two errors work against each other: the error of the method
 becomes smaller with smaller steps, and the rounding error grows. For Runge–Kutta and an
-orbit, a few thousand steps per revolution are as good as it gets.
+orbit, about ten thousand steps per revolution are as good as it gets.
 
 A related trap is the clock. A program that adds `dt` to a variable `t` in every step
 collects rounding errors in the time:

@@ -101,22 +101,23 @@ compute the slope of $f$ in the direction $E$, and put the slopes together. With
 numbers as components, the slopes are exact up to rounding:
 
 ```rust
-/// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small `dX`.
+/// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small
+/// `dX`.
 ///
-/// It has a part for every grade. If `X` is known to be a vector, only the vector part of
-/// the result has a meaning, and so on.
+/// It has a part for every grade. If `X` is known to be a vector, only the vector part
+/// of the result has a meaning, and so on.
 pub fn multivector_derivative<A: Nondegenerate>(
     f: impl Fn(Multivector<A, Dual>) -> Dual,
     at: Multivector<A>,
 ) -> Multivector<A> {
     let f = |x| Multivector::from(f(x));
-    let all = blades::<A>().into_iter();
-    all.fold(Multivector::zero(), |sum, blade| {
+    let parts = blades::<A>().into_iter().map(|blade| {
         let blade = Multivector::term(blade, 1.0);
         // The blade that gives 1 with this one, and 0 with all others.
         let inverse = blade * (blade * blade).scalar();
-        sum + inverse * derivative_along(f, at, blade).scalar()
-    })
+        inverse * derivative_along(f, at, blade).scalar()
+    });
+    parts.sum()
 }
 ```
 
@@ -295,10 +296,10 @@ $$
 
 Here we have reversed both sides. The best rotor is an eigenvector of the map
 $X \to \sum\mathbf{b}_iX\mathbf{a}_i$, a symmetric map on the four-dimensional space of even
-elements, and it belongs to the largest eigenvalue. This is the best known method for the
-attitude of satellites from star cameras. In the literature it is called Davenport's
-q-method, and it is written with a symmetric matrix of four rows, whose entries look
-arbitrary. Here it is one line. We return to such problems of fitting in Volume 4.
+elements, and it belongs to the largest eigenvalue. This is the basis of the usual methods
+for finding the attitude of a satellite from star cameras. In the literature it is called
+Davenport's q-method, and it is written with a symmetric matrix of four rows, whose entries
+look arbitrary. Here it is one line. We return to such problems of fitting in Volume 4.
 
 ## Common confusions
 

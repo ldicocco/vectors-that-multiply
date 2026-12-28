@@ -101,7 +101,8 @@ order the numbers of a type are stored. The generated functions work on plain ar
 ```rust
 /// The order in which the coefficients of an element are stored, as names of blades.
 ///
-/// `e31` is allowed, and stands for `-e13`.
+/// `e31` is allowed, and stands for `-e13`. The functions that use a layout panic if
+/// the algebra has no such blade.
 pub type Layout = &'static [&'static str];
 
 /// The numbers of a motor: those of a rotor, and those of `e0123` times a rotor.
@@ -292,7 +293,8 @@ fn numbers<A: Algebra, const N: usize>(
 #[test]
 fn generated_products_agree_exactly_with_the_engine() {
     let mut random = Random::new(47);
-    // One line for each product: the function, its layouts, and the engine's method.
+    // One line for each product: the function, its layouts, and the engine's
+    // method.
     macro_rules! check {
         ($algebra:ty, $function:ident, $a:ident $b:ident $c:ident, $engine:expr) => {{
             let (a, x) = numbers::<$algebra, _>(&mut random, $a);
@@ -488,20 +490,20 @@ pub fn point_matrix<T: Scalar>(
 You can now count what it costs to move a point:
 
 ```text
-multiplications to move a point with a motor
-all terms written out           80
+multiplications to move a point of weight 1 with a motor
+all terms written out           60
 the matrix                      21
 each point after that            9
 ```
 
-Written out term by term, each point costs 80 multiplications. The matrix costs 21 once, and
-after that 9 for each point. For a single point, matrix and point together make 30, fewer
-than half of the direct formula. This may surprise you, since the matrix seems to be a
+Written out term by term, each point costs 60 multiplications, if its weight is 1. The matrix
+costs 21 once, and after that 9 for each point. For a single point, matrix and point together
+make 30, half of the direct formula. This may surprise you, since the matrix seems to be a
 detour. But it computes $a_1a_2$ once, where the direct formula computes it again for every
 $x$.
 
 There is a third way, the one of Chapter 2: first $q\thinspace \mathbf{x}$, then the product with
-$\widetilde{q}$, then the shift. It takes 51 multiplications.
+$\widetilde{q}$, then the shift. As the library writes it, it takes 51 multiplications.
 
 This is worth remembering whenever somebody claims that motors are more efficient than
 matrices, or the other way round. *Composing* two motors takes 48 multiplications, and
@@ -536,8 +538,8 @@ fn the_generated_file_is_up_to_date() {
 
 **A build script.** Cargo runs a file `build.rs` before it compiles the crate, and the crate
 includes what the script has written. Then the code can never be out of date. In exchange,
-everybody who uses your crate must run the generator each time they build it, and what it
-wrote lies in a directory with a long name where nobody looks. This is the right place if
+everybody who uses your crate must compile the generator and run it at least once, and what
+it wrote lies in a directory with a long name where nobody looks. This is the right place if
 the code depends on the machine, for example on a library that is installed there.
 
 **A procedural macro.** This is a function that the compiler calls with a piece of source
@@ -552,20 +554,20 @@ than the program is compiled, compute it once and keep it.
 
 ## What the compiler adds
 
-The generated functions contain nothing but array accesses and arithmetic. Two things
-happen to them in a release build that are useful to know.
+The generated functions contain nothing but array accesses and arithmetic. One thing happens
+to them in a release build that is useful to know: *inlining*. The compiler copies such a
+function to the place where it is called. If some of the arguments are known there, it
+computes with them in advance. If a motor is a pure translation, written as a constant in
+your program, the products with its 1 disappear. Those with its zeros stay, since $0\cdot x$
+is not 0 for every float: $x$ may be infinite. A generator that knows the zeros does better
+(Exercise 5).
 
-The first is *inlining*. The compiler copies such a function to the place where it is called.
-If some of the arguments are known there, it computes with them in advance. A motor that is
-a pure translation, written as a constant in your program, makes most of the 48 products
-disappear.
-
-But there is a limit. Look at $a_0b_0 - a_1b_1 - a_2b_2 - a_3b_3$. It could be computed
-as $(a_0b_0 - a_1b_1) - (a_2b_2 + a_3b_3)$, with two of the three additions independent of
-each other. The compiler does not do this, because floating-point addition is not
-associative, and the last digit would be different. For the same reason, it does not replace
-$xy + z$ by the single instruction *fused multiply-add*, which rounds once instead of twice.
-Your program says what is to be computed, and the compiler keeps to the letter.
+There is another limit. Look at $a_0b_0 - a_1b_1 - a_2b_2 - a_3b_3$. It could be computed as
+$(a_0b_0 - a_1b_1) - (a_2b_2 + a_3b_3)$, with two of the three additions independent of each
+other. The compiler does not do this, because floating-point addition is not associative, and
+the last digit would be different. For the same reason, it does not replace $xy + z$ by the
+single instruction *fused multiply-add*, which rounds once instead of twice. Your program
+says what is to be computed, and the compiler keeps to the letter.
 
 And terms that cancel are invisible to it. The compiler could never have found the
 condition $M\widetilde{M} = 1$, since it is nowhere in the program. It knows the arithmetic,
@@ -573,8 +575,8 @@ and the generator knows the geometry. That is a good division of labor.
 
 ## At work: the tasks once more
 
-The generator writes ten functions for `Pga3` and `Cga3`. These are the eight products, with
-the number of terms:
+The generator writes ten functions, two of them for matrices. These are the eight products,
+with the number of terms:
 
 ```text
 function              terms
@@ -592,25 +594,28 @@ And these are the times, together with those of the types from Chapter 2:
 
 | For one item | Engine | By hand | Generated |
 |---|---|---|---|
-| compose two motors | 82 ns | 6.8 ns (5.9 to 12.1) | 6.1 ns (5.1 to 8.6) |
-| meet a line in a plane | 46 ns | 1.4 ns (1.3 to 1.8) | 1.5 ns (1.3 to 1.9) |
-| meet three spheres | 277 ns | – | 4.4 ns (4.1 to 5.3) |
-| move a point, one motion for all | 163 ns | 5.4 ns (5.0 to 6.8) | 1.8 ns (1.7 to 2.3) |
-| move a point, each with its own motion | 163 ns | 5.4 ns (5.0 to 6.8) | 5.8 ns (5.2 to 6.5) |
+| compose two motors | 69 ns | 5.3 ns (5.1 to 5.3) | 4.9 ns (4.9 to 5.0) |
+| meet a line in a plane | 41 ns | 1.25 ns (1.20 to 1.25) | 1.29 ns (1.24 to 1.38) |
+| meet three spheres | 228 ns | – | 3.9 ns (3.6 to 3.9) |
+| move a point, one motion for all | 147 ns | 4.7 ns (4.4 to 4.8) | 1.63 ns (1.55 to 1.64) |
+| move a point, each with its own motion | – | 4.7 ns (4.5 to 4.8) | 4.8 ns (4.5 to 4.8) |
 
-(Apple M4 Pro, Rust 1.101. The two columns on the right show the median and the spread.)
+(Apple M4 Pro, Rust 1.101. The two columns on the right show the median and the spread, and
+the engine's times are those of Chapter 1.)
 
-Between handwritten and generated code there is a tie in the first two rows. This is good
-news for both. The structure $q + pI$ that made the code of Chapter 2 readable costs
-nothing, and the generator does not lose anything by ignoring it. For the spheres nobody has
-written the products by hand, and nobody needs to. The generated ones are sixty times faster
-than the engine.
+Between handwritten and generated code there is little to choose in the first two rows. The
+generated product of two motors is 7% faster, and in the second row there is a tie. This is
+good news for both. The structure $q + pI$ that made the code of Chapter 2 readable costs
+next to nothing, and the generator does not lose anything by ignoring it. For the spheres
+nobody has written the products by hand, and nobody needs to. The generated ones are almost
+sixty times faster than the engine.
 
 In the last two rows the generated function is the matrix. If one motion moves all the
 points, the matrix is made once and wins clearly. If each point has a motion of its own, it
-has to be made each time, and the advantage is gone. A program that moves the parts of a
-machine, with ten thousand points on each part, is in the first situation. One that moves a
-million molecules, each with three atoms, is closer to the second.
+has to be made each time. Then the advantage is gone, and there is a tie. A program that
+moves the parts of a machine, with ten thousand points on each part, is in the first
+situation. One that moves a million molecules, each with three atoms, is closer to the
+second.
 
 ## Common confusions
 
@@ -646,9 +651,10 @@ the test runs on it. It is the source from which the fast code is made.
    sparse engine and letters. *Hint:* declare an algebra with one basis vector that squares
    to 0, and a layout with two names.
 
-2. Generate the commutator product of two lines, and compare with
-   `Line::commutator`. *Hint:* $\frac12(ab - ba)$. Without the factor $\frac12$, all terms
-   have the factor 2, and `Function` accepts only 1 and $-1$. Divide first.
+2. Generate the commutator product of two lines, and compare with `Line::commutator`. *Hint:*
+   $\frac12(ab - ba)$. Without the factor $\frac12$, all terms have the factor 2, and
+   `Function` accepts only 1 and $-1$. The commutator consists of the terms of $ab$ that
+   change their sign in $ba$. So take the terms of grade 2 of $ab$.
 
 3. How many terms has the product of two general elements of `Cga3`? How many lines would the
    function have? *Hint:* $4^5$, and no pair is zero. Would you want to have this function?
@@ -661,6 +667,7 @@ the test runs on it. It is the source from which the fast code is made.
    to simplify the product of a translation and a general motor. How many multiplications
    are left? *Hint:* replace a variable by the empty polynomial.
 
-6. Write a build script that calls `symbolic::source()` for a crate of your own. What has to
-   be a build dependency? *Hint:* write to the directory in the variable `OUT_DIR`, and use
+6. Write a build script that generates functions for a crate of your own. What has to be a
+   build dependency? *Hint:* write the functions of `symbolic::products()` to a file in the
+   directory in the variable `OUT_DIR`, after a line `use bladeworks::Scalar;`. Then use
    `include!(concat!(env!("OUT_DIR"), "/generated.rs"))`.

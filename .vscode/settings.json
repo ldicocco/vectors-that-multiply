@@ -1,10 +1,14 @@
 {
     // Every program is a package of its own, and some lie deeper than rust-analyzer
-    // searches. The viewer builds Bevy: remove its line if you do not use it.
+    // searches. The viewer builds Bevy and the package `gpu` builds
+    // wgpu: remove their lines if you do not use them.
     "rust-analyzer.linkedProjects": [
         "bladeworks/Cargo.toml",
         "volume-1/code/Cargo.toml",
         "volume-2/code/Cargo.toml",
+        "volume-3/code/Cargo.toml",
+        "volume-4/code/Cargo.toml",
+        "volume-4/gpu/Cargo.toml",
         "figures/Cargo.toml",
         "viewer/Cargo.toml"
     ]

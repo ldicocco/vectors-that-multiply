@@ -21,7 +21,8 @@ const DT: f64 = DURATION / STEPS as f64;
 // ANCHOR_END: pendulum
 
 // ANCHOR: newton
-/// Forces: the torque of the weight changes the angular momentum. The rod has no torque.
+/// Forces: the torque of the weight changes the angular momentum. The rod has no
+/// torque.
 fn newton() -> Vec<f64> {
     let down = Vector2::new(0.0, -1.0);
     let rate = |state: Motion<f64>| {

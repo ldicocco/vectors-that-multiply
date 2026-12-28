@@ -36,7 +36,8 @@ The first version, 0.1.0, is not published yet.
 - Qubits and Pauli strings: `qubit`, `strings`.
 - `Scalar` for `f32`, and normally distributed random numbers.
 - Multivectors can be divided by a number, and `sum()` and `product()` work on iterators of
-  them.
+  them. `sum()` also works for the vectors, bivectors, lines and other types that can be
+  added.
 - `dual::partials` and `dual::second_partials`.
 - `dual::derivative` and `dual::find_root`.
 - Conversions between `Vector2`, `Vector3` and arrays.
@@ -47,3 +48,6 @@ The first version, 0.1.0, is not published yet.
 - Dual numbers with equal values are ordered by their slopes. Before, `<`, `>` and `==` could
   all be false for two finite numbers.
 - The signs of products come from a table that is computed at compile time.
+- `assert_close!` fails if one of the values is `NaN`.
+- `Multivector::inverse` finds the inverse of elements far away from the origin.
+- `Blade::vector` panics for an index of 32 or more.

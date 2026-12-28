@@ -183,7 +183,8 @@ journey consists of straight parts, the time is a sum:
 ```rust
 /// The time that a clock shows after a journey from event to event.
 ///
-/// `None` if a part of the journey is not slower than light.
+/// `None` if a part of the journey is not slower than light. Whether each event is
+/// later than the one before is not checked.
 pub fn clock_time(journey: &[Spacetime]) -> Option<f64> {
     journey
         .windows(2)

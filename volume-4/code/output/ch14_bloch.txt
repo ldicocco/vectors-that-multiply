@@ -6,7 +6,7 @@ H       0.000 -0.707 -0.707       0.854
 X       0.000  0.707  0.707       0.146
 from the two complex numbers: 0.854 and 0.146
 
-100 gates, one by one: 100 pulses
+100 gates, one by one: 73 pulses
 merged: 2 pulses, wrong by less than 1e-9°: true
 
 too strong by   arrow after X   after X in three parts

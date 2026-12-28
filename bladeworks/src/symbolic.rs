@@ -1,7 +1,8 @@
 //! A program that writes products (Volume 4, Chapter 3).
 //!
 //! Multivectors whose coefficients are polynomials turn a product into formulas, and
-//! [`Function`] prints the formulas as Rust. The result is in [`generated`](crate::generated).
+//! [`Function`] prints the formulas as Rust. The result is in
+//! [`generated`](crate::generated).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write};
@@ -156,7 +157,8 @@ impl fmt::Display for Polynomial {
 // ANCHOR: layout
 /// The order in which the coefficients of an element are stored, as names of blades.
 ///
-/// `e31` is allowed, and stands for `-e13`.
+/// `e31` is allowed, and stands for `-e13`. The functions that use a layout panic if
+/// the algebra has no such blade.
 pub type Layout = &'static [&'static str];
 
 /// The numbers of a motor: those of a rotor, and those of `e0123` times a rotor.
@@ -633,7 +635,8 @@ mod tests {
     #[test]
     fn generated_products_agree_exactly_with_the_engine() {
         let mut random = Random::new(47);
-        // One line for each product: the function, its layouts, and the engine's method.
+        // One line for each product: the function, its layouts, and the engine's
+        // method.
         macro_rules! check {
             ($algebra:ty, $function:ident, $a:ident $b:ident $c:ident, $engine:expr) => {{
                 let (a, x) = numbers::<$algebra, _>(&mut random, $a);

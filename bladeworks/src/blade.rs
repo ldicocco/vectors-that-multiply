@@ -19,7 +19,12 @@ impl Blade {
     }
 
     /// The basis vector with this index, counted from 0.
+    ///
+    /// # Panics
+    ///
+    /// If the index is not below 32.
     pub const fn vector(index: u32) -> Self {
+        assert!(index < u32::BITS, "a blade has at most 32 factors");
         Self(1 << index)
     }
 
@@ -53,7 +58,7 @@ impl Blade {
         Self(self.0 & rhs.0)
     }
 
-    /// The factors left when the shared ones have cancelled in pairs.
+    /// The factors left when the shared ones have canceled in pairs.
     pub const fn symmetric_difference(self, rhs: Self) -> Self {
         Self(self.0 ^ rhs.0)
     }
@@ -126,5 +131,11 @@ mod tests {
             let pairs = k * k.saturating_sub(1) / 2;
             assert_eq!(blade.reverse_sign(), if pairs % 2 == 0 { 1 } else { -1 });
         }
+    }
+
+    #[test]
+    #[should_panic(expected = "at most 32 factors")]
+    fn there_is_no_vector_for_every_index() {
+        Blade::vector(32);
     }
 }

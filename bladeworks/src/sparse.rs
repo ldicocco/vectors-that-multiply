@@ -1,8 +1,8 @@
 //! Multivectors as lists of terms (Volume 4, Chapter 1).
 //!
-//! The dense [`Multivector`] stores every coefficient and needs numbers
-//! that can be copied. This one stores only the terms that are there, and accepts
-//! coefficients of any size: polynomials in Chapter 3, exact sums of floats in Chapter 5.
+//! The dense [`Multivector`] stores every coefficient and needs numbers that can be
+//! copied. This one stores only the terms that are there, and accepts coefficients of
+//! any size: polynomials in Chapter 3, exact sums of floats in Chapter 5.
 
 use std::collections::BTreeMap;
 use std::fmt;

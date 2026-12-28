@@ -7,9 +7,9 @@ no longer how to write the product. It is how to feed it.
 A processor core can apply one instruction to several numbers at once, and a graphics card
 does the same for thousands of points. Both ask for the same thing: data in long, regular
 rows, and no surprises. In this chapter you will see how much this is worth. You will also
-see that the choice between a motor and a matrix, about which people can argue for a long
-time, matters less than the way the points lie in memory, and much less than the way they
-get to the graphics card.
+see that it is worth a lot to turn the motor into a matrix first, that the layout of the
+points matters less than is often said, and that on a graphics card both matter less than
+the way to the card and back.
 
 **In this chapter you will learn:**
 
@@ -46,7 +46,7 @@ all $z$, a *structure of arrays*:
 {{#include ../../../bladeworks/src/batch.rs:points}}
 ```
 
-Why should this be better? A core of the machine I measure on, an Apple M4 Pro, has
+Why should this be better? A core of the machine on which we measure, an Apple M4 Pro, has
 registers with 128 bits. They hold two `f64` or four `f32`, and one instruction multiplies
 all of them. Many processors in desktop computers and servers have registers with 256 or 512
 bits. This is *SIMD*, for "single instruction, multiple data". To use it, two neighboring
@@ -83,7 +83,7 @@ The matrix loop fulfills all four. These are the times for a hundred thousand po
 
 | Way | Median, per point | Fastest to slowest |
 |---|---|---|
-| the engine, $M P \widetilde{M}$ | 238 ns | 214 to 260 |
+| the engine, `Versor::apply` | 238 ns | 214 to 260 |
 | typed motor, each point on its own | 5.7 ns | 4.9 to 6.9 |
 | matrix, points one after the other | 0.85 ns | 0.77 to 0.97 |
 | matrix, three rows | 0.67 ns | 0.58 to 0.84 |
@@ -96,9 +96,9 @@ The matrix loop fulfills all four. These are the times for a hundred thousand po
 
 Three things are remarkable.
 
-First, the big step is the one from the motor to the matrix, and it is bigger than the
-count of multiplications says. It went from 51 to 9, but the time fell to a sixth or an
-eighth.
+First, after the step from the engine to the types, the next big one is that from the motor
+to the matrix. It is bigger than the count of multiplications says. The count went from 51
+to 9, but the time fell to a seventh or an eighth.
 
 Second, the layout matters *less* than everybody says. The ranges of the third and the
 fourth row overlap. According to our rules, this is a tie. To see why, look at what the
@@ -182,15 +182,17 @@ small steps, a thousand for a full turn, and composes the motors:
 ```
 
 A motor should satisfy $\lvert M\rvert^2 = 1$. After a million steps in `f32`, it is 2.4%
-too small. The sandwich contains $M$ twice, so everything that this motor moves shrinks by
-2.4%, and a meter is 975 millimeters long. The error grows in proportion to the number of
-steps. The step itself has been rounded, and its length is wrong by a few parts in $10^8$,
-the same in every step. So the errors do not average out.
+too small. In the engine this does no harm: the weight of a point shrinks along with it, and
+the position stays right. But fast code relies on $\lvert M\rvert^2 = 1$. The `apply` of
+Chapter 2 leaves the weight alone, so everything that this motor moves shrinks by 2.4%, and
+a meter is 975 millimeters long. The error grows in proportion to the number of steps. The
+step itself has been rounded, and its length is wrong by a few parts in $10^8$, the same in
+every step. So the errors do not average out.
 
-In `f64` the same thing happens, a billion times smaller. For both, the remedy is to call
-`renormalized` from time to time. A better remedy is not to compute long chains at all: a
-joint that has made $n$ steps is at the angle $n\theta$, and one exponential gives its
-motor.
+In `f64` the same thing happens, a few hundred million times smaller. For both, the remedy
+is to call `renormalized` from time to time. A better remedy is not to compute long chains
+at all: a joint that has made $n$ steps is at the angle $n\theta$, and one exponential gives
+its motor.
 
 So a good division of labor is: motions in `f64`, points in `f32`. Compose the few motors
 with all digits, make a matrix, round it once, and send it to the many points.
@@ -246,28 +248,29 @@ waits, and copies the result back. It does not look so, but this is a short vers
 | 4 million points | Matrix | Motor |
 |---|---|---|
 | largest error | 0.003 mm | 0.006 mm |
-| there and back, per point | 5.2 ns | 5.6 ns |
-| only the shader, per point | 0.20 ns | 0.18 ns |
+| there and back, per point | 4.2 ns (4.1 to 5.5) | 4.2 ns (4.1 to 4.3) |
+| only the shader, per point | 0.145 ns (0.144 to 0.159) | 0.145 ns (0.144 to 0.147) |
 
-(Apple M4 Pro, wgpu 30. The middle of nine runs. For the last row, the shader runs a hundred
-additional times, and the difference is divided by a hundred.)
+(Apple M4 Pro, wgpu 30. The median of 21 runs, with the fastest and the slowest. For the
+last row, the shader runs a hundred additional times, and the difference is divided by a
+hundred.)
 
 Compare this with the 0.30 ns of a single processor core. The shader itself is faster, but
-not by a large factor. *The way to the card and back takes 25 times longer than the
-calculation.* For moving points once, the card is the wrong tool. It pays off if the points
-stay there: if they are displayed, or if a hundred calculations follow one after the other.
-On a card with its own memory, behind a cable or a bus, the way is longer and the shader is
-faster, and the conclusion is the same.
+not by a large factor. *The way to the card and back takes almost thirty times longer than
+the calculation.* For moving points once, the card is the wrong tool. It pays off if the
+points stay there: if they are displayed, or if a hundred calculations follow one after the
+other. On a card with its own memory, behind a cable or a bus, the way is longer and the
+shader is faster, and the conclusion is the same.
 
-And the motor against the matrix? A tie. The motor needs twice as much arithmetic. But the
-shader spends its time waiting for the points, not computing. If each point has its *own*
+And the motor against the matrix? A tie. The motor needs three times as much arithmetic. But
+the shader spends its time waiting for the points, not computing. If each point has its *own*
 motion, the picture changes. A motor has 8 numbers and a matrix 12, and what costs time is
-loading them. This is the reason why programs that animate characters or molecules often
-send dual quaternions to the card.
+loading them. This speaks for motors, in addition to the reason for which programs that
+animate characters use dual quaternions: they can be blended (Chapter 8).
 
 ## At work: a scan of a hall
 
-The program behind the tables simulates what a scanner sees in a hall, points on the floor
+The program for the processor simulates what a scanner sees in a hall, points on the floor
 and on two walls:
 
 ```rust
@@ -330,9 +333,10 @@ is repaired with a square root and a division.
    use vector instructions for it? *Hint:* a sum depends on the previous sum, and additions
    must not be reordered. What changes if you keep four sums and add them at the end?
 
-3. Call `renormalized` every thousand steps in `drift`, for the `f32` version. How large is
-   the error of the length now, and how large is the error of the *angle*? *Hint:*
-   normalizing repairs the size, but it does not know the angle.
+3. Write the method `renormalized` of `Motor` for eight `f32` numbers, and call it every
+   thousand steps in `drift`. How large is the error of the length now, and how large is the
+   error of the *angle*? *Hint:* normalizing repairs the size, but it does not know the
+   angle.
 
 4. Measure `Points::transform` for 100, 10,000 and 1,000,000 points. Where does the time per
    point change? *Hint:* compare the size of the data with the caches of your processor.

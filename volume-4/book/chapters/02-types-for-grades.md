@@ -95,7 +95,8 @@ velocities consists of adding lines. So `Line` stands for all bivectors, and a m
 how far one is from being a line:
 
 ```rust
-/// The number `L₁ ∨ L₂`: for unit lines, their distance times the sine of the angle.
+/// The number `L₁ ∨ L₂`: for unit lines, their distance times the sine of the
+/// angle.
 ///
 /// It is zero if the lines meet or are parallel.
 pub fn vee(self, rhs: Self) -> f64 {
@@ -207,10 +208,10 @@ error[E0277]: the trait bound `Plane: Meet<Motor>` is not satisfied
   |                     required by a bound introduced by this call
   |
 help: `Plane` implements trait `Meet<Rhs>`
- --> src/rigid.rs:187:0
+ --> src/rigid.rs:190:0
   |
   = note: `Meet<Plane>`
- ::: src/rigid.rs:198:0
+ ::: src/rigid.rs:201:0
   |
   = note: `Meet<Line>`
 ```
@@ -306,7 +307,8 @@ pub struct Motor {
 
 /// Composition: `(second * first)` moves by `first`, then by `second`.
 ///
-/// `I` commutes with even elements and squares to zero, so three products remain of four.
+/// `I` commutes with even elements and squares to zero, so three products remain of
+/// four.
 impl Mul for Motor {
     type Output = Self;
 
@@ -518,7 +520,8 @@ the building?
 // The tripod stands at (12, 5), and its head is not quite level.
 let tilt = turn(Bivector3::E31, 1.5)?;
 let tripod = Motor::from_parts(tilt, Vector3::new(12.0, 5.0, 0.0));
-// The instrument sits 1.6 m above the foot. It is turned by 30°, then aimed up by 4°.
+// The instrument sits 1.6 m above the foot. It is turned by 30°, then aimed up by
+// 4°.
 let bearing = Motor::from(turn(Bivector3::E12, 30.0)?);
 let elevation = Motor::from(turn(Bivector3::E31, -4.0)?);
 let instrument =
@@ -575,15 +578,15 @@ And the speed? These are the tasks of Chapter 1 that exist for the new types:
 
 | For one item | Engine | Types | Fastest to slowest |
 |---|---|---|---|
-| compose two motors | 78 ns | 6.8 ns | 5.9 to 12.1 |
-| move a point | 163 ns | 5.4 ns | 5.0 to 6.8 |
-| meet a line in a plane | 46 ns | 1.4 ns | 1.3 to 1.8 |
+| compose two motors | 69 ns | 5.3 ns | 5.1 to 5.3 |
+| move a point | 147 ns | 4.7 ns | 4.4 to 4.8 |
+| meet a line in a plane | 41 ns | 1.25 ns | 1.20 to 1.25 |
 
 (Apple M4 Pro, Rust 1.101, `ch03_generate times`.)
 
-Between a factor of ten and one of thirty, for code that is easier to read. This is unusual.
-Normally one pays for speed with clarity. Here both come from the same source, which is that
-the program says what its objects are.
+Between a factor of thirteen and one of about thirty, for code that is easier to read. This
+is unusual. Normally one pays for speed with clarity. Here both come from the same source,
+which is that the program says what its objects are.
 
 What remains is the work that went into it. `rigid` has eight products and four motions, and
 each of them was derived by hand, typed, and tested. For the conformal algebra, with
@@ -639,7 +642,8 @@ same algebra. With dual quaternions, each of these needs a convention for how to
 
 5. The program `ch02_typed_motions` aims at the wall. Turn the question around: by which two
    angles must the instrument be set to hit the corner? *Hint:* move the corner into the
-   frame of the tripod with `inverse()`, and read off two angles there.
+   frame of the tripod with `inverse()`, go down by the 1.6 m between the foot and the
+   instrument, and read off two angles there.
 
 6. Extend the table of parity so that `Graded` also knows whether an element is a versor,
    that is, a product and not a sum. Which operation preserves this property, and which one

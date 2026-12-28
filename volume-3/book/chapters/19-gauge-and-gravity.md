@@ -71,9 +71,9 @@ Together, the two changes leave the equation as it was. This can be read in two 
 know electromagnetism, it says that the freedom to choose the potential and the freedom to
 choose the phase are the same freedom. If we do not know it, it is a *derivation*. Whoever
 demands that the phase may be chosen freely at each place must introduce a vector field $A$,
-and this field must act on the electron in exactly this way. The conserved current, the form
-of the force, and the fact that only $\nabla\wedge A$ can be measured all follow. Only the
-size of the charge remains to be measured.
+and the simplest way in which it can act on the electron is exactly this one. The conserved
+current and the form of the force follow, and so does the fact that the value of $A$ at a
+point cannot be measured. Only the size of the charge remains to be found by an experiment.
 
 Hermann Weyl had this idea in 1929. (Eleven years before, he had tried it with a scale
 instead of a phase, which is where the word *gauge* comes from. It did not work, but the
@@ -337,11 +337,13 @@ $$
 
 By this share, the clocks in orbit run faster than ours. A day has 86 400 seconds, which
 makes 45.7 microseconds. Subtract the 7.2 microseconds, and 38.5 remain. Without a
-correction, the position would be wrong by eleven kilometers after a single day. So the
-clocks are built to run slower by this amount. They are set to 10.229 999 995 43 MHz on the
-ground instead of 10.23 MHz, and in orbit they are right. When the first such satellite was
-launched in 1977, not all engineers believed it, and the correction could be switched off.
-After twenty days they switched it on.
+correction, each measured distance would be wrong by eleven kilometers after a single day.
+The error is the same for all satellites, so a receiver could remove most of it. But the
+time that it shows would be wrong, and so would be every calculation that needs the true
+time. So the clocks are built to run slower by this amount. They are set to 10.229 999 995
+43 MHz on the ground instead of 10.23 MHz, and in orbit they are right. When the first such
+satellite was launched in 1977, not all engineers believed it, and the correction could be
+switched off. After twenty days they switched it on.
 
 ## Common confusions
 

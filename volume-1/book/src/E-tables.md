@@ -39,8 +39,8 @@ a factor or as the result. For the planes this gives:
 
 ## The projective plane
 
-One basis vector, `e0`, squares to zero, and half of the products of elements that contain
-it vanish:
+One basis vector, `e0`, squares to zero. In the row and in the column of every element that
+contains it, half of the products vanish:
 
 ```text
 {{#include ../../code/output/appe_tables.txt:21:31}}

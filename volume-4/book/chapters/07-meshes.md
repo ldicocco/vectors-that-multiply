@@ -26,8 +26,8 @@ A mesh consists of a list of corners, and a list of triangles that say which cor
 together:
 
 ```rust
-/// A surface made of triangles. Seen from outside, the corners of each triangle are listed
-/// counterclockwise.
+/// A surface made of triangles. Seen from outside, the corners of each triangle are
+/// listed counterclockwise.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Mesh {
     corners: Vec<Vector3>,
@@ -103,7 +103,8 @@ once in each direction:
 
 ```rust
 impl Mesh {
-    /// The edges that have a triangle on one side only, in the direction of that triangle.
+    /// The edges that have a triangle on one side only, in the direction of that
+    /// triangle.
     ///
     /// The list is empty for a closed surface whose triangles all face the same way.
     pub fn borders(&self) -> Vec<[usize; 2]> {
@@ -151,8 +152,7 @@ impl Mesh {
 
     /// The sum of all oriented areas. It is zero for a surface without a border.
     pub fn total_area(&self) -> Bivector3 {
-        let zero = Bivector3::default();
-        self.faces().map(area).fold(zero, |sum, area| sum + area)
+        self.faces().map(area).sum()
     }
 
     /// The volume inside a closed surface.
@@ -161,8 +161,8 @@ impl Mesh {
         pieces.sum()
     }
 
-    /// Points with masses that have the same mass, center and inertia as the body inside,
-    /// if it has the density 1. Some of the masses are negative.
+    /// Points with masses that have the same mass, center and inertia as the body
+    /// inside, if it has the density 1. Some of the masses are negative.
     pub fn mass_points(&self) -> impl Iterator<Item = (f64, Vector3)> {
         self.faces().flat_map(|[a, b, c]| {
             let mass = a.wedge(b).wedge(c).xyz / 6.0;
@@ -233,7 +233,8 @@ First we need a mesh. A drawing program would supply it. Here we describe the le
 function that tells how deep a point is inside, and is negative in the metal:
 
 ```rust
-/// How deep inside the lever is a point? Negative inside. All lengths are in centimeters.
+/// How deep inside the lever is a point? Negative inside. All lengths are in
+/// centimeters.
 fn depth(p: Vector3) -> f64 {
     let flat = Vector2::new(p.x, p.y);
     let small = Vector2::new(12.0, 2.0);
@@ -264,8 +265,9 @@ few cases remain:
 impl Mesh {
     /// The surface of a solid: `depth` is negative inside and positive outside.
     ///
-    /// The space from `low` to `high` is divided into cubes, `cells` along each axis, and
-    /// each cube into six tetrahedra. The solid must not touch the border of this box.
+    /// The space from `low` to `high` is divided into cubes, `cells` along each axis,
+    /// and each cube into six tetrahedra. The solid must not touch the border of this
+    /// box.
     pub fn of_solid(
         depth: impl Fn(Vector3) -> f64,
         [low, high]: [Vector3; 2],
@@ -294,7 +296,8 @@ impl Mesh {
 
         let (mut corners, mut triangles) = (Vec::new(), Vec::new());
         let mut known = HashMap::new();
-        // The corner in which the surface crosses the line between two points of the grid.
+        // The corner in which the surface crosses the line between two points of the
+        // grid.
         let mut crossing = |[a, b]: [usize; 2]| {
             *known.entry([a.min(b), a.max(b)]).or_insert_with(|| {
                 let [(p, x), (q, y)] = [points[a], points[b]];
@@ -323,9 +326,9 @@ impl Mesh {
 }
 ```
 
-One corner is cut off by a triangle, and two are separated from two others by a square. The
-order of the corners is chosen so that the outside is outside. For this, `split` counts
-swaps, as the engine does for the sign of a blade.
+One corner is cut off by a triangle, and two are separated from two others by a
+quadrilateral, which is two triangles. The order of the corners is chosen so that the outside
+is outside. For this, `split` counts swaps, as the engine does for the sign of a blade.
 
 ![The mesh of the lever, with 37,788 triangles. The method rounds off the sharp edges by the size of a cell.](../images/ch07-lever.png)
 
@@ -355,8 +358,8 @@ surface. The difference falls to about a quarter with each step. So the true val
 ```rust
 let center = lever.center().ok_or(nothing)?;
 println!("center of mass:      {center:.2} cm");
-// The shaft in the hub turns with 1500 revolutions per minute. The force that keeps the
-// center on its circle, in newtons:
+// The shaft in the hub turns with 1500 revolutions per minute. The force that keeps
+// the center on its circle, in newtons:
 let rate = 1500.0 / 60.0 * TAU;
 let mass = IRON * lever.volume() / 1000.0;
 let force = mass * rate * rate * center.length() / 100.0;
@@ -418,8 +421,8 @@ fn angle(u: Vector3, v: Vector3) -> f64 {
 }
 
 impl Mesh {
-    /// The curvature that is gathered in each corner of a closed mesh: how much the angles
-    /// around it fall short of a full turn.
+    /// The curvature that is gathered in each corner of a closed mesh: how much the
+    /// angles around it fall short of a full turn.
     pub fn missing_angles(&self) -> Vec<f64> {
         let mut missing = vec![TAU; self.corners.len()];
         for (places, [a, b, c]) in self.triangles.iter().zip(self.faces()) {
@@ -487,7 +490,12 @@ computed for it.
 impl Mesh {
     /// The Laplacian of a field that is given by its values in the corners.
     ///
-    /// Works for numbers as well as for vectors.
+    /// Works for numbers as well as for vectors. In a corner that belongs to no
+    /// triangle, or to one without area, the result is not a number.
+    ///
+    /// # Panics
+    ///
+    /// If there are fewer values than corners.
     pub fn laplacian<V>(&self, values: &[V]) -> Vec<V>
     where
         V: Copy + Default,
@@ -542,7 +550,7 @@ the missing angles cancel: true
 The first pair of columns is the curvature of the last section, divided by the area, and is
 positive outside, zero on top, and negative in the inner part of the ring, where the surface
 is a saddle. The second pair is the length of the Laplacian. The mesh has 5760 corners, and
-the numbers agree to three digits.
+the numbers agree to about three parts in a thousand.
 
 This vector has a use. A soap film pulls exactly in this direction, because it wants to
 become smaller. If the corners of a noisy scan give way to this pull a little, the noise
@@ -606,7 +614,9 @@ opposite of the truth.
 Volume 3, Chapter 2 had a better idea: add up the *solid angles* under which the triangles
 are seen from the point. From inside a closed surface, one sees metal in all directions, and
 the angles add up to $4\pi$. From outside, the front and the back cancel, and the sum is
-zero. Divided by $4\pi$ it is the *winding number*:
+zero. Divided by $4\pi$ it is the *winding number*. Alec Jacobson, Ladislav Kavan and Olga
+Sorkine-Hornung showed how well this works for damaged meshes, in *Robust Inside-Outside
+Segmentation using Generalized Winding Numbers* (2013):
 
 ```rust
 /// The solid angle under which a triangle is seen from the origin, with a sign.
@@ -618,7 +628,8 @@ pub fn solid_angle([a, b, c]: [Vector3; 3]) -> f64 {
 }
 
 impl Mesh {
-    /// How often the surface surrounds a point: 1 inside of a closed surface, 0 outside.
+    /// How often the surface surrounds a point: 1 inside of a closed surface, 0
+    /// outside.
     pub fn winding(&self, at: Vector3) -> f64 {
         let seen = self.faces().map(|face| face.map(|corner| corner - at));
         seen.map(solid_angle).sum::<f64>() / (2.0 * TAU)

@@ -51,8 +51,8 @@ pub fn links() -> [Link; 6] {
 // ANCHOR_END: links
 
 // ANCHOR: capsules
-/// The parts of the arm that can bump into something: for each one, the joint that carries
-/// it, and a capsule around it at home.
+/// The parts of the arm that can bump into something: for each one, the joint that
+/// carries it, and a capsule around it at home.
 pub fn hull() -> [(usize, Capsule); 3] {
     [
         (1, [0.1, 0.0, 0.4], [0.1, 0.0, 1.0], 0.08),

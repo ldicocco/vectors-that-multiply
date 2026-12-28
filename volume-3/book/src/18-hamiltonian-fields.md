@@ -69,10 +69,11 @@ there are.
 
 The Hamiltonian has a part with only $\pi$ and a part with only $u$. So the leapfrog step
 works: a kick, a drift, a kick. By Volume 2, Chapter 17, it preserves the area in phase
-space, and it follows exactly a "shadow" Hamiltonian that lies close to the true one. The
-energy cannot drift. The program plucks the string and lets it swing for a thousand periods,
-which takes 400 000 steps. For comparison it uses the method of Runge and Kutta, which is
-more accurate in each step and four times as expensive:
+space, and it follows a "shadow" Hamiltonian that lies close to the true one: exactly for a
+linear system like our string, and up to a tiny rest for others. So the energy does not
+drift. The program plucks the string and lets it swing for a thousand periods, which takes
+400 000 steps. For comparison it uses the method of Runge and Kutta, which is more accurate
+in each step and four times as expensive:
 
 ```rust
 {{#include ../../code/examples/ch18_lattice.rs:test}}

@@ -1,8 +1,8 @@
 // harness: run
 //! An inspection camera looks into a drilled hole: a small path tracer.
 //!
-//! Run with: `cargo run --example ch06_borescope`. With the name of a file as an argument,
-//! it writes the image in a higher quality, as shown in the book.
+//! Run with: `cargo run --example ch06_borescope`. With the name of a file as an
+//! argument, it writes the image in a higher quality, as shown in the book.
 
 use std::error::Error;
 use std::path::Path;
@@ -164,8 +164,8 @@ fn inside_ball(random: &mut Random) -> Vector3 {
     }
 }
 
-/// A random direction. Added to a normal, it favors directions close to the normal, as a
-/// dull surface does.
+/// A random direction. Added to a normal, it favors directions close to the normal, as
+/// a dull surface does.
 fn on_sphere(random: &mut Random) -> Vector3 {
     let point = inside_ball(random);
     point.normalized().unwrap_or(Vector3::E3)

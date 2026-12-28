@@ -18,7 +18,7 @@ impl Body {
     /// The same body, with positions measured from its center of mass.
     fn centered(self) -> Self {
         let mass: f64 = self.0.iter().map(|(m, _)| m).sum();
-        let moment = self.0.iter().fold(M::zero(), |sum, &(m, x)| sum + x * m);
+        let moment: M = self.0.iter().map(|&(m, x)| x * m).sum();
         let center = moment * (1.0 / mass);
         Self(self.0.into_iter().map(|(m, x)| (m, x - center)).collect())
     }
@@ -26,17 +26,15 @@ impl Body {
     /// How the mass is spread: `S(a) = Σ m (a · x) x`.
     fn spread(&self) -> LinearMap<G3> {
         LinearMap::from_fn(|a| {
-            self.0.iter().fold(M::zero(), |sum, &(m, x)| {
-                sum + x * (m * a.scalar_product(x))
-            })
+            let parts = self.0.iter().map(|&(m, x)| x * (m * a.scalar_product(x)));
+            parts.sum()
         })
     }
 
     /// The angular momentum at the rate `Ω`: `Σ m x ∧ (x ⌋ Ω)`.
     fn momentum(&self, rate: M) -> M {
-        self.0.iter().fold(M::zero(), |sum, &(m, x)| {
-            sum + x.wedge(x.contract(rate)) * m
-        })
+        let parts = self.0.iter().map(|&(m, x)| x.wedge(x.contract(rate)) * m);
+        parts.sum()
     }
 }
 // ANCHOR_END: spread

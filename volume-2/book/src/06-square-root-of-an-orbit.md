@@ -5,10 +5,10 @@ limit, and the time step has to shrink accordingly. If the comet does hit the Su
 equation of motion stops making sense altogether.
 
 There is a change of variables that removes the problem completely, and it is one of the
-most surprising facts in mechanics. Take the square root of the orbit, and slow the clock
-down near the Sun. In the new variables the comet is a weight on a spring: a harmonic
-oscillator, the simplest system there is. Even a collision is nothing special. The weight
-passes through its rest position.
+most surprising facts in mechanics. Take the square root of the orbit, and watch the passage
+near the Sun in slow motion. In the new variables the comet is a weight on a spring: a
+harmonic oscillator, the simplest system there is. Even a collision is nothing special. The
+weight passes through its rest position.
 
 **In this chapter you will learn:**
 
@@ -303,7 +303,7 @@ the center:
 ```
 
 $U$ swings through zero like a pendulum. The position falls, touches the center and returns
-on the same way. Physically this is nonsense, since a comet does not bounce off the Sun.
+the same way. Physically this is nonsense, since a comet does not bounce off the Sun.
 Mathematically it is the only sensible continuation: the limit of ever narrower ellipses,
 which all come back. For a simulation this is important. In a cluster of a million stars,
 there is always a pair that comes extremely close, and the program must not stop because of
@@ -321,9 +321,11 @@ saved a factor of 100,000 in time.
 The equations for $U$ are equivalent to Newton's for every $r > 0$, and at $r = 0$ they
 simply continue.
 
-**"Slowing down the clock is the whole trick."** It is half of it. With $dt = r\,ds$ alone,
-the equation for $\mathbf{x}$ is still not linear and still contains $1/r$. The square root
-alone does not help either. Both are needed together.
+**"The other clock is the whole trick."** It is half of it. With $dt = r\,ds$ alone, the
+equation for $\mathbf{x}$ still contains $1/r$. One can remove it with the eccentricity
+vector of Chapter 5. Then $\mathbf{x}'' = 2E\,\mathbf{x} - k\,\mathbf{e}$, which is an
+oscillator, too, with a shifted center. The square root needs no such vector, and it keeps
+its simple form under disturbances.
 
 **"The sign of the root matters."** $U$ and $-U$ describe the same position. During one
 revolution, $U$ becomes $-U$, and only after two it is back at the start. Rotors have the

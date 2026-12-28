@@ -1,7 +1,9 @@
-//! The inspection cell of Chapter 16: an arm with a camera measures the holes of a part.
+//! The inspection cell of Chapter 16: an arm with a camera measures the holes of a
+//! part.
 //!
-//! All lengths are in meters. The frames are called table, hand, camera, board and part. The
-//! motor `hand_from_camera` turns places in the camera's frame into places in the hand's.
+//! All lengths are in meters. The frames are called table, hand, camera, board and
+//! part. The motor `hand_from_camera` turns places in the camera's frame into places in
+//! the hand's.
 
 pub mod matrices;
 pub mod plan;
@@ -145,7 +147,7 @@ impl Guess for Cell<'_> {
     fn after(&self, step: &[f64]) -> Self {
         let moved = |pose: Motor, first: usize| {
             let parts = simple_motions().into_iter().zip(&step[first..]);
-            Motor::exp(parts.fold(Line::default(), |sum, (m, &x)| sum + m * x)) * pose
+            Motor::exp(parts.map(|(m, &x)| m * x).sum()) * pose
         };
         let angles = self.angles.iter().zip(step[ANGLES..].as_chunks().0);
         let part = self.part.as_ref().map(|part| {
@@ -222,8 +224,8 @@ impl Cell<'_> {
         let distance = ray.to_plane(face)?;
         let center = pose.place(Vector3::new(hole.x, hole.y, 0.0));
         let outward = (ray.at(distance) - center).normalized()?;
-        // The rim, close to the ray, and the direction in which the two miss each other: it
-        // is perpendicular to both.
+        // The rim, close to the ray, and the direction in which the two miss each
+        // other: it is perpendicular to both.
         let rim = center + outward * hole.radius;
         let tangent = face.normal.cross(outward);
         let across = ray.direction.cross(tangent).normalized()?;
@@ -246,8 +248,8 @@ impl Cell<'_> {
     // ANCHOR_END: rim
 
     // ANCHOR: datum
-    /// Three equations that say what the drawing measures from: the first hole is at the
-    /// origin, and the second one on the x-axis.
+    /// Three equations that say what the drawing measures from: the first hole is at
+    /// the origin, and the second one on the x-axis.
     fn add_datum(&self, equations: &mut LeastSquares) {
         if let Some([first, second, ..]) =
             self.part.as_ref().map(|part| &part.holes[..])
@@ -293,7 +295,6 @@ mod tests {
             .equations()
             .map_or(vec![], |equations| equations.slopes());
         assert_eq!(slopes.len(), cell.unknowns());
-        let largest = slopes.iter().fold(0.0_f64, |max, x| max.max(x.abs()));
         for (i, slope) in slopes.iter().enumerate() {
             // The sum of the squares, a bit to the left and to the right.
             let [right, left] = [1e-7, -1e-7].map(|size| {
@@ -302,7 +303,7 @@ mod tests {
                 sum(&step)
             });
             let measured = (right - left) / 2e-7;
-            assert!((measured - slope).abs() < 1e-3 * largest, "{i}");
+            assert!((measured - slope).abs() < 0.01 * slope.abs(), "{i}");
         }
     }
     // ANCHOR_END: test

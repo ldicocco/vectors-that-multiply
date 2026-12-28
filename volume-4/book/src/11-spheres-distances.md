@@ -90,15 +90,17 @@ A vehicle drives in a hall of 40 m by 20 m. Each beacon measures the distance wi
 
 There is a lot in this small table.
 
-- The first guess is several times worse than the final result, for the reasons above.
+- The first guess is worse than the final result, by a factor of 1.3 to 2.2 in total, for the
+  reasons above.
 - If all the beacons hang at the same height, there is no guess at all. The equations cannot
   distinguish a different height of the vehicle from a different $s$. This is the mirror
   image that we met in Volume 1. The vehicle may be as far *above* the beacons as it is
   below. `locate` starts on the floor and finds the right one.
 - Eight beacons at the same height are the best in the table. It is good for the height of the
   vehicle that all of them are well above it.
-- Four beacons in one corner are ten times worse than four on the walls. From far away, they
-  all look in the same direction, and errors across the line of sight remain invisible.
+- Four beacons in one corner are six times worse than four on the walls, if you want to know
+  the place on the floor. From far away, they all look in the same direction, and errors
+  across the line of sight remain invisible.
 
 The two columns on the right have been calculated without any measurement. They come from the
 matrix of the linear equations, which knows how strongly each unknown is held:
@@ -125,9 +127,9 @@ $$
 $$
 
 It is the same trick again. There are five unknowns, $\mathbf{x}$, $b$ and the bracket. If you
-have read Volume 3, you recognize $\mathbf{x}^2 - b^2$. It is the square of a vector in
-*spacetime*. A receiver that does not know the time looks for an *event*, and the signals of
-the satellites run along light cones. The signs are different, and nothing else is.
+have read Volume 3, you recognize $\mathbf{x}^2 - b^2$. It is the square of a vector in *spacetime*,
+up to the sign. A receiver that does not know the time looks for an *event*, and the signals
+of the satellites run along light cones. The signs are different, and nothing else is.
 
 ```rust
 {{#include ../../code/examples/ch11_beacons.rs:clock}}
@@ -162,21 +164,20 @@ this, and then it takes the pair apart. With vectors, it is a page of school geo
 
 (Apple M4 Pro, Rust 1.101, median and spread.)
 
-The comparison is unfair to the algebra, and we know why from Chapter 3. Generated code
-makes the product of the three spheres in 4.4 ns. Taking the pair apart has to be added. So
-there would be no big difference in the end. But notice what the function above does *not*
-have to be: it is not generated, it has no layout that must be explained, and every line has
-a meaning that can be drawn. For this task, the vectors are the better
-choice.
+The comparison is unfair to the algebra, and we know why from Chapter 3. Generated code makes
+the product of the three spheres in 3.9 ns. Taking the pair apart has to be added, and we have
+not measured how much that is. But notice what the function above does *not* have to be: it is
+not generated, it has no layout that must be explained, and every line has a meaning that can
+be drawn. For this task, the vectors are the better choice.
 
 And there is the accuracy. In Volume 1 we saw how the conformal model loses digits far away
 from the origin, because $\frac12\mathbf{x}^2$ is large and has to cancel. The functions
 `through` and `first_guess` have the same disease. For this reason, both move the origin to the
 first point before they begin. That is all one has to do, but one has to do it.
 
-My advice is this. Use the conformal model to *think* about problems with spheres. It shows
-that points, spheres and planes are the same thing, and that equations with squares are
-linear if one looks at them correctly. Then write the program with vectors. The exception are
+Our advice is this. Use the conformal model to *think* about problems with spheres. It shows
+that points, spheres and planes are the same thing, and that equations with squares are linear
+if one looks at them correctly. Then write the program with vectors. The exceptions are
 programs in which spheres, circles, planes and lines are mixed at will, such as a system for
 construction drawings. There, one formula for all cases is worth its price.
 
@@ -194,18 +195,20 @@ segment. The gap between two capsules is the distance of the two segments, minus
 
 What does geometric algebra know about the distance of two lines? In Chapter 6 we had the
 product $L_1 \vee L_2$. For unit lines it is the distance, times the sine of the angle. And
-the shortest way between them lies on the line $L_1 \times L_2$, the commutator product, which
-crosses both at a right angle. That is elegant, and it is for infinite lines. A segment has
-two *ends*, and no algebra of lines knows about them. The program needs an `if`:
+the shortest way between them lies on the axis of $L_1 \times L_2$, the commutator product.
+(In general this is a screw, and its axis crosses both lines at a right angle.) That is
+elegant, and it is for infinite lines. A segment has two *ends*, and no algebra of lines knows
+about them. The program needs an `if`:
 
 ```rust
 {{#include ../../../bladeworks/src/round.rs:segments}}
 ```
 
 If the shortest way between the infinite lines begins and ends within the segments, this is
-the answer. Otherwise at least one end is involved, and there are only four of them. For
-parallel segments, `square` is zero, and `s` and `t` are not numbers. Then no comparison
-succeeds, and the ends decide. This is correct.
+the answer. Otherwise at least one end is involved, and there are only four of them. The
+function could return at once in the first case, but this would be a mistake. For parallel
+segments, `s` and `t` are the quotients of two rounding errors, and may be anything. So the
+way between the lines is only a fifth candidate, and the shortest of all wins.
 
 The conformal model does not help here either. A pair of points is an element of it, but a
 pair of points is not a segment.
@@ -252,9 +255,11 @@ contributes at most its rate, times the largest distance that a point can have f
 {{#include ../../code/output/ch11_clearance.txt:13:15}}
 ```
 
-After 61 positions we know more than after a thousand at regular intervals. In open space the
-steps are large, and close to an obstacle they get small. For the first path, they get
-smaller and smaller before the contact. The function ends when the gap is below a millimeter.
+After 61 positions we know more than after a thousand at regular intervals: the arm does not
+touch anything. (The 112 mm are the smallest of the 61 gaps. In between, it may be a little
+narrower.) In open space the steps are large, and close to an obstacle they get small. For the
+first path, they get smaller and smaller before the contact. The function ends when the gap is
+below a millimeter.
 
 This is known as *conservative advancement*. One word in it is important. If a limit is not
 known exactly, it has to be estimated on the *safe* side. The speed is rather too high, and
@@ -284,15 +289,15 @@ there is none. Hulls are for the quick "no", and what remains needs an exact tes
 - The variances follow from the layout, before anything is measured.
 - With a wrong clock, a receiver looks for an event in spacetime. This is linear as well, with
   five unknowns.
-- For the final program, vectors are as fast as generated conformal code, and easier to read.
+- For the final program, vectors are fast, and easier to read than generated conformal code.
 - Capsules and trees of balls give the clearance of bodies. A gap and a maximal speed prove
   that there is no collision between two moments.
 
 ## Exercises
 
-1. Fit a *circle* to points in space: first a plane through them, then a circle in it.
-   *Hint:* for the plane, look at the smallest principal axis of `Inertia::of_points`, or at
-   its largest moment. In the plane, `Ball::through` needs one unknown less.
+1. Fit a *circle* to points in space: first a plane through them, then a circle in it. *Hint:*
+   subtract the center of the points. The normal of the plane is the axis with the largest
+   moment of `Inertia::of_points`. In the plane, `Ball::through` needs one unknown less.
 
 2. Show that $X \cdot S \approx r\varepsilon$ if the point is outside of the sphere by a small
    $\varepsilon$, up to the sign. *Hint:* $\frac12(r^2 - d^2)$ with $d = r + \varepsilon$.
@@ -304,10 +309,13 @@ there is none. Hulls are for the quick "no", and what remains needs an exact tes
 4. Which is the best place for a fifth beacon, if four hang in the corners of the hall?
    *Hint:* write a loop over the candidates, and use `variances`.
 
-5. For two unit lines, check with random numbers that $L_1 \vee L_2$ is the distance times
-   the sine of the angle, and that $L_1 \times L_2$ crosses both. *Hint:* `vee`,
+5. For two unit lines, check with random numbers that $L_1 \vee L_2$ is the distance times the
+   sine of the angle, and that the axis of $L_1 \times L_2$ crosses both. *Hint:* `vee`,
    `commutator`, and `closest_points` with very long segments.
 
-6. The function `check` takes a constant for the speed. Improve it: near the end of the path
+6. The function `check` proves that nothing is touched. Change it so that it proves that the
+   arm never comes closer than 50 mm. *Hint:* until when can the gap not have shrunk to 50 mm?
+
+7. The function `check` takes a constant for the speed. Improve it: near the end of the path
    the arm is slow. *Hint:* the limit has to hold for the whole step, not only at its
    beginning. How much may the rates grow in the meantime?

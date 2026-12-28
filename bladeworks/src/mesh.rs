@@ -7,8 +7,8 @@ use crate::round::on_triangle;
 use crate::space::{Bivector3, Vector3};
 
 // ANCHOR: mesh
-/// A surface made of triangles. Seen from outside, the corners of each triangle are listed
-/// counterclockwise.
+/// A surface made of triangles. Seen from outside, the corners of each triangle are
+/// listed counterclockwise.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Mesh {
     corners: Vec<Vector3>,
@@ -57,8 +57,7 @@ impl Mesh {
 
     /// The sum of all oriented areas. It is zero for a surface without a border.
     pub fn total_area(&self) -> Bivector3 {
-        let zero = Bivector3::default();
-        self.faces().map(area).fold(zero, |sum, area| sum + area)
+        self.faces().map(area).sum()
     }
 
     /// The volume inside a closed surface.
@@ -67,8 +66,8 @@ impl Mesh {
         pieces.sum()
     }
 
-    /// Points with masses that have the same mass, center and inertia as the body inside,
-    /// if it has the density 1. Some of the masses are negative.
+    /// Points with masses that have the same mass, center and inertia as the body
+    /// inside, if it has the density 1. Some of the masses are negative.
     pub fn mass_points(&self) -> impl Iterator<Item = (f64, Vector3)> {
         self.faces().flat_map(|[a, b, c]| {
             let mass = a.wedge(b).wedge(c).xyz / 6.0;
@@ -93,7 +92,8 @@ impl Mesh {
 
 // ANCHOR: borders
 impl Mesh {
-    /// The edges that have a triangle on one side only, in the direction of that triangle.
+    /// The edges that have a triangle on one side only, in the direction of that
+    /// triangle.
     ///
     /// The list is empty for a closed surface whose triangles all face the same way.
     pub fn borders(&self) -> Vec<[usize; 2]> {
@@ -119,8 +119,8 @@ fn angle(u: Vector3, v: Vector3) -> f64 {
 }
 
 impl Mesh {
-    /// The curvature that is gathered in each corner of a closed mesh: how much the angles
-    /// around it fall short of a full turn.
+    /// The curvature that is gathered in each corner of a closed mesh: how much the
+    /// angles around it fall short of a full turn.
     pub fn missing_angles(&self) -> Vec<f64> {
         let mut missing = vec![TAU; self.corners.len()];
         for (places, [a, b, c]) in self.triangles.iter().zip(self.faces()) {
@@ -142,7 +142,12 @@ impl Mesh {
 impl Mesh {
     /// The Laplacian of a field that is given by its values in the corners.
     ///
-    /// Works for numbers as well as for vectors.
+    /// Works for numbers as well as for vectors. In a corner that belongs to no
+    /// triangle, or to one without area, the result is not a number.
+    ///
+    /// # Panics
+    ///
+    /// If there are fewer values than corners.
     pub fn laplacian<V>(&self, values: &[V]) -> Vec<V>
     where
         V: Copy + Default,
@@ -185,7 +190,8 @@ pub fn solid_angle([a, b, c]: [Vector3; 3]) -> f64 {
 }
 
 impl Mesh {
-    /// How often the surface surrounds a point: 1 inside of a closed surface, 0 outside.
+    /// How often the surface surrounds a point: 1 inside of a closed surface, 0
+    /// outside.
     pub fn winding(&self, at: Vector3) -> f64 {
         let seen = self.faces().map(|face| face.map(|corner| corner - at));
         seen.map(solid_angle).sum::<f64>() / (2.0 * TAU)
@@ -282,7 +288,8 @@ impl Cluster {
 
 // ANCHOR: distance
 impl Cluster {
-    /// The distance to the closest triangle, and how many groups and triangles were asked.
+    /// The distance to the closest triangle, and how many groups and triangles were
+    /// asked.
     pub fn distance(&self, at: Vector3) -> (f64, usize) {
         self.closer_than(at, f64::INFINITY)
     }
@@ -320,8 +327,9 @@ impl Cluster {
 impl Mesh {
     /// The surface of a solid: `depth` is negative inside and positive outside.
     ///
-    /// The space from `low` to `high` is divided into cubes, `cells` along each axis, and
-    /// each cube into six tetrahedra. The solid must not touch the border of this box.
+    /// The space from `low` to `high` is divided into cubes, `cells` along each axis,
+    /// and each cube into six tetrahedra. The solid must not touch the border of this
+    /// box.
     pub fn of_solid(
         depth: impl Fn(Vector3) -> f64,
         [low, high]: [Vector3; 2],
@@ -350,7 +358,8 @@ impl Mesh {
 
         let (mut corners, mut triangles) = (Vec::new(), Vec::new());
         let mut known = HashMap::new();
-        // The corner in which the surface crosses the line between two points of the grid.
+        // The corner in which the surface crosses the line between two points of the
+        // grid.
         let mut crossing = |[a, b]: [usize; 2]| {
             *known.entry([a.min(b), a.max(b)]).or_insert_with(|| {
                 let [(p, x), (q, y)] = [points[a], points[b]];
@@ -379,11 +388,11 @@ impl Mesh {
 }
 // ANCHOR_END: solid
 
-/// The six tetrahedra of a cube, all with a positive volume. Neighboring cubes are cut in
-/// the same way along their common side.
+/// The six tetrahedra of a cube, all with a positive volume. Neighboring cubes are cut
+/// in the same way along their common side.
 fn tetrahedra(cube: [usize; 3]) -> [[[usize; 3]; 4]; 6] {
-    // From one corner to the opposite one, along the axes in any order. Three of the six
-    // orders give a mirror image.
+    // From one corner to the opposite one, along the axes in any order. Three of the
+    // six orders give a mirror image.
     let orders = [
         ([0, 1, 2], false),
         ([1, 2, 0], false),
@@ -404,8 +413,8 @@ fn tetrahedra(cube: [usize; 3]) -> [[[usize; 3]; 4]; 6] {
     })
 }
 
-/// The corners of a tetrahedron, sorted into inside and outside. One after the other, they
-/// still have a positive volume.
+/// The corners of a tetrahedron, sorted into inside and outside. One after the other,
+/// they still have a positive volume.
 fn split(
     corners: [usize; 4],
     is_inside: impl Fn(&usize) -> bool,
@@ -600,5 +609,15 @@ mod tests {
             assert!((slope - expected).length() < 1e-6, "{slope} {expected}");
         }
         assert_eq!(Mesh::new(vec![Vector3::E1], vec![[0, 0, 1]]), None);
+    }
+
+    #[test]
+    fn the_winding_number_counts_from_the_point() {
+        let center = Vector3::new(3.0, 1.0, -2.0);
+        let half = Vector3::new(1.5, 1.6, 1.4);
+        let depth = |p: Vector3| (p - center).length() - 1.0;
+        let ball = Mesh::of_solid(depth, [center - half, center + half], [12; 3]);
+        assert_close!(ball.winding(center), 1.0);
+        assert_close!(ball.winding(-center), 0.0);
     }
 }

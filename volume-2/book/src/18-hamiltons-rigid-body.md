@@ -89,7 +89,9 @@ the energy:
 
 The same construction works for the bivectors of every algebra. In the plane, all bivectors
 commute, the bracket is zero, and a free wheel keeps its momentum. In $\mathcal{G}(3,0,1)$
-one gets the equation of Chapter 8 for a body that turns and flies.
+the positive product does not see the planes with $\mathbf{e}_0$. With the join of Chapter 8
+in its place, $\lbrace f, g\rbrace(P) = (\nabla f\times\nabla g)\vee P$, one gets the
+equation for a body that turns and flies.
 
 ## What no energy can change
 
@@ -201,7 +203,7 @@ perpendicular to the axis. Adding a small bivector in a *different* plane does n
 larger. It tilts the plane. The axis moves sideways, at right angles to the direction in
 which it would fall.
 
-This is the same mechanism by which the orbit around a flat planet turned in Chapter 12.
+This is the same mechanism by which the orbit around a flattened planet turned in Chapter 12.
 There, too, a torque tried to tilt a plane, and the plane moved sideways instead.
 
 ## At work: ten thousand turns of a top
@@ -209,7 +211,8 @@ There, too, a torque tried to tilt a plane, and the plane moved sideways instead
 For the comparison, the example also contains a general integrator. It treats the components
 of rotor and momentum as plain numbers, uses the method of Runge and Kutta, and normalizes
 the rotor after each step. Both methods get the same number of evaluations of the torque.
-`ok` means that the error is below $10^{-9}$:
+The column `momentum` is about the part in the horizontal plane, which the weight does not
+change. `ok` means that the error is below $10^{-9}$:
 
 ```text
 {{#include ../../code/output/ch18_heavy_top.txt:1:6}}

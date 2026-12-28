@@ -1,8 +1,8 @@
-//! The spin of an electron, every other system with two states, and the electron of Dirac
-//! (Volume 3, Chapters 13 to 15).
+//! The spin of an electron, every other system with two states, and the electron of
+//! Dirac (Volume 3, Chapters 13 to 15).
 //!
-//! The state of a spin is an [`Even3`]: a rotor of space, possibly with a length. The state
-//! of Dirac's electron is an even element of the algebra of spacetime.
+//! The state of a spin is an [`Even3`]: a rotor of space, possibly with a length. The
+//! state of Dirac's electron is an even element of the algebra of spacetime.
 
 use std::f64::consts::PI;
 

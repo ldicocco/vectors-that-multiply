@@ -168,7 +168,8 @@ struct Complex<T> {
     im: T,
 }
 
-/// A multivector of space as a 2×2 matrix of complex numbers, as in Volume 1, Chapter 9.
+/// A multivector of space as a 2×2 matrix of complex numbers, as in Volume 1, Chapter
+/// 9.
 #[derive(Clone, Copy)]
 struct Matrix<T>([[Complex<T>; 2]; 2]);
 
@@ -255,8 +256,8 @@ different from zero. The other three need 16 multiplications: the dense product 
 tests for zero, the sparse one because the zeros are not in its list, and the typed one
 because nobody ever wrote the superfluous products down.
 
-And in practice, we nearly always multiply elements of a known kind. In this volume,
-no task ever starts from a multivector in which all grades are present. For the design of a
+And in practice, we nearly always multiply elements of a known kind. In this volume, hardly
+any task starts from a multivector in which all grades are present. For the design of a
 library, this is the most important observation, and the next two chapters start from it.
 
 | | Memory for a motor | Any element? | Grades visible? | What the compiler checks |
@@ -273,7 +274,7 @@ smaller representations for motors, but not one that shows the grades.)
 
 Two motors need 48 multiplications. A modern processor core can start several of them in
 each cycle, and has more than three billion cycles per second. So the arithmetic alone
-should take only a few nanoseconds. The engine takes about eighty. What does it do in the
+should take only a few nanoseconds. The engine takes about seventy. What does it do in the
 rest of the time?
 
 To find out, we take the product apart and remove one task after the other. Here are two
@@ -334,21 +335,22 @@ from Chapter 3, where a program writes it.
 
 | Product of two motors | Median | Fastest to slowest |
 |---|---|---|
-| the engine: test for zero, look up the sign | 78 ns | 69 to 84 |
-| all 256 pairs, no test | 96 ns | 94 to 117 |
-| the list of 48 pairs | 37 ns | 34 to 52 |
-| 48 products, written out | 5.8 ns | 5.1 to 6.9 |
+| the engine: test for zero, look up the sign | 69 ns | 67 to 71 |
+| all 256 pairs, no test | 91 ns | 85 to 95 |
+| the list of 48 pairs | 33 ns | 32 to 33 |
+| 48 products, written out | 4.9 ns | 4.7 to 5.1 |
 
 (Apple M4 Pro, Rust 1.101, release build. How these numbers are made is described in
 Appendix B.)
 
-Look at the last two rows. They do the same 48 multiplications and the same additions, and
-one takes six times as long as the other. The difference is *finding* the numbers. The
-list has to be read from memory, the three places in it have to be checked against the
-length of the arrays, and, worst of all, the compiler does not know that two neighboring
-entries of the list write to different places. So it must do one after the other. When the
-products are written out, all places are known. The compiler puts the numbers into
-registers, and lets the processor compute several of them at the same time.
+Look at the last two rows. They compute the same 48 products (the list version also
+multiplies each by its sign), and one takes almost seven times as long as the other. The
+difference is *finding* the numbers. The list has to be read from memory, the three places
+in it have to be checked against the length of the arrays, and, worst of all, the compiler
+does not know that two neighboring entries of the list write to different places. So it must
+do one after the other. When the products are written out, all places are known. The
+compiler puts the numbers into registers, and lets the processor compute several of them at
+the same time.
 
 This confirms what Volume 1 suspected: *the multiplications are not the problem*. A better
 loop is not going to help much either. The gain comes from having no loop.
@@ -360,8 +362,8 @@ rest of this volume:
 
 - **The same task.** Two programs are compared by what a user wants, such as "move a
   thousand points", not by an operation that only one of them has.
-- **The same result.** Before the times, the results are compared, and the largest
-  difference is part of the output.
+- **The same result.** The results are compared, by the program itself or by a test of the
+  library.
 - **The same numbers.** Single precision against single precision.
 - **Counts and times.** Counts are the same on every machine and are checked in the tests of
   the book. Times are measured on one machine, which is named, and are not checked. The
@@ -443,10 +445,10 @@ multiplies. For the spheres, 50 multiplications hide among 2048 candidates. The 
 
 | For one item | Median | Fastest to slowest |
 |---|---|---|
-| compose two motors | 78 ns | 69 to 84 |
-| move a point | 163 ns | 141 to 189 |
-| meet a line in a plane | 46 ns | 35 to 54 |
-| meet three spheres | 251 ns | 242 to 288 |
+| compose two motors | 69 ns | 67 to 71 |
+| move a point | 147 ns | 117 to 179 |
+| meet a line in a plane | 41 ns | 36 to 47 |
+| meet three spheres | 228 ns | 217 to 260 |
 
 The times follow the middle column more than the right one. Meeting a line in a plane needs
 only 12 multiplications, a quarter of what the motors need, but more than half of their
@@ -455,9 +457,9 @@ time.
 Is this slow? It depends on what you do. A program that finds the position of a satellite
 once per second can compute with this engine for the rest of its life. All programs of
 Volumes 1 to 3 did, and their longest runs take seconds. A laser scanner that delivers a
-million points per second would need a sixth of a second for each second of data, only to
-move the points once. That is a processor core at work for something that should cost
-nearly nothing.
+million points per second would need a seventh of a second for each second of data, only to
+move the points once. That is a processor core at work for something that should cost nearly
+nothing.
 
 So speed is not a virtue in itself. It decides which tasks a tool can be used for. The
 engine stays, for another reason too: it is so simple that one can trust it, and it will be
@@ -486,7 +488,7 @@ runs, by the compiler or by a generator.
 - For two rotors, the matrix needs 32 multiplications and the others 16. For arbitrary
   elements of the same algebra it is 32 against 64.
 - In a small product most of the time goes into finding the numbers, not into multiplying
-  them. Two motors take 78 ns in the engine and 6 ns if the 48 products are written out.
+  them. Two motors take 69 ns in the engine and 5 ns if the 48 products are written out.
 - A comparison names the task, checks the results, counts, gives the spread of the times,
   and names the machine.
 - The slow engine remains as the reference for tests.

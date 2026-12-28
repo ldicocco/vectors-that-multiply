@@ -110,9 +110,8 @@ impl Inertia {
             points
                 .iter()
                 .map(|&(mass, x)| (mass, Multivector::from(x)))
-                .fold(Multivector::zero(), |sum, (mass, x)| {
-                    sum + x * (mass * a.scalar_product(x))
-                })
+                .map(|(mass, x)| x * (mass * a.scalar_product(x)))
+                .sum()
         });
         let found = spread.principal_axes()?;
         let [x, y, z]: [f64; 3] = std::array::from_fn(|i| found.axes[i].1);
@@ -258,9 +257,7 @@ fn wing_nut() -> Option<Inertia> {
     let points = [hub.as_slice(), &wings].concat();
 
     let mass: f64 = points.iter().map(|(m, _)| m).sum();
-    let center = points
-        .iter()
-        .fold(Vector3::default(), |sum, &(m, x)| sum + x * (m / mass));
+    let center: Vector3 = points.iter().map(|&(m, x)| x * (m / mass)).sum();
     let from_center: Vec<_> = points.iter().map(|&(m, x)| (m, x - center)).collect();
     // `of_points` also finds the principal axes. Here they are e1, e2 and e3.
     Inertia::of_points(&from_center).map(|(inertia, _)| inertia)

@@ -61,9 +61,12 @@ pub fn paths() -> Canvas {
     let end = slide * turned * start;
     let tip = s(0.0, 0.0, -0.75);
     for (left, is_screw) in [(0.0, true), (3.7, false)] {
-        let pose = |t: f64| match is_screw {
-            true => start.interpolate(end, t),
-            false => straight([start, end], tip, t),
+        let pose = |t: f64| {
+            if is_screw {
+                start.interpolate(end, t)
+            } else {
+                straight([start, end], tip, t)
+            }
         };
         let see = |p: Vector3| camera.see(p) + v(left, 0.0);
         if is_screw {

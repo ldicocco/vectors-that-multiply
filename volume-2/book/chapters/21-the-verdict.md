@@ -37,9 +37,10 @@ functions and automatic differentiation for coordinates, differential forms for 
 ## Claim 1: rotors are good coordinates
 
 This is the strongest result of the volume. The claim would have failed if the condition
-$R\widetilde{R} = 1$ had cost more than the angles do. It costs nothing, because the
-condition never has to be written down. One varies a rotor by multiplying with a small
-rotor, and the only rule to learn is
+$R\widetilde{R} = 1$ had cost more than the angles do. In the derivation it costs nothing,
+because the condition never has to be written down. (In a program with the method of Runge
+and Kutta, it costs one normalization per step.) One varies a rotor by multiplying with a
+small rotor, and the only rule to learn is
 
 $$
 \delta\Omega = \dot\eta + \eta\times\Omega
@@ -52,7 +53,9 @@ drops out of it (Chapter 13).
 The other side of the comparison was visible in the last two chapters with a rigid body. For
 the sleeping top, the upright position is the place where Euler's angles divide by zero. For
 a rotor it is a start value like any other (Chapter 18). And the satellite with three angles
-was lost before its twentieth orbit, although nothing happened to the satellite (Chapter 20).
+was lost before its twentieth orbit, although nothing happened to the satellite (Chapter
+20). Away from their poles, however, the angles were even more accurate there than the
+rotors with the same integrator.
 
 But angles are an easy opponent. Rotation matrices and quaternions avoid the poles as well,
 and quaternions *are* rotors (Volume 1, Chapter 9). Someone who uses quaternions has all the
@@ -72,9 +75,9 @@ The claim would have failed if we had been forced back to components. That did n
 Noether's theorem took a vector as the parameter of a shift and returned the momentum as a
 vector. It took a bivector as the parameter of a rotation and returned the angular momentum
 as a bivector, in one calculation (Chapter 12). For a rotor, the symmetries of space stand
-on the left and those of the body on the right, so that they cannot be confused. The flat
-Earth broke the symmetry in all planes but one, and exactly the component in that plane
-survived.
+on the left and those of the body on the right, so that they cannot be confused. The
+flattened Earth broke the symmetry in all planes but one, and exactly the component in that
+plane survived.
 
 The nicest example is one we had not planned as an argument. In Chapter 6, an orbit became
 the square of an oscillation, $\mathbf{x} = U\mathbf{e}_1\widetilde{U}$. Chapter 12 found in
@@ -119,14 +122,14 @@ is at home. This is half of the claim, and it is the half about things in space.
 ## Claim 4: the structure survives in programs
 
 The claim would have failed if a standard method did as well with the same amount of work.
-The numbers of this volume, always with equal numbers of forces:
+The numbers of this volume, always with equal numbers of forces (one per step for leapfrog):
 
 - After a hundred thousand years of the outer solar system, the energy errors of the two
   structured methods are a thousand and several thousand times smaller than that of
   Runge–Kutta, which has moved Jupiter to another orbit (Chapter 17).
 - After ten thousand units of time, the splitting method for the top still has the energy
-  error of the first ten, and the exact angular momentum. Runge–Kutta has lost the top
-  (Chapter 18).
+  error of the first ten, and the exact angular momentum in the horizontal plane.
+  Runge–Kutta has lost the top (Chapter 18).
 - For the satellite, the drift of the splittings does not depend on the length of the run.
   That of the standard method is proportional to it (Chapter 20).
 
@@ -135,7 +138,8 @@ without the measurements.
 
 *First, it depends on the kind of work.* If the force is cheap, computing time and the
 number of forces are two different things. For the satellite, the standard method can take
-seven times as many steps in the same time. Then it wins for the first ten thousand orbits.
+seven times as many steps in the same time. Then it wins, for the quiet release even over
+ten thousand orbits. So the words "at no extra cost" in our claim did not hold.
 
 *Second, the structure is what counts, and not the notation.* A splitting method written
 with matrices or quaternions has the same virtues. What the algebra offers is that a good
@@ -146,17 +150,17 @@ eleven meters (Chapter 8).
 
 ## Claim 5: it helps in general
 
-It does not. The claim would have failed if the multivectors in the programs did nothing,
-and in many programs of this volume there are none. The double pendulum has two angles. Its
+It does not. The claim was to fail if the multivectors in the programs did nothing, and in
+many programs of this volume there are not even any. The double pendulum has two angles. Its
 Lagrangian is an ordinary function, its derivatives come from dual numbers, and the
 accelerations from a linear system (Chapter 9). Normal modes are a matter of symmetric
 matrices (Chapter 14). In the chapter on constraints, the bivectors were on holiday. Chaos
 is a property of functions and their iterations, and no algebra makes it more orderly
 (Chapter 19).
 
-Trying to force multivectors into such a problem makes it worse. The state of five planets,
-written as one vector of a phase space, would live in an algebra with more than a billion
-components. Nobody should store that.
+Trying to force multivectors into such a problem makes it worse. The state of the Sun and
+four planets, written as one vector of a phase space, would live in an algebra with more
+than a billion components. Nobody should store that.
 
 This is not a defect, neither of the algebra nor of mechanics. Lagrange's method is valuable *because*
 it does not care what the coordinates are. The algebra is valuable where you do care.
@@ -185,10 +189,11 @@ reason.
 for reading and for testing. The fast types of this library, `Rotor3` and `Bivector3`, are
 quaternions and vectors as far as the processor is concerned.
 
-What this volume did *not* test should be said as well. We have no measurements of how
-people learn with one language or the other, and no comparison on large problems such as
-robots with fifty joints or bodies that bend. Whoever claims a victory there needs other
-evidence than ours.
+What this volume did *not* test should be said as well. No program runs quaternions or
+rotation matrices against rotors. What we say about them is an argument and not a
+measurement. We have no measurements of how people learn with one language or the other, and
+no comparison on large problems such as robots with fifty joints or bodies that bend.
+Whoever claims a victory there needs other evidence than ours.
 
 ## At work: three decisions
 

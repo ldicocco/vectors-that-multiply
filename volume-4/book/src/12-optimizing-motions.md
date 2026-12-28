@@ -103,9 +103,10 @@ that follows slopes, scaling the coefficients is perfectly fine.
 
 The difference is in the last row. Gauss–Newton needs six steps instead of forty, and *no
 rate* that must be found first. And here the bivector is not only elegant. The linear
-equations need unknowns that are free. With four coefficients, a step in the direction of the
-rotor itself does nothing at first order, and the equations leave it open. With three, there
-is exactly one solution.
+equations need unknowns that are free. With four coefficients, one of the unknowns is the
+length of the rotor, which means nothing. If the length is divided out, the equations leave
+this direction open. If not, a step changes a length that has to be scaled away again. With
+three, there is exactly one solution.
 
 ## The tool
 
@@ -167,9 +168,10 @@ a gyroscope as well as for a compass. In this way they can be added.
 ```
 
 With the directions alone, the attitude is wrong by 10°. With the gyroscope alone, it is
-wrong by 11° after half a minute, and this will grow. Together, the error is less than 1°.
-And the offset of the gyroscope has come out as well, although nobody measured it. A
-different error in the first place would not fit together with the directions at the end.
+wrong by 11° after half a minute, and this will grow. Together, the typical error is 0.8°,
+and 1.5° at the end. And two thirds of the offset of the gyroscope have come out as well,
+although nobody measured it. (It was 0.5 degrees per second.) With another offset, the turns
+would not fit together with the directions at the end.
 
 A drone cannot wait until the end of the flight. It uses a filter that only looks back, and
 improves the last attitude with each new reading. The best known one is the Kalman filter,

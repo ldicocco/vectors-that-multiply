@@ -23,7 +23,7 @@ fn main() -> Result<(), &'static str> {
     }
     let places: Vec<[f64; 6]> = views.iter().map(|view| view.angles).collect();
     let ways = tour(&places).ok_or("no way without contact")?;
-    println!("\nway   narrowest gap in mm");
+    println!("\nway   narrowest gap measured, in mm");
     for (i, (_, gap)) in (1..).zip(&ways) {
         println!("{i:3}   {:19.0}", gap * 1000.0);
     }

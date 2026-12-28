@@ -233,8 +233,8 @@ a ball
 Both sides agree, for the number and for the bivector. The remaining difference is the error
 of the sums, not of the theorem. The pieces are replaced by their middle points, and an
 error of this kind falls by a factor of four when the pieces become half as large. That is
-exactly what the column shows. If it would fall more slowly, or stop falling, we would look
-for a mistake. The number for the square can be calculated by hand, a page of integrals of
+exactly what the column shows. If it fell more slowly, or stopped falling, we would look for
+a mistake. The number for the square can be calculated by hand, a page of integrals of
 polynomials: it is $148/15 = 9.8667$.
 
 For Stokes, the program takes a dome over the unit circle, once flat, once with the height
@@ -367,7 +367,8 @@ The function `rebuild` sees these fields only on the boundary, at the points of 
 a sphere:
 
 ```rust
-/// The field `x / |x|ⁿ` around a point, whose vector derivative is zero everywhere else.
+/// The field `x / |x|ⁿ` around a point, whose vector derivative is zero everywhere
+/// else.
 ///
 /// `n` is the dimension of the space, 2 or 3.
 fn source<A: Algebra, const N: i32>(x: Multivector<A>) -> Multivector<A> {
@@ -376,7 +377,8 @@ fn source<A: Algebra, const N: i32>(x: Multivector<A>) -> Multivector<A> {
 ```
 
 ```rust
-/// Pieces of a unit circle or unit sphere: a point, which is also the normal, and a size.
+/// Pieces of a unit circle or unit sphere: a point, which is also the normal, and a
+/// size.
 type Boundary<A> = Vec<(Multivector<A>, f64)>;
 
 /// The field at a point, from the values on the boundary only.
@@ -454,7 +456,8 @@ Strackee in 1983. The number and the trivector that three vectors can form are l
 cosine and the sine of half the solid angle:
 
 ```rust
-/// The part of the sky that a triangle covers, seen from a point. The whole sky is `4π`.
+/// The part of the sky that a triangle covers, seen from a point. The whole sky is
+/// `4π`.
 ///
 /// It is positive if the corners turn counterclockwise when seen from outside.
 fn solid_angle(triangle: Triangle, from: Vector3) -> f64 {

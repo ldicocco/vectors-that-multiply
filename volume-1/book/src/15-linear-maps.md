@@ -271,8 +271,8 @@ $\lambda$ its **eigenvalue** (from German *eigen*, "own"). The stretch above has
 eigenvector $\mathbf{e}_1$ with the eigenvalue 2.
 
 The same question can be asked for planes: when is $F(B) = \lambda B$? Take a rotation in
-the plane $B$. It turns every vector of the plane, so none of them is an eigenvector.
-Textbooks then calculate with complex eigenvectors, whose eigenvalues are
+the plane $B$. It turns every vector of the plane, so none of them is an eigenvector, unless
+it is a half turn. Textbooks then calculate with complex eigenvectors, whose eigenvalues are
 $\cos\theta \pm i\sin\theta$. There is a real object that the rotation leaves alone, and it
 is the plane itself, $F(B) = B$. You saw it in the last line of the first output. The axis
 is an eigenvector, too, but only in space, where planes have a single normal. In four

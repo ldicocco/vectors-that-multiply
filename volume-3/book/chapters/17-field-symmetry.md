@@ -296,7 +296,8 @@ fn step(&mut self) {
     self.field.leap(0, DT / DX);
     for (k, conductivity) in self.conductivity.iter().enumerate() {
         let i = SHEET + k;
-        // The current `J = σE` weakens the field. `E` is the mean value of the step.
+        // The current `J = σE` weakens the field. `E` is the mean value of the
+        // step.
         let old = before.at(E, [i]);
         let new = self.field.at_mut(E, [i]);
         let share = conductivity * DT / 2.0;

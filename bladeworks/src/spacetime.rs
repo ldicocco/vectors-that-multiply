@@ -1,4 +1,5 @@
-//! Spacetime, observers and motion near the speed of light (Volume 3, Chapters 8 to 12).
+//! Spacetime, observers and motion near the speed of light (Volume 3, Chapters 8 to
+//! 12).
 
 use crate::algebra::{G3, Sta, blades};
 use crate::blade::Blade;
@@ -58,7 +59,8 @@ impl Separation {
 // ANCHOR: clock
 /// The time that a clock shows after a journey from event to event.
 ///
-/// `None` if a part of the journey is not slower than light.
+/// `None` if a part of the journey is not slower than light. Whether each event is
+/// later than the one before is not checked.
 pub fn clock_time(journey: &[Spacetime]) -> Option<f64> {
     journey
         .windows(2)
@@ -182,7 +184,8 @@ pub fn momentum(mass: f64, p: Vector3) -> Spacetime {
 
 /// The mass that belongs to an energy and momentum: the length of the vector.
 ///
-/// `None` if the momentum is larger than the energy.
+/// `None` if the momentum is larger than the energy. If the energy is almost a million
+/// times the mass or more, rounding errors hide the mass, and the result is 0.
 pub fn mass(p: Spacetime) -> Option<f64> {
     match Separation::of(p) {
         Separation::Time(mass) => Some(mass),
@@ -224,8 +227,8 @@ impl Traveler {
 // ANCHOR_END: traveler
 
 // ANCHOR: field
-/// The electric and the magnetic part of a field for an observer: the areas that contain
-/// the direction `u`, and those that do not.
+/// The electric and the magnetic part of a field for an observer: the areas that
+/// contain the direction `u`, and those that do not.
 pub fn field_parts(field: Spacetime, u: Spacetime) -> [Spacetime; 2] {
     let mirrored = u * field * u;
     [(field - mirrored) * 0.5, (field + mirrored) * 0.5]
@@ -246,7 +249,8 @@ pub fn calm_observer(field: Field) -> Option<Versor<Sta>> {
     let speed = flow.length() / density;
     // The energy flows with this speed. The observer has half of its rapidity.
     let direction = flow.normalized().unwrap_or_default();
-    (speed < 1.0).then(|| Versor::boost(direction * (speed.atanh() / 2.0)))
+    // For light it is 1, up to rounding.
+    (speed < 1.0 - 1e-12).then(|| Versor::boost(direction * (speed.atanh() / 2.0)))
 }
 // ANCHOR_END: calm
 
@@ -416,6 +420,12 @@ mod tests {
         }
         assert_eq!(calm_observer(join(Vector3::E1, Vector3::E2)), None);
         assert_eq!(calm_observer(Field::zero()), None);
+        for _ in 0..100 {
+            let (e, k) = (random.vector3(), random.vector3());
+            let across = e.cross(k);
+            let b = across * (e.length() / across.length());
+            assert_eq!(calm_observer(join(e, b)), None);
+        }
     }
 
     #[test]

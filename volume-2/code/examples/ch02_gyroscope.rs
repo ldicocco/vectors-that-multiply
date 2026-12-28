@@ -44,9 +44,10 @@ fn main() {
         let rate = reading(t + dt / 2.0);
         body = body * Rotor3::exp(rate * dt);
         space = Rotor3::exp(rate * dt) * space;
-        // A real sensor is noisy, and its zero is off by a hundredth of a degree per second.
-        let noise = random.vector3().plane() * 0.002;
-        let offset = Bivector3::E12 * 0.01_f64.to_radians();
+        // A real sensor is noisy, and its zero is off by a hundredth of a degree per
+        // second.
+        let noise = random.vector3().plane() * 0.0002;
+        let offset = Bivector3::E31 * 0.01_f64.to_radians();
         real = real * Rotor3::exp((rate + noise + offset) * dt);
     }
     // ANCHOR_END: integrate

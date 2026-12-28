@@ -43,7 +43,8 @@ pub struct MovingBody {
     pub mass: f64,
     /// The inertia for turning about the center of mass.
     pub inertia: Inertia,
-    /// The motion from the body's frame to space. The frame's origin is the center of mass.
+    /// The motion from the body's frame to space. The frame's origin is the center of
+    /// mass.
     pub pose: Versor<Pga3>,
     /// The momentum, a sum of lines in space.
     pub momentum: Multivector<Pga3>,
@@ -201,13 +202,13 @@ mod tests {
             };
             let (rate, velocity) = (random.vector3().plane(), random.vector3());
             let screw = velocity_screw(rate, velocity);
-            let sum = parts.iter().fold(M::zero(), |sum, &x| {
+            let momenta = parts.iter().map(|&x| {
                 // Ṗ = P × V is the velocity of the point, as a direction.
                 let moving = commutator(M::point(x), screw);
                 assert_close!(moving, M::direction(velocity + x.contract(rate)));
-                sum + force_at(x, velocity + x.contract(rate))
+                force_at(x, velocity + x.contract(rate))
             });
-            assert_close!(whole.momentum_of(screw), sum);
+            assert_close!(whole.momentum_of(screw), momenta.sum::<M>());
         }
     }
 
@@ -288,5 +289,28 @@ mod tests {
         let halfway = (0..2_000).fold(start, |b, _| b.coast(0.001));
         let middle = (place(start) + place(end)) / 2.0;
         assert!((place(halfway) - middle).length() < 1e-5);
+    }
+
+    #[test]
+    fn the_energy_is_that_of_the_motion_and_of_the_rotation() {
+        let inertia = Inertia {
+            yz: 1.0,
+            zx: 2.0,
+            xy: 2.5,
+        };
+        let (rate, velocity) =
+            (Bivector3::new(0.3, -0.2, 0.5), Vector3::new(1.0, 2.0, -1.0));
+        let mut body = MovingBody {
+            mass: 1.7,
+            inertia,
+            pose: Versor::identity(),
+            momentum: M::zero(),
+        };
+        body.momentum = body.momentum_of(velocity_screw(rate, velocity));
+        let turning = 0.09 * 1.0 + 0.04 * 2.0 + 0.25 * 2.5;
+        assert_close!(
+            body.energy(),
+            0.5 * (1.7 * velocity.length_squared() + turning)
+        );
     }
 }

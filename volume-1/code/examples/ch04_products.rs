@@ -9,10 +9,14 @@ use bladeworks::plane::{Bivector2, Vector2};
 fn main() {
     // ANCHOR: table
     let (e1, e2, e12) = (Vector2::E1, Vector2::E2, Bivector2::I);
-    println!("e1 e1  = {:<4} e1 e2  = {}", e1 * e1, e1 * e2);
-    println!("e2 e1  = {:<4} e2 e2  = {}", e2 * e1, e2 * e2);
-    println!("e1 e12 = {:<4} e12 e1 = {}", e1 * e12, e12 * e1);
-    println!("e2 e12 = {:<4} e12 e2 = {}", e2 * e12, e12 * e2);
+    println!("e1 e1   = {}", e1 * e1);
+    println!("e2 e2   = {}", e2 * e2);
+    println!("e1 e2   = {}", e1 * e2);
+    println!("e2 e1   = {}", e2 * e1);
+    println!("e1 e12  = {}", e1 * e12);
+    println!("e12 e1  = {}", e12 * e1);
+    println!("e2 e12  = {}", e2 * e12);
+    println!("e12 e2  = {}", e12 * e2);
     println!("e12 e12 = {}", e1 * e2 * (e1 * e2));
     // ANCHOR_END: table
 

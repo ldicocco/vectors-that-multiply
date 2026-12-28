@@ -228,14 +228,21 @@ pub fn second_partials<const N: usize>(
 // ANCHOR: newton
 /// A root of `f` near `start`, by Newton's method.
 ///
-/// `None` if the steps do not settle within 50 rounds.
+/// `None` if the steps do not settle within 50 rounds, or if a tangent is level and
+/// never comes down to zero.
 pub fn find_root(f: impl Fn(Dual) -> Dual, start: f64) -> Option<f64> {
     let mut x = start;
     for _ in 0..50 {
         let y = f(Dual::variable(x));
+        if y.value == 0.0 {
+            return Some(x);
+        }
         // Follow the tangent down to zero.
         let step = y.value / y.slope;
         x -= step;
+        if !x.is_finite() {
+            return None;
+        }
         // Each step squares the error, so after a tiny one there is nothing left to do.
         if step.abs() <= 1e-9 * x.abs().max(1.0) {
             return Some(x);
@@ -359,5 +366,12 @@ mod tests {
     fn the_gradient_of_the_squared_length_is_twice_the_vector() {
         let at = Vector2::new(1.5, -2.0);
         assert_close!(gradient(|x, y| x * x + y * y, at), 2.0 * at);
+    }
+
+    #[test]
+    fn a_level_tangent_leads_nowhere() {
+        // It would meet zero at infinity.
+        assert_eq!(find_root(|x| x * x + Dual::ONE, 0.0), None);
+        assert_eq!(find_root(|x| x * x * x, 0.0), Some(0.0));
     }
 }

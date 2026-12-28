@@ -1,7 +1,8 @@
-//! Planes, lines, points and motors of space as types of their own (Volume 4, Chapter 2).
+//! Planes, lines, points and motors of space as types of their own (Volume 4, Chapter
+//! 2).
 //!
-//! The same objects as in [`pga3`](crate::pga3), without the coefficients that are always
-//! zero:
+//! The same objects as in [`pga3`](crate::pga3), without the coefficients that are
+//! always zero:
 //!
 //! ```
 //! use bladeworks::rigid::{Join, Meet, Motor, Plane, Point};
@@ -21,7 +22,7 @@ use std::fmt;
 use std::ops::Mul;
 
 use crate::algebra::{G3, Pga3};
-use crate::approx::Approx;
+use crate::approx::{Approx, largest};
 use crate::multivector::Multivector;
 use crate::pga3::embed;
 use crate::plane::linear_space;
@@ -74,14 +75,15 @@ impl Plane {
         Self::new(normal, -normal.dot(point))
     }
 
-    /// The same plane with a normal vector of length 1. `None` for the plane at infinity.
+    /// The same plane with a normal vector of length 1. `None` for the plane at
+    /// infinity.
     pub fn normalized(self) -> Option<Self> {
         let length = self.normal.length();
         (length > 0.0).then(|| self / length)
     }
 
-    /// The number `π ∨ P`: for a plane of size 1 and a point of weight 1, the distance of
-    /// the point, positive on the side to which the normal points.
+    /// The number `π ∨ P`: for a plane of size 1 and a point of weight 1, the distance
+    /// of the point, positive on the side to which the normal points.
     pub fn height(self, point: Point) -> f64 {
         self.normal.dot(point.vector) + self.offset * point.weight
     }
@@ -97,7 +99,8 @@ impl Line {
     }
 
     // ANCHOR: line
-    /// The number `L₁ ∨ L₂`: for unit lines, their distance times the sine of the angle.
+    /// The number `L₁ ∨ L₂`: for unit lines, their distance times the sine of the
+    /// angle.
     ///
     /// It is zero if the lines meet or are parallel.
     pub fn vee(self, rhs: Self) -> f64 {
@@ -243,7 +246,8 @@ pub struct Motor {
 
 /// Composition: `(second * first)` moves by `first`, then by `second`.
 ///
-/// `I` commutes with even elements and squares to zero, so three products remain of four.
+/// `I` commutes with even elements and squares to zero, so three products remain of
+/// four.
 impl Mul for Motor {
     type Output = Self;
 
@@ -305,7 +309,8 @@ impl Motor {
         (self.shift * self.turn.reverse()).bivector.dual() * 2.0
     }
 
-    /// The motor nearest to this one that is a motion, against accumulated rounding errors.
+    /// The motor nearest to this one that is a motion, against accumulated rounding
+    /// errors.
     pub fn renormalized(self) -> Self {
         let square = self.turn.length_squared();
         // The coefficient of `I` in M M̃.
@@ -404,8 +409,8 @@ impl Motor {
 
 // ANCHOR: exp
 impl Motor {
-    /// The motion `e^(-Θ/2)`: for a unit line `L`, the exponent `(θ - s I) L` turns by the
-    /// angle `θ` and slides by `s`.
+    /// The motion `e^(-Θ/2)`: for a unit line `L`, the exponent `(θ - s I) L` turns by
+    /// the angle `θ` and slides by `s`.
     pub fn exp(screw: Line) -> Self {
         let (a, b) = (screw.direction, screw.moment);
         let angle = a.length();
@@ -446,7 +451,8 @@ impl Motor {
 
 // ANCHOR: blend
 impl Motor {
-    /// A mean of several motions with weights: their sum, scaled back to a motion.
+    /// A mean of several motions, with weights that add up to 1: their sum, scaled back
+    /// to a motion.
     ///
     /// `None` if nothing is left of the sum. Good for motions that are close together.
     pub fn blend(motions: impl IntoIterator<Item = (f64, Self)>) -> Option<Self> {
@@ -480,7 +486,8 @@ impl Factors {
     fn of(angle: f64) -> Self {
         let (sin, cos) = (angle / 2.0).sin_cos();
         if angle < 1e-4 {
-            // The first terms of the power series. The next ones are below 10⁻⁹ of them.
+            // The first terms of the power series. The next ones are below 10⁻⁹ of
+            // them.
             return Self {
                 cos,
                 sine: 0.5 - angle * angle / 48.0,
@@ -602,15 +609,18 @@ impl fmt::Display for Motor {
 impl Approx for Motor {
     fn deviation(&self, other: &Self) -> f64 {
         let distance = |sign: f64| {
-            let turn = self.turn.deviation(&(other.turn * sign));
-            turn.max(self.shift.deviation(&(other.shift * sign)))
+            largest([
+                self.turn.deviation(&(other.turn * sign)),
+                self.shift.deviation(&(other.shift * sign)),
+            ])
         };
         distance(1.0).min(distance(-1.0))
     }
 }
 
 impl Motor {
-    /// The motion as three rows of a matrix: the turned basis vectors and the new origin.
+    /// The motion as three rows of a matrix: the turned basis vectors and the new
+    /// origin.
     pub fn to_matrix(self) -> [[f64; 4]; 3] {
         let [a, b, c] = [Vector3::E1, Vector3::E2, Vector3::E3].map(|e| self.rotate(e));
         let t = self.origin();
@@ -763,5 +773,13 @@ mod tests {
         };
         assert_eq!((line / 2.0 + slide).pitch(), Some(0.25));
         assert_eq!(slide.pitch(), None);
+    }
+
+    #[test]
+    fn a_plane_contains_the_point_it_goes_through() {
+        let plane = Plane::through(Vector3::new(0.0, 0.0, 2.0), Vector3::E3 * 3.0);
+        assert_close!(plane.height(Vector3::new(4.0, 5.0, 2.0).into()), 0.0);
+        let plane = plane.normalized().expect("a finite plane");
+        assert_close!(plane.height(Vector3::new(0.0, 0.0, 5.0).into()), 3.0);
     }
 }

@@ -367,7 +367,7 @@ In this chapter $\nabla$ is only defined and used. There is much more to it. The
 can be *inverted*, which divergence alone and curl alone cannot. The fields with
 $\nabla F = 0$ in the plane are an old acquaintance of mathematics, the complex functions
 that have a derivative. In spacetime, the four equations of Maxwell become a single one,
-$\nabla F = J$. All this is Part I and Part II of Volume 3.
+$\nabla F = J$. All this is in the first three parts of Volume 3.
 
 ## Common confusions
 

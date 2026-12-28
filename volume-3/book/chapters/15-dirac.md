@@ -343,7 +343,8 @@ multiplied by a number proportional to the mass. The sum over all ways gives the
 
 The widths in the table show two more things. Packets spread, since a narrow packet needs a
 range of momenta and hence of velocities. And the moving packet spreads more slowly than the
-one at rest. Its clock is slower.
+one at rest. Near the speed of light, more momentum hardly makes a particle faster:
+$dv/dp = 1/\gamma^3$, which is about one half here.
 
 ### Trembling
 
@@ -581,9 +582,10 @@ seen where in the calculation it happens: in the outer part of a product of two 
    $\hbar c = 197.3$ MeV fm, and use $E = \mathbf{p}^2/2m$ with $m = 0.511$ MeV. Compare
    with the size of an atom.
 
-4. In `ch15_electron`, change the size of the cells to half, with twice as many. Which
-   numbers change? Then double the mass. *Hint:* the program is exact for $m = 0$. The error
-   of the mixing goes with the square of the step.
+4. In `ch15_electron`, change the size of the cells to half, with twice as many. Make twice
+   as many steps between two lines of the tables, since a step lasts as long as a cell is
+   wide. Which numbers change? Then double the mass. *Hint:* the program is exact for
+   $m = 0$. The error of the mixing goes with the square of the step.
 
 5. Add a potential to the simulation: multiply each cell in each step by
    `phase(-e * V(x) * dt)`. Let the packet run against a smooth step that is higher than its

@@ -14,8 +14,8 @@ use volume_4::timing;
 
 fn main() -> Result<(), &'static str> {
     // ANCHOR: poses
-    // The frame of the arm's flange in two reports, in millimeters. The probe is mounted on
-    // it, and its tip is 150 mm away.
+    // The frame of the arm's flange in two reports, in millimeters. The probe is
+    // mounted on it, and its tip is 150 mm away.
     let turn = |plane, degrees: f64| Rotor3::exp(plane * f64::to_radians(degrees));
     let start = Motor::from_parts(Rotor3::IDENTITY, Vector3::new(400.0, 0.0, 300.0));
     let end = Motor::from_parts(
@@ -49,8 +49,8 @@ fn main() -> Result<(), &'static str> {
     }
 
     // ANCHOR: observers
-    // Two programs move the same body on "the straight way". One of them knows the flange,
-    // the other one the tip.
+    // Two programs move the same body on "the straight way". One of them knows the
+    // flange, the other one the tip.
     let halfway = |point: Vector3| straight([start, end], point, 0.5).place(tip);
     let apart = halfway(Vector3::default()) - halfway(tip);
     println!(

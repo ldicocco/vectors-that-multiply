@@ -107,12 +107,11 @@ A row of gates on the same qubit is a product of rotors, and this is one rotor. 
 gates are *one* turn. That is the first half of the work, and it is one multiplication for
 each gate.
 
-The second half is to make this one turn with what the machine can do. In many machines, a
-turn about $\mathbf{e}_3$ costs nothing. One does not touch the qubit at all, and shifts the
-time at which the next pulse begins. What takes time are turns about axes on the equator, and
-only the quarter turn about $\mathbf{e}_1$ is adjusted with great care. This is enough.
-**Every turn consists of two such quarter turns, and three free turns about
-$\mathbf{e}_3$:**
+The second half is to make this one turn with what the machine can do. In many machines, a turn
+about $\mathbf{e}_3$ costs nothing. One does not touch the qubit at all, and shifts the phase
+of the wave in all pulses that follow. What takes time are turns about axes on the equator, and
+only the quarter turn about $\mathbf{e}_1$ is adjusted with great care. This is enough. **Every
+turn consists of two such quarter turns, and three free turns about $\mathbf{e}_3$:**
 
 $$
 Z(c)\;\; X_{90}\;\; Z(b)\;\; X_{90}\;\; Z(a)
@@ -183,9 +182,10 @@ If you ask the first qubit, it answers 0 or 1 at random. If you then ask the sec
 always says the same. This is called an *entangled* state.
 
 What is the arrow of the first qubit now? Every row of the others has its own arrow, with the
-length of its probability, and these arrows add up. For the row in which the second qubit is
-0, the arrow points up, and for the other one it points down. The sum is zero. **An entangled
-qubit has no arrow of its own.** So the arrow shows whether a qubit can be described alone:
+length of its probability, and these arrows add up. For the row in which the second qubit is 0,
+the arrow points up, and for the other one it points down. The sum is zero. **The arrow of an
+entangled qubit is shorter than 1, and here it has vanished.** So the arrow shows whether a
+qubit can be described alone:
 
 ```rust
 {{#include ../../../bladeworks/src/qubit.rs:arrow}}
@@ -242,14 +242,16 @@ instead of $2^{n+1}$ numbers. For ten qubits, this is a billion instead of two t
 can do without the empty ones. But then one has a list of amplitudes, under another name.
 
 This language is used in some papers about the foundations of quantum mechanics, where one or
-two particles are enough. Nobody simulates a quantum computer with it.
+two particles are enough. There are also proposals to simulate quantum computers with geometric
+algebra. They do not avoid the $2^n$ amplitudes, and the usual simulators do not use them.
 
 ## How much can two answers agree?
 
-Entangled qubits agree if one asks both along the same direction. Is this strange? Two gloves
-in two boxes do the same. If the left one is in the first box, you know what is in the second.
-John Bell found out in 1964 how to distinguish qubits from gloves. The version that is used
-today comes from John Clauser, Michael Horne, Abner Shimony and Richard Holt.
+The two qubits of our pair always agree if one asks both along $\mathbf{e}_3$, or both along
+$\mathbf{e}_1$. Is this strange? Two gloves in two boxes do the same. If the left one is in the
+first box, you know what is in the second. John Bell found out in 1964 how to distinguish
+qubits from gloves. The version that is used today comes from John Clauser, Michael Horne,
+Abner Shimony and Richard Holt.
 
 One asks the first qubit along one of two directions, $\mathbf{a}$ or $\mathbf{a}'$, and the
 second along $\mathbf{b}$ or $\mathbf{b}'$. Count the answers as $1$ and $-1$, and let
@@ -292,10 +294,10 @@ The four answers are equally frequent, whatever the state was. So they reveal no
 it. With them, the receiver makes a half turn about $\mathbf{e}_1$, or about
 $\mathbf{e}_3$, or both, or none, and has the right arrow every time.
 
-Without the two bits, nothing has arrived. The received arrow is turned by one of four half
-turns, and on average it has the length zero. For this reason, one cannot send messages faster
-than light with it. One has to wait for the bits. And the original is gone. Its qubit has
-been measured, so this is not a copy.
+Without the two bits, nothing has arrived. The received arrow is turned by one of three half
+turns, or not at all, and on average it has the length zero. For this reason, one cannot send
+messages faster than light with it. One has to wait for the bits. And the original is gone. Its
+qubit has been measured, so this is not a copy.
 
 For such simulations, we used the list of amplitudes and gates that act on pairs. This is
 also what we recommend. The part of geometric algebra is in the pairs. Everything that happens to a
@@ -335,8 +337,9 @@ not change until the bits arrive.
 1. Which gate is H, then T, then H? Give the axis and the angle. *Hint:* look at the T from the
    frame that H makes.
 
-2. Count the pulses for 100 random gates if only neighboring turns about $\mathbf{e}_3$ are
-   merged. *Hint:* this is what a compiler can do before it knows anything about rotors.
+2. Count the pulses for 100 random gates if only neighboring pairs $HH$ and $XX$ are removed,
+   also those that become neighbors by this. *Hint:* this is what a compiler can do before it
+   knows anything about rotors. A `Vec` as a stack is enough.
 
 3. Show that $E^2 = E$ and $\mathbf{a}_{12}E = \mathbf{b}_{12}E$. *Hint:* the two planes
    commute, and both square to $-1$.

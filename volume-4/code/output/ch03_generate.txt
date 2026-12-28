@@ -12,7 +12,7 @@ join_line_point          12
 meet_spheres             20
 meet_circle_sphere       30
 
-multiplications to move a point with a motor
-all terms written out           80
+multiplications to move a point of weight 1 with a motor
+all terms written out           60
 the matrix                      21
 each point after that            9

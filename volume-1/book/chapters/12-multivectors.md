@@ -410,6 +410,9 @@ fn the_engine_agrees_with_the_hand_written_types() {
         let (a, b, c) = (random.vector2(), random.vector2(), random.vector2());
         assert_close!(M2::from(a) * M2::from(b), M2::from(a * b));
         assert_close!(M2::from(a * b) * M2::from(c), M2::from(a * b * c));
+        assert_close!(M2::from(a * b) * M2::from(b * c), {
+            M2::from(a * b * (b * c))
+        });
 
         let (a, b, c) = (random.vector3(), random.vector3(), random.vector3());
         assert_close!(M3::from(a) * M3::from(b), M3::from(a * b));
@@ -418,6 +421,14 @@ fn the_engine_agrees_with_the_hand_written_types() {
         assert_close!(M3::from(a.contract(b.wedge(c))), {
             M3::from(a).contract(M3::from(b).wedge(c.into()))
         });
+
+        // Even and odd elements with all their parts.
+        let (even, odd) = (a * b, a * b * c);
+        let (even2, odd2) = (b * c, c * a * b);
+        assert_close!(M3::from(even) * M3::from(even2), M3::from(even * even2));
+        assert_close!(M3::from(even) * M3::from(odd2), M3::from(even * odd2));
+        assert_close!(M3::from(odd) * M3::from(even2), M3::from(odd * even2));
+        assert_close!(M3::from(odd) * M3::from(odd2), M3::from(odd * odd2));
     }
 }
 ```

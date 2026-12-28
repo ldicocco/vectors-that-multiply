@@ -315,9 +315,8 @@ do not carry the energy, they guide it, as rails guide a train. (A real wire has
 resistance, and a small electric field along it. The energy flows sideways into the wire
 there and heats it. This is Exercise 4.)
 
-Engineers know this from experience. At high frequencies, the insulator decides how much of
-a signal arrives, and a kink in a cable reflects a part of it, although the copper is
-intact.
+Engineers know this from experience. The insulator decides how fast a signal travels, and a
+kink in a cable reflects a part of it, although the copper is intact.
 
 **The capacitor.** Where does the energy come from while the capacitor is charged? Between
 its round plates, the electric field grows evenly. Inside, no current flows, but the change
@@ -337,7 +336,8 @@ fn between_plates(growth: f64, t: f64, at: Vector3) -> Field {
 ```
 
 The program compares two numbers: how fast the energy inside grows, and how much flows in
-through the open edge between the plates.
+through the open edge between the plates. (The magnetic field is constant here, and so is
+its energy. The table contains only the electric energy.)
 
 ```text
 time   energy inside   grows by   flows in at the edge

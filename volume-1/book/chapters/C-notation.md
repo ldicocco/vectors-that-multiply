@@ -108,7 +108,6 @@ sphere from four points have its dual.
 | $q\thinspace v\thinspace q^{-1}$ with a pure quaternion $v$ | $R\thinspace \mathbf{x}\thinspace \widetilde{R}$ with a vector $\mathbf{x}$ |
 | Pauli matrices $\sigma_1, \sigma_2, \sigma_3$ | $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ |
 | $i$ (in products of Pauli matrices) | $I = \mathbf{e} _{123}$ |
-
 | dual quaternion | an even element of `Pga3`, with $I$ in place of the dual unit |
 
 ## From linear algebra

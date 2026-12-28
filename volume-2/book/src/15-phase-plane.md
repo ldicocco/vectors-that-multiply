@@ -271,7 +271,7 @@ solar system over millions of years it adds up.
 Leapfrog keeps the area. The last digit of its row comes from measuring a curved patch with
 a polygon of 2000 corners.
 
-That does not make leapfrog more *accurate*. At each moment, Runge–Kutta is closer to the
+That does not make leapfrog more *accurate*. For a while, Runge–Kutta is even closer to the
 true state. But leapfrog's errors behave as if it calculated the exact motion of a slightly
 different pendulum, and so it cannot lose or gain energy in the long run. Chapter 17
 explains this remarkable statement. Which method is better depends on the question: where

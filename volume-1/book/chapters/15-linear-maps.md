@@ -62,14 +62,13 @@ impl<A: Algebra, T: Scalar> LinearMap<A, T> {
 
     /// The image of a vector, an area, or any sum of blades.
     pub fn apply(&self, element: Multivector<A, T>) -> Multivector<A, T> {
-        sum(element
-            .terms()
-            .filter(|&(_, x)| x != T::ZERO)
-            .map(|(blade, x)| {
-                // F(a ∧ b) = F(a) ∧ F(b), for as many factors as there are.
-                let images = blade.factors().map(|i| self.images[i as usize]);
-                images.fold(Multivector::from(x), Multivector::wedge)
-            }))
+        let terms = element.terms().filter(|&(_, x)| x != T::ZERO);
+        let images = terms.map(|(blade, x)| {
+            // F(a ∧ b) = F(a) ∧ F(b), for as many factors as there are.
+            let images = blade.factors().map(|i| self.images[i as usize]);
+            images.fold(Multivector::from(x), Multivector::wedge)
+        });
+        images.sum()
     }
 
     /// The factor by which volumes grow: `F(I) = det(F) I`.
@@ -365,9 +364,10 @@ impl<A: Nondegenerate, T: Scalar> LinearMap<A, T> {
     pub fn adjoint(&self) -> Self {
         Self::from_fn(|a| {
             // The component of the result along `e` is a · F(e), divided by e².
-            sum(basis::<A, T>()
+            basis::<A, T>()
                 .zip(&self.images)
-                .map(|(e, &image)| e * (e * e).scalar() * a.scalar_product(image)))
+                .map(|(e, &image)| e * (e * e).scalar() * a.scalar_product(image))
+                .sum()
         })
     }
 }
@@ -449,8 +449,8 @@ $\lambda$ its **eigenvalue** (from German *eigen*, "own"). The stretch above has
 eigenvector $\mathbf{e}_1$ with the eigenvalue 2.
 
 The same question can be asked for planes: when is $F(B) = \lambda B$? Take a rotation in
-the plane $B$. It turns every vector of the plane, so none of them is an eigenvector.
-Textbooks then calculate with complex eigenvectors, whose eigenvalues are
+the plane $B$. It turns every vector of the plane, so none of them is an eigenvector, unless
+it is a half turn. Textbooks then calculate with complex eigenvectors, whose eigenvalues are
 $\cos\theta \pm i\sin\theta$. There is a real object that the rotation leaves alone, and it
 is the plane itself, $F(B) = B$. You saw it in the last line of the first output. The axis
 is an eigenvector, too, but only in space, where planes have a single normal. In four
@@ -596,7 +596,7 @@ impl Body {
     /// The same body, with positions measured from its center of mass.
     fn centered(self) -> Self {
         let mass: f64 = self.0.iter().map(|(m, _)| m).sum();
-        let moment = self.0.iter().fold(M::zero(), |sum, &(m, x)| sum + x * m);
+        let moment: M = self.0.iter().map(|&(m, x)| x * m).sum();
         let center = moment * (1.0 / mass);
         Self(self.0.into_iter().map(|(m, x)| (m, x - center)).collect())
     }
@@ -604,17 +604,15 @@ impl Body {
     /// How the mass is spread: `S(a) = Σ m (a · x) x`.
     fn spread(&self) -> LinearMap<G3> {
         LinearMap::from_fn(|a| {
-            self.0.iter().fold(M::zero(), |sum, &(m, x)| {
-                sum + x * (m * a.scalar_product(x))
-            })
+            let parts = self.0.iter().map(|&(m, x)| x * (m * a.scalar_product(x)));
+            parts.sum()
         })
     }
 
     /// The angular momentum at the rate `Ω`: `Σ m x ∧ (x ⌋ Ω)`.
     fn momentum(&self, rate: M) -> M {
-        self.0.iter().fold(M::zero(), |sum, &(m, x)| {
-            sum + x.wedge(x.contract(rate)) * m
-        })
+        let parts = self.0.iter().map(|&(m, x)| x.wedge(x.contract(rate)) * m);
+        parts.sum()
     }
 }
 ```

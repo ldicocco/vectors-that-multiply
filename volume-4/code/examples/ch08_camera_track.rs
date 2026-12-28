@@ -11,8 +11,8 @@ use bladeworks::rigid::{Line, Motor};
 use bladeworks::space::{Bivector3, Rotor3, Vector3};
 
 // ANCHOR: truth
-/// The camera is carried around a machine on a circle of 2 m, and it nods a little. The time
-/// is in reports, ten per second.
+/// The camera is carried around a machine on a circle of 2 m, and it nods a little. The
+/// time is in reports, ten per second.
 fn truth(time: f64) -> Motor {
     let axis = Line::through(Vector3::default(), Vector3::E3);
     let nod = Rotor3::exp(Bivector3::E31 * (0.1 * (0.25 * time).sin()));

@@ -219,8 +219,8 @@ and it can be solved in a single pass down and a single pass up:
 ```rust
 /// Solves a linear system in which every row touches only its two neighbors.
 ///
-/// `middle` is the diagonal. `side[i]` holds the two entries that couple the rows `i` and
-/// `i + 1`: first the one in row `i`, then the one in row `i + 1`.
+/// `middle` is the diagonal. `side[i]` holds the two entries that couple the rows `i`
+/// and `i + 1`: first the one in row `i`, then the one in row `i + 1`.
 fn solve_chain(middle: &[f64], side: &[(f64, f64)], right: &[f64]) -> Vec<f64> {
     // Going down, each row removes its first entry with the help of the row above.
     let mut rows: Vec<(f64, f64)> = Vec::with_capacity(middle.len());
@@ -313,11 +313,12 @@ From a zigzag, the chain falls down, swings, and finds the curve by itself, up t
 millimeter. With shorter links, the difference would be smaller still.
 
 **For computer science:** a program that treats the 50 links one after the other, correcting
-each length and disturbing its neighbors, needs hundreds of rounds for the same accuracy. In
-computer graphics this is often done nevertheless, because it is simple and looks good.
-Whenever many conditions are coupled, look at the *pattern* of the coupling. A chain gives a
-tridiagonal system, and a tree of links can be solved in linear time as well. A closed loop
-cannot be handled in quite this way. The robots of Volume 4 depend on this difference.
+each length and disturbing its neighbors, can need thousands of rounds for the same
+accuracy. In computer graphics this is often done nevertheless, because it is simple and
+looks good. Whenever many conditions are coupled, look at the *pattern* of the coupling. A
+chain gives a tridiagonal system, and a tree of links can be solved in linear time as well.
+A closed loop cannot be handled in quite this way. The robot arms of Volume 4, Chapter 9 are
+open chains.
 
 ## Where the algebra does not help
 
@@ -350,8 +351,8 @@ forbidden.
 Such constraints are called *nonholonomic*. It is tempting to add them to the Lagrangian
 with a multiplier, as above. The result looks convincing, and it is wrong. The right way
 goes back to d'Alembert: the forces of the constraint do no work for any small displacement
-that the constraint allows *at this moment*. The multiplier belongs into the equation of
-motion, not into the action:
+that the constraint allows *at this moment*. The multiplier belongs in the equation of
+motion, not in the action:
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial\dot q} - \frac{\partial L}{\partial q} = \lambda\thinspace \mathbf{a}(q), \qquad \mathbf{a}(q)\cdot\dot q = 0

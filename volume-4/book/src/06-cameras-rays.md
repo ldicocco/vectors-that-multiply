@@ -133,11 +133,11 @@ is turned by 50°:
 {{#include ../../code/output/ch06_projection.txt:1:5}}
 ```
 
-Which one should you use? For many points, the matrix, for the reasons of Chapter 4: twelve
+Which one should you use? For many points, the matrix, for the reasons of Chapter 4: nine
 multiplications and two divisions. It also has a tradition of decades, with methods to
-determine its entries from images. The formula with join and meet tells you why the matrix
-is right, and it applies to lines without a second formula. With matrices, the images of
-lines need another matrix, of 3 by 6 numbers, which many textbooks do not mention.
+determine its entries from images. The formula with join and meet tells you why the matrix is
+right, and it applies to lines without a second formula. With matrices, the images of lines
+need another matrix, of 3 by 6 numbers, which many textbooks do not mention.
 
 A real lens is not a pinhole. It bends straight lines a little, most of all near the edge of
 the image. This is not a projective map, and no algebra turns it into one. A program
@@ -191,11 +191,11 @@ The test in the library does exactly this:
 ```
 
 It is the same calculation for a circle and a plane, or for three spheres. Nobody has to
-derive a formula. But the vector solution takes some twenty multiplications, and the
-conformal one several times as many, even with generated code: first the planes, then two
-products, then the two points have to be extracted from their pair. In a program that asks
-this question a hundred million times, that decides. So the conformal algebra serves as the
-judge, and the vectors do the work.
+derive a formula. But the vector solution takes 13 multiplications, and the conformal one
+several times as many, even with generated code: first the planes, then two products, then
+the two points have to be extracted from their pair. In a program that asks this question a
+hundred million times, that decides. So the conformal algebra serves as the judge, and the
+vectors do the work.
 
 ## Light
 

@@ -4,8 +4,8 @@ use crate::rigid::{Line, Motor};
 use crate::space::Vector3;
 
 // ANCHOR: straight
-/// The motion in which one point of the body moves on a straight line, while the body turns
-/// at a constant rate. The point is given in the frame of the body.
+/// The motion in which one point of the body moves on a straight line, while the body
+/// turns at a constant rate. The point is given in the frame of the body.
 pub fn straight([from, to]: [Motor; 2], point: Vector3, t: f64) -> Motor {
     let turn = from.rotor().interpolate(to.rotor(), t);
     let place = from.place(point) * (1.0 - t) + to.place(point) * t;
@@ -14,8 +14,8 @@ pub fn straight([from, to]: [Motor; 2], point: Vector3, t: f64) -> Motor {
 // ANCHOR_END: straight
 
 // ANCHOR: bezier
-/// A curve that starts at the first pose, ends at the last one, and is drawn toward those
-/// between them: de Casteljau's construction.
+/// A curve that starts at the first pose, ends at the last one, and is drawn toward
+/// those between them: de Casteljau's construction.
 pub fn bezier<const N: usize>(mut poses: [Motor; N], t: f64) -> Option<Motor> {
     for last in (1..N).rev() {
         for i in 0..last {
@@ -27,14 +27,15 @@ pub fn bezier<const N: usize>(mut poses: [Motor; N], t: f64) -> Option<Motor> {
 
 /// A smooth motion through all poses. Pose `i` is reached at the time `i`.
 ///
-/// `None` for times outside of the track.
+/// `None` for times outside of the track, and if there are fewer than two poses.
 pub fn through(poses: &[Motor], time: f64) -> Option<Motor> {
     let last = poses.len().checked_sub(1)?;
     let start = (time.max(0.0).floor() as usize).min(last.checked_sub(1)?);
     if !(0.0..=last as f64).contains(&time) {
         return None;
     }
-    // The velocity in a pose: half of the screw from its neighbor before to the one after.
+    // The velocity in a pose: half of the screw from its neighbor before to the one
+    // after.
     let velocity = |i: usize| {
         let (before, after) = (i.saturating_sub(1), (i + 1).min(last));
         let step = (poses[after] * poses[before].inverse()).log();
@@ -51,7 +52,8 @@ pub fn through(poses: &[Motor], time: f64) -> Option<Motor> {
 impl Line {
     /// Read as the velocity of a rigid motion: the velocity of a point that takes part.
     ///
-    /// The direction is the angular velocity, and the moment is the velocity of the origin.
+    /// The direction is the angular velocity, and the moment is the velocity of the
+    /// origin.
     pub fn velocity_of(self, point: Vector3) -> Vector3 {
         self.moment + self.direction.cross(point)
     }
@@ -68,10 +70,11 @@ pub struct Moving {
     pub velocity: Line,
 }
 
-/// A motion near all poses, whose velocity and acceleration have no jumps. The unit of time
-/// is the step between two poses.
+/// A motion near all poses, whose velocity and acceleration have no jumps. The unit of
+/// time is the step between two poses.
 ///
-/// `None` for times before the second or after the last but one of the poses.
+/// `None` for times before the second or after the last but one of the poses, and if
+/// there are fewer than four.
 pub fn spline(poses: &[Motor], time: f64) -> Option<Moving> {
     let last = poses.len().checked_sub(3)?;
     if !(1.0..=last as f64 + 1.0).contains(&time) {
@@ -206,5 +209,17 @@ mod tests {
             * start;
         assert_close!(Motor::blend([(1.0, start), (1.0, negative)]), Some(screw));
         assert_eq!(Motor::blend([]), None);
+    }
+
+    #[test]
+    fn a_track_along_a_screw_stays_on_it() {
+        let axis =
+            Line::through(Vector3::new(1.0, 0.5, 0.0), Vector3::new(0.1, 0.2, 0.3));
+        let poses: Vec<_> = (0..6).map(|i| Motor::exp(axis * f64::from(i))).collect();
+        for time in [0.0, 0.4, 1.5, 2.3, 4.9, 5.0] {
+            assert_close!(through(&poses, time), Some(Motor::exp(axis * time)));
+        }
+        assert_eq!(through(&poses, 5.1), None);
+        assert_eq!(through(&poses[..1], 0.0), None);
     }
 }

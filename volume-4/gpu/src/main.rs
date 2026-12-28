@@ -154,22 +154,25 @@ fn main() -> Result<(), Box<dyn Error>> {
         });
         println!("{entry}: largest error {:.0e}", error.fold(0.0, f64::max));
 
-        let time = |repeats: u32| -> Result<f64, Box<dyn Error>> {
+        // The fastest run, the middle one and the slowest, in nanoseconds for one
+        // point.
+        let time = |repeats: u32| -> Result<[f64; 3], Box<dyn Error>> {
             let mut times = Vec::new();
-            for _ in 0..9 {
+            for _ in 0..21 {
                 let start = Instant::now();
                 card.run(&pipeline, motion, &points, repeats)?;
-                times.push(start.elapsed().as_secs_f64());
+                times.push(start.elapsed().as_secs_f64() * 1e9 / points.len() as f64);
             }
             times.sort_by(f64::total_cmp);
-            Ok(times[4] * 1e9 / points.len() as f64)
+            Ok([times[0], times[10], times[20]])
+        };
+        let show = |name: &str, [fastest, median, slowest]: [f64; 3]| {
+            println!("  {name:16} {median:7.3} ns   ({fastest:.3} to {slowest:.3})");
         };
         let (once, often) = (time(1)?, time(101)?);
-        println!("  there and back, for one point  {once:7.3} ns");
-        println!(
-            "  only the shader, for one point {:7.3} ns",
-            (often - once) / 100.0
-        );
+        show("there and back", once);
+        // A hundred additional times, compared with the middle of the short runs.
+        show("only the shader", often.map(|t| (t - once[1]) / 100.0));
     }
     Ok(())
 }

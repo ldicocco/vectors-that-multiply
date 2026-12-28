@@ -3,9 +3,9 @@
 A weather model does not know the wind everywhere. It knows it at the points of a grid, a
 few kilometers apart. The same is true for a program that calculates the field in a cable,
 the currents in a motor or the waves around an antenna. Such programs replace derivatives by
-differences between neighbors. That is easily said, and for a long time everybody did it in
-the obvious way: all components at all points, and half the difference between the left and
-the right neighbor.
+differences between neighbors. That is easily said, and there is an obvious way to do it:
+all components at all points, and half the difference between the left and the right
+neighbor.
 
 It works, more or less. But the obvious way has blind spots. There are fields that jump
 wildly from point to point, and the program takes them for constant. There is a better way,
@@ -236,7 +236,7 @@ the steepest one, corrected by the previous direction:
 ```
 
 The method does not need a matrix. In a textbook, there would be one here, with a row and a
-column for each unknown. For a grid of 128 by 128 points, that is about 150 million numbers,
+column for each unknown. For a grid of 128 by 128 points, that is about 140 million numbers,
 nearly all of them zero. We need only the function that applies it, and this function is
 $-\nabla\nabla$. The cable has these few lines to add:
 

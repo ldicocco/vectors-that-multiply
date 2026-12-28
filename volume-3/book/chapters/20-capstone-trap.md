@@ -57,7 +57,8 @@ struct Trap {
 }
 
 impl Trap {
-    /// The electric force. Its three factors add up to zero, as they must in empty space.
+    /// The electric force. Its three factors add up to zero, as they must in empty
+    /// space.
     fn pull(&self, at: Vector3) -> Vector3 {
         let half = |sign: f64| (1.0 + sign * self.squeeze) / 2.0;
         Vector3::new(half(1.0) * at.x, half(-1.0) * at.y, -at.z) * self.axial.powi(2)
@@ -120,8 +121,9 @@ and in the end the charge hits the wall. The charge sits on top of a hill and is
 by going around. A trap of this kind works because the slow circle has hardly any friction.
 In a good vacuum, it would take years.
 
-This is also a warning for simulations. A method that loses energy, like that of Runge and
-Kutta in Chapter 18, would lose the particle too, and one might take it for physics.
+This is also a warning for simulations. With the method of Runge and Kutta, the fast circle
+would shrink by itself, without any friction in the program, and one might take it for
+physics.
 
 ## Design of the program
 
@@ -190,8 +192,8 @@ fn part(signal: &[Even2], dt: f64, frequency: f64) -> Even2 {
 /// After a long time, one cannot count the full turns that were missed. So listen for a
 /// short time first, and then for longer and longer.
 fn frequency(signal: &[Even2], dt: f64, guess: f64) -> f64 {
-    let lengths = std::iter::successors(Some(signal.len()), |n| Some(n / 2));
-    let mut lengths: Vec<_> = lengths.take_while(|&n| n > 5000).collect();
+    let shorter = |n: &usize| (n / 2 > 5000).then_some(n / 2);
+    let mut lengths: Vec<_> = successors(Some(signal.len()), shorter).collect();
     lengths.reverse();
     lengths.into_iter().fold(guess, |guess, length| {
         let half = length / 2;
@@ -267,8 +269,8 @@ struct Electron {
 }
 
 impl Electron {
-    /// A step in a uniform field: half a turn with the field, as in Chapter 12, then the
-    /// additional turn that leaves the velocity alone, and the other half.
+    /// A step in a uniform field: half a turn with the field, as in Chapter 12, then
+    /// the additional turn that leaves the velocity alone, and the other half.
     fn step(self, field: Spacetime, time: f64) -> Self {
         let half = Versor::exp(field * (-time / 2.0));
         let middle = half * self.frame;

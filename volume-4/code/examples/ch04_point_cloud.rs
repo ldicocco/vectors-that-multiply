@@ -11,7 +11,7 @@ use bladeworks::batch::Points;
 use bladeworks::generated::compose;
 use bladeworks::random::Random;
 use bladeworks::rigid::{Line, Motor, Point};
-use bladeworks::space::{Bivector3, Rotor3, Vector3};
+use bladeworks::space::{Bivector3, Even3, Rotor3, Vector3};
 use bladeworks::{Approx, Multivector, Scalar, Versor};
 use volume_4::timing;
 
@@ -141,7 +141,7 @@ fn main() -> Result<(), &'static str> {
 
 // ANCHOR: drift
 /// A robot joint makes many small steps. How far is the product of all of them from a
-/// motion, and the tip of the tool from its place?
+/// motion, and what does it make of a meter?
 fn drift() -> Option<()> {
     let axis = Line::through(Vector3::new(1.0, 0.0, 0.0), Vector3::E3);
     // A full turn needs exactly 1000 steps.
@@ -158,7 +158,9 @@ fn drift() -> Option<()> {
         if [1000, 10_000, 100_000, 1_000_000].contains(&count) {
             let (long, short) = (excess(a), excess(b.map(f64::from)));
             // A sandwich with a motor of the wrong size stretches everything.
-            let meter = 1.0 + short;
+            let [s, yz, zx, xy, ..] = b.map(f64::from);
+            let turn = Even3::from(s) + Bivector3::new(yz, zx, xy).into();
+            let meter = (turn * Vector3::E1 * turn.reverse()).vector.length();
             println!("{count:7} {short:16.1e} {long:16.0e} {meter:25.6}");
         }
     }

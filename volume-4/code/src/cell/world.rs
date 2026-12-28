@@ -168,8 +168,8 @@ pub fn seen(camera: &Camera, place: Vector3) -> Option<Vector2> {
 }
 
 impl World {
-    /// Photos of the board from twelve directions, beginning with the angle `start`, and
-    /// tilted by up to `tilt`.
+    /// Photos of the board from twelve directions, beginning with the angle `start`,
+    /// and tilted by up to `tilt`.
     pub fn of_board(&self, tilt: f64, start: f64, random: &mut Random) -> Vec<Photo> {
         let target = expected_board().origin();
         (0..12_u8)

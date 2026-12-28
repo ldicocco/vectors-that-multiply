@@ -142,7 +142,9 @@ worked with dual numbers and with polynomials:
 ```
 
 The second line saves a lot of work. Most coefficients of a multivector are zero, and a zero
-that is a constant need not be recorded. The test compares both ways to the slopes:
+that is a constant need not be recorded. A *variable* that is zero at the moment is something
+else, since its slope counts. For this reason, two tracked numbers are equal only if they also
+have the same place on the tape. The test compares both ways to the slopes:
 
 ```rust
 {{#include ../../../bladeworks/src/tape.rs:test}}
@@ -215,22 +217,22 @@ for measurements in any other direction.
   they are right in all of them. Not almost, but to the last digit that is shown.
 
 One should be suspicious of such tables, since they depend on many settings. With other random
-numbers, the errors change by a factor of up to two, but the order stays the same. With a
-network three times as large and seven times as many steps, the coordinates with turned samples
-reach an error of 7%. So with enough computing time, one *can* learn the symmetry. The
-network with multivectors is at 1.5% then.
+numbers, the errors change by a factor of up to two, but the order nearly always stays the
+same. With a network three times as large and seven times as many steps, the coordinates with
+turned samples reach an error of about 7%. So with enough computing time, one *can* learn the
+symmetry. The network with multivectors is at about 2% then.
 
-The price is in the column `operations`. The multivectors need more of them for each force
-than the coordinates, although they have fewer weights. For modern graphics cards the
+The price is in the column `operations`. The multivectors need twice as many of them for each
+force as the coordinates, although they have fewer weights. For modern graphics cards the
 difference is even larger, because they are built for large matrices, and not for a product
 with a table of signs.
 
-And the second network deserves attention. It is the smallest and the fastest, and it is almost
-as good as the one with multivectors. For *this* problem, with two inputs, it was easy to say
-which numbers matter. This is the approach of many successful models for molecules. They use
-distances and angles. With many vectors and planes, and with quantities that have to be
-passed from atom to atom, the list gets long, and it becomes attractive to let products find
-it.
+And the second network deserves attention. It is the smallest and the fastest, and its error
+is less than twice that of the one with multivectors. For *this* problem, with two inputs, it
+was easy to say which numbers matter. This is the approach of many successful models for
+molecules. They use distances and angles. With many vectors and planes, and with quantities
+that have to be passed from atom to atom, the list gets long, and it becomes attractive to let
+products find it.
 
 ## What has been published
 
@@ -242,8 +244,8 @@ them:
   as a field of multivectors. They were tested on fluids, weather and Maxwell's equations.
 - David Ruhe, Johannes Brandstetter and Patrick Forré, *Clifford Group Equivariant Neural
   Networks* (2023). Networks for any dimension and any metric, made of the operations of this
-  chapter. The tests are a system of bodies that attract each other, a problem of particle
-  physics with the symmetry of *spacetime*, and a geometric problem in five dimensions.
+  chapter. The tests are a system of charged particles, a problem of particle physics with the
+  symmetry of *spacetime*, and a geometric problem in five dimensions.
 - Johann Brehmer, Pim de Haan, Sönke Behrends and Taco Cohen, *Geometric Algebra Transformer*
   (2023). A transformer whose tokens are multivectors of the projective algebra. So it can
   handle points, planes and motions, and shifts as well as rotations. It was tested on
@@ -304,7 +306,7 @@ but it becomes infinite for elements such as $1 + \mathbf{e}_1$. Scaling is safe
    Then add it as an input. *Hint:* in the test data, gravity must not be turned.
 
 3. How do the errors change with 20 measurements, and with 1,000? *Hint:* change the number in
-   `runs`. Which network profits most from more data?
+   the function `main`. Which network profits most from more data?
 
 4. Write a network for the energy of three bodies, with their mutual distances as input.
    Compute the forces as the slopes of the energy for the *positions*. *Hint:* the positions

@@ -43,14 +43,14 @@ fn state(register: &Register) -> M {
         [Even2::ONE, Even2::from(0.0)],
         [Even2::from(0.0), Even2::ONE],
     ];
-    let sum = (0..4).fold(M::zero(), |sum, bits: usize| {
+    let rows = (0..4).map(|bits: usize| {
         // The amplitude can go to either of the two. It is the same phase.
         let [zero, one] = basis[bits & 1];
         let amplitude = register.amplitude(bits);
         let first = copy([zero * amplitude, one * amplitude], 0);
-        sum + first * copy(basis[bits >> 1], 1)
+        first * copy(basis[bits >> 1], 1)
     });
-    sum * one_phase()
+    rows.sum::<M>() * one_phase()
 }
 // ANCHOR_END: state
 

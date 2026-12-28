@@ -7,6 +7,7 @@ use bladeworks::mechanics::{Motion, fourth_order_step};
 use bladeworks::plane::Even2;
 use bladeworks::space::{Bivector3, Rotor3, Vector3};
 use std::f64::consts::TAU;
+use std::iter::successors;
 
 // ANCHOR: trap
 /// A strong magnetic field and a weak electric one. The charge and the mass are 1, so a
@@ -19,7 +20,8 @@ struct Trap {
 }
 
 impl Trap {
-    /// The electric force. Its three factors add up to zero, as they must in empty space.
+    /// The electric force. Its three factors add up to zero, as they must in empty
+    /// space.
     fn pull(&self, at: Vector3) -> Vector3 {
         let half = |sign: f64| (1.0 + sign * self.squeeze) / 2.0;
         Vector3::new(half(1.0) * at.x, half(-1.0) * at.y, -at.z) * self.axial.powi(2)
@@ -64,8 +66,8 @@ fn part(signal: &[Even2], dt: f64, frequency: f64) -> Even2 {
 /// After a long time, one cannot count the full turns that were missed. So listen for a
 /// short time first, and then for longer and longer.
 fn frequency(signal: &[Even2], dt: f64, guess: f64) -> f64 {
-    let lengths = std::iter::successors(Some(signal.len()), |n| Some(n / 2));
-    let mut lengths: Vec<_> = lengths.take_while(|&n| n > 5000).collect();
+    let shorter = |n: &usize| (n / 2 > 5000).then_some(n / 2);
+    let mut lengths: Vec<_> = successors(Some(signal.len()), shorter).collect();
     lengths.reverse();
     lengths.into_iter().fold(guess, |guess, length| {
         let half = length / 2;

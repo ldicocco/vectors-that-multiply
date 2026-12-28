@@ -107,13 +107,15 @@ usual choice in Rust. It repeats, detects outliers and compares with the previou
 
 ## The machine
 
-A result without its machine is a rumor. Each table names the processor, the operating system,
-the compiler version and the flags. Some rules while measuring:
+A result without its machine is a rumor. Each table names the processor and the compiler
+version. The operating system was macOS, and the flags are those of `cargo build --release`
+without any change. Some rules while measuring:
 
 - plug in the laptop, and close what you can;
 - do not measure two things at the same time: they share caches, memory and heat;
 - interleave the candidates (A, B, A, B) instead of running all of A first, so that a slow
-  change of conditions hits both;
+  change of conditions hits both (`measure` does not do this, which is one more reason to
+  distrust small differences);
 - remember that many processors have fast and slow cores, and that the operating system
   decides which one you get.
 
@@ -126,7 +128,8 @@ A processor starts new operations before old ones are finished. If each product 
 result of the previous one, as in composing a long chain of motors, the time per product is
 its *latency*. If the products are independent, as in moving many points, several overlap,
 and the time per product, the inverse *throughput*, can be several times shorter. Both are
-true, and they answer different questions. The chapters say which one they measured.
+true, and they answer different questions. The programs of this volume work on many
+independent items, so their tables show the throughput.
 
 ## Counting instead of timing
 

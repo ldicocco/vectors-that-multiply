@@ -1,5 +1,6 @@
 // harness: run
-//! How is the drone tilted? A gyroscope with an offset, and two directions full of noise.
+//! How is the drone tilted? A gyroscope with an offset, and two directions full of
+//! noise.
 //!
 //! Run with: `cargo run --example ch12_attitude`
 
@@ -101,7 +102,8 @@ impl Guess for Track<'_> {
 
 fn main() -> Result<(), &'static str> {
     // ANCHOR: flight
-    // Half a minute of flight, with a gyroscope that is wrong by half a degree per second.
+    // Half a minute of flight, with a gyroscope that is wrong by half a degree per
+    // second.
     let mut random = Random::new(5);
     let offset = Bivector3::new(0.006, -0.004, 0.005);
     let mut truth = vec![Rotor3::exp(Bivector3::new(0.2, 0.1, 0.5))];

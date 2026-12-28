@@ -16,7 +16,8 @@ fn main() -> Result<(), &'static str> {
         focal: 1000.0,
         middle: Vector2::new(640.0, 480.0),
     };
-    // A board with squares of 30 mm, 0.5 m away and turned by 50° about its vertical edge.
+    // A board with squares of 30 mm, 0.5 m away and turned by 50° about its vertical
+    // edge.
     let turn = Rotor3::exp(Bivector3::E31 * -50_f64.to_radians());
     let board = Motor::from_parts(turn, Vector3::new(-0.06, -0.06, 0.5));
     let corner = |column: i32, row: i32| {

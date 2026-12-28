@@ -9,11 +9,11 @@ use crate::rigid::Line;
 use crate::space::Vector3;
 
 // ANCHOR: guess
-/// Values for all the unknowns of a problem. They can be of any type, as long as one can
-/// make small steps with plain numbers.
+/// Values for all the unknowns of a problem. They can be of any type, as long as one
+/// can make small steps with plain numbers.
 pub trait Guess: Sized {
-    /// Linear equations for the best small step. The values on their right sides are the
-    /// errors that are left.
+    /// Linear equations for the best small step. The values on their right sides are
+    /// the errors that are left.
     ///
     /// `None` if the guess makes no sense, for example with a point behind a camera.
     fn equations(&self) -> Option<LeastSquares>;
@@ -24,8 +24,8 @@ pub trait Guess: Sized {
 // ANCHOR_END: guess
 
 // ANCHOR: minimize
-/// Makes the sum of the squared errors as small as possible: the method of Levenberg and
-/// Marquardt.
+/// Makes the sum of the squared errors as small as possible: the method of Levenberg
+/// and Marquardt.
 ///
 /// Returns the best guess, and the sum at the start and after every step. `None` if the
 /// start makes no sense.
@@ -119,10 +119,8 @@ mod tests {
         }
 
         fn after(&self, step: &[f64]) -> Self {
-            let motion = simple_motions()
-                .into_iter()
-                .zip(step)
-                .fold(Line::default(), |sum, (motion, &x)| sum + motion * x);
+            let parts = simple_motions().into_iter().zip(step);
+            let motion = parts.map(|(motion, &x)| motion * x).sum();
             let pose = Motor::exp(motion) * self.camera.pose;
             Self {
                 camera: Camera {

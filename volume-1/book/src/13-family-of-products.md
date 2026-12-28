@@ -186,9 +186,10 @@ A \times B = \frac12(AB - BA)
 $$
 
 Two basis bivectors share either both directions, one, or none. If they share both or none,
-they commute. So the commutator consists of the terms that share *one*, and has grade 2: the
-commutator of two planes is a plane. It tells how much the order of two small rotations
-matters (Exercise 3 of Chapter 8), and in Volume 2 it describes how a spinning body wobbles.
+they commute. So the commutator consists of the terms that share *one*, and has grade 2: in
+space, the commutator of two planes is a plane. It tells how much the order of two small
+rotations matters (Exercise 3 of Chapter 8), and in Volume 2 it describes how a spinning
+body wobbles.
 
 > [!WARNING]
 > The symbol is that of the cross product, and the two are related by a sign. For planes

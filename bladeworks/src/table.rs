@@ -6,7 +6,8 @@ use crate::algebra::{self, Algebra};
 use crate::blade::Blade;
 
 // ANCHOR: table
-/// The number of blades for which there is room: algebras with up to five basis vectors.
+/// The number of blades for which there is room: algebras with up to five basis
+/// vectors.
 const SIZE: usize = 32;
 
 /// A place for a constant that depends on the algebra `A`. It has no values.

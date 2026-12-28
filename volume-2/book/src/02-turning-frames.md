@@ -93,8 +93,9 @@ $$
 
 > [!IMPORTANT]
 > The rate seen from space stands on the **left** of $R$, the rate seen from the body on the **right**.
-> This is worth memorizing. There is no version with a different sign and none with the
-> sides exchanged.
+> This is worth memorizing. With rotors that act as $R\,\mathbf{x}\,\widetilde{R}$, there is
+> no version with the sides exchanged. Books and libraries with other conventions differ
+> (Volume 1, Appendix C).
 
 Compare it with the composition of rotors. In $R_2R_1$ the left factor is applied last, to
 the body as it stands in space. The right factor is applied first, before the body is
@@ -179,7 +180,7 @@ room. We have solved the first formula of this section for $\dot{\mathbf{y}}$.
 ```
 
 The left column comes from the forces, the right one from the straight line and a rotor.
-They are equal. The path on the table is a double loop:
+They are equal. The path on the table makes a loop:
 
 ![A puck that slides straight across a turning table draws a loop on it; the numbers count the seconds.](../images/ch02-turntable.svg)
 
@@ -277,10 +278,10 @@ motions that change their plane.**
 
 The third column shows the fate of every real sensor. A tiny constant error of the rate, its *offset*,
 adds up. Here it is a hundredth of a degree per second. Together with the noise, it turns
-the attitude by a degree within 50 seconds. No better integrator will help, since the
-information is missing. A phone therefore compares the result with two other sensors all the
-time: gravity tells it where *down* is, and the magnetic field where *north* is. Volume 4,
-Chapter 12 shows how to combine them.
+the attitude by a quarter of a degree within 50 seconds. No better integrator will help,
+since the information is missing. A phone therefore compares the result with two other
+sensors all the time: gravity tells it where *down* is, and the magnetic field where *north*
+is. Volume 4, Chapter 12 shows how to combine them.
 
 ## Common confusions
 
@@ -340,11 +341,11 @@ $\Omega$ is the same tangent, turned back to the point 1.
    *Hint:* do not use the Coriolis force. Seen from outside, the ball flies straight on.
 
 5. The type `Bivector3` cannot tell a rate in space from a rate in the body. Define two
-   structs `SpaceRate` and `BodyRate`, and implement `Mul` for `Rotor3` in such a way that
-   only the correct order compiles.
-   *Hint:* `impl Mul<BodyTurn> for Rotor3` and `impl Mul<Rotor3> for SpaceTurn`, with types
-   for the small turns. Because of Rust's rule about foreign types, do it in a copy of the
-   library or with a type of your own in the place of `Rotor3`.
+   structs `SpaceTurn` and `BodyTurn` for the small turns, and implement `Mul` for `Rotor3`
+   in such a way that only the correct order compiles. *Hint:*
+   `impl Mul<BodyTurn> for Rotor3` and `impl Mul<Rotor3> for SpaceTurn`. Both are allowed in
+   your own program, although `Rotor3` and `Mul` are foreign: Rust only asks that one of the
+   types in the `impl` is yours.
 
 6. Give the sensor in `ch02_gyroscope` only the offset and no noise, and then only the noise
    and no offset. Which of the two errors grows faster?

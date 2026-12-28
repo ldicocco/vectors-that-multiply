@@ -275,7 +275,8 @@ The program checks $F = -\nabla P$ for the two dipoles, with dual numbers at 50 
 points each:
 
 ```rust
-/// The sum of `S / 4π|r|` over all sources: the electric potential minus the magnetic one.
+/// The sum of `S / 4π|r|` over all sources: the electric potential minus the magnetic
+/// one.
 fn potential(sources: &[Source], x: Multivector<G3, Dual>) -> Multivector<G3, Dual> {
     sources
         .iter()
@@ -309,12 +310,14 @@ equation, and Volume 2, Chapter 3 has the method:
 
 ```rust
 /// The points of a field line, from `start` on, at equal distances.
+///
+/// The iterator never ends. Where the field is zero, it repeats the point.
 pub fn field_line(
     field: impl Fn(Vector3) -> Vector3,
     start: Vector3,
     step: f64,
 ) -> impl Iterator<Item = Vector3> {
-    // The line ends where the field is zero and has no direction.
+    // Where the field is zero, it has no direction, and the line goes nowhere.
     let direction = move |x| field(x).normalized().unwrap_or_default();
     successors(Some(start), move |&x| Some(rk4_step(x, step, &direction)))
 }
@@ -406,8 +409,9 @@ distance   0.25 up   0.25 aside    0.5 up
 
 At the distance 1, the field a quarter of a radius away from the center deviates by less
 than half a percent, along the axis and beside it. For all other distances in the table, it
-is several times worse. To find the best distance, the program looks for the point where the
-hill in the middle becomes a valley, by halving an interval thirty times:
+is several times worse. (Half a radius up, the distance 1.2 does better. The distance 1 is
+the best one *near* the center.) To find the best distance, the program looks for the point
+where the hill in the middle becomes a valley, by halving an interval thirty times:
 
 ```rust
 /// How the field bends at the center: the second difference along the axis.
@@ -483,7 +487,7 @@ comes back to it.
 - $F = -\nabla P$ with $P = \phi - \mathbf{A}$. A gradient can be added to $\mathbf{A}$
   without changing the field.
 - Magnetic field lines do not end. That does not mean that they are closed.
-- Two rings at the distance of one radius give the most uniform field.
+- Two rings at the distance of one radius give the most uniform field near the center.
 
 ## Exercises
 

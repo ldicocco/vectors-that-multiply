@@ -11,8 +11,8 @@ use bladeworks::space::{Even3, Vector3};
 use bladeworks::spinor::{column, probability, spin};
 
 // ANCHOR: pulses
-/// The same turn with pulses that a machine can make: quarter turns about `e1`, and turns
-/// about `e3`, which cost nothing.
+/// The same turn with pulses that a machine can make: quarter turns about `e1`, and
+/// turns about `e3`, which cost nothing.
 fn as_pulses(gate: Gate) -> Gate {
     let quarter = Gate::turn(Vector3::E1 * FRAC_PI_2);
     let about = |angle| Gate::turn(Vector3::E3 * angle);
@@ -55,15 +55,19 @@ fn main() {
     // ANCHOR: merge
     // Any number of gates in a row is one turn, and one turn is two pulses.
     let mut random = Random::new(14);
-    let gates = [Gate::h(), Gate::t(), Gate::s(), Gate::x()];
+    // The pulses for one gate alone: H is a quarter turn between two turns about `e3`.
+    let gates = [
+        (Gate::h(), 1),
+        (Gate::t(), 0),
+        (Gate::s(), 0),
+        (Gate::x(), 2),
+    ];
     let any = |random: &mut Random| gates[random.between(0.0, 4.0) as usize];
     let (long, separate) = (0..100).fold(
         (Gate::turn(Vector3::default()), 0),
         |(product, pulses), _| {
-            let gate = any(&mut random);
-            // T and S are turns about `e3`. The others need two pulses.
-            let is_free = gate == Gate::t() || gate == Gate::s();
-            (gate * product, pulses + if is_free { 0 } else { 2 })
+            let (gate, alone) = any(&mut random);
+            (gate * product, pulses + alone)
         },
     );
     let merged = as_pulses(long);

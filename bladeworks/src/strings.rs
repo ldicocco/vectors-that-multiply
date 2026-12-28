@@ -1,5 +1,6 @@
 //! Rows of bits that multiply: Pauli strings (Volume 4, Chapter 15).
 
+use std::error::Error;
 use std::fmt;
 use std::ops::{Mul, Neg};
 use std::str::FromStr;
@@ -24,7 +25,8 @@ impl Mul for PauliString {
     type Output = Self;
 
     fn mul(self, rhs: Self) -> Self {
-        // Each Z of the left factor that has to pass an X of the right one changes the sign.
+        // Each Z of the left factor that has to pass an X of the right one changes the
+        // sign.
         Self {
             x: self.x ^ rhs.x,
             z: self.z ^ rhs.z,
@@ -91,7 +93,13 @@ impl PauliString {
 
     // ANCHOR: apply
     /// What the string does to a list of amplitudes, one for each row of bits.
+    ///
+    /// # Panics
+    ///
+    /// If the string has letters for qubits that the list does not have.
     pub fn apply(self, amplitudes: &[Even2]) -> Vec<Even2> {
+        let qubits = amplitudes.len().checked_ilog2().unwrap_or(0);
+        assert!((self.x | self.z) >> qubits == 0, "more letters than qubits");
         let factors = [0.0, 0.5, 1.0, 1.5].map(|half_turns| {
             Even2::from_polar(1.0, half_turns * std::f64::consts::PI)
         });
@@ -116,40 +124,71 @@ impl Neg for PauliString {
     }
 }
 
-/// A string such as `XZZXI`, with the letter of qubit 0 first, and perhaps a sign.
-impl FromStr for PauliString {
-    type Err = char;
+/// Why a text is not a [`PauliString`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseStringError {
+    /// It contains something else than I, X, Y and Z.
+    UnknownLetter(char),
+    /// It has more than 128 letters.
+    TooLong,
+}
 
-    fn from_str(text: &str) -> Result<Self, char> {
-        let (start, letters) = match text.strip_prefix('-') {
-            Some(letters) => (-Self::default(), letters),
-            None => (Self::default(), text),
+impl fmt::Display for ParseStringError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::UnknownLetter(letter) => write!(f, "{letter:?} is not I, X, Y or Z"),
+            Self::TooLong => f.write_str("more than 128 letters"),
+        }
+    }
+}
+
+impl Error for ParseStringError {}
+
+/// A string such as `XZZXI`, with the letter of qubit 0 first, and perhaps with `-`,
+/// `i` or `-i` in front.
+impl FromStr for PauliString {
+    type Err = ParseStringError;
+
+    fn from_str(text: &str) -> Result<Self, ParseStringError> {
+        let (sign, rest) = match text.strip_prefix('-') {
+            Some(rest) => (2, rest),
+            None => (0, text),
+        };
+        let (power, letters) = match rest.strip_prefix('i') {
+            Some(letters) => (sign + 1, letters),
+            None => (sign, rest),
+        };
+        let start = Self {
+            power,
+            ..Self::default()
         };
         (0..)
             .zip(letters.chars())
             .try_fold(start, |string, (qubit, letter)| {
+                if qubit >= u128::BITS {
+                    return Err(ParseStringError::TooLong);
+                }
                 Ok(string
                     * match letter {
                         'I' => Self::default(),
                         'X' => Self::x(qubit),
                         'Y' => Self::y(qubit),
                         'Z' => Self::z(qubit),
-                        other => return Err(other),
+                        other => return Err(ParseStringError::UnknownLetter(other)),
                     })
             })
     }
 }
 
-/// The letters up to the last one that is not I, or up to the width of the format.
+/// The letters up to the last one that is not I, or more if the width of the format
+/// says so.
 impl fmt::Display for PauliString {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(["", "i", "-", "-i"][usize::from(self.factor())])?;
-        let last = (128 - (self.x | self.z).leading_zeros()).max(1);
-        let width = f
-            .width()
-            .and_then(|w| u32::try_from(w).ok())
-            .unwrap_or(last);
-        (0..width).try_for_each(|qubit| {
+        let last = (u128::BITS - (self.x | self.z).leading_zeros()).max(1);
+        let width = f.width().and_then(|width| u32::try_from(width).ok());
+        let count = width.unwrap_or(last).clamp(last, u128::BITS);
+        (0..count).try_for_each(|qubit| {
             let bit = |row: u128| (row >> qubit) as usize & 1;
             f.write_str(["I", "X", "Z", "Y"][bit(self.x) + 2 * bit(self.z)])
         })
@@ -196,7 +235,8 @@ impl PauliString {
 
     /// What becomes of the string if a controlled X acts on two qubits.
     pub fn after_cx(self, control: u32, target: u32) -> Self {
-        // An X of the control spreads to the target, and a Z of the target to the control.
+        // An X of the control spreads to the target, and a Z of the target to the
+        // control.
         Self {
             x: self.x ^ (self.x >> control & 1) << target,
             z: self.z ^ (self.z >> target & 1) << control,
@@ -257,7 +297,8 @@ impl Stabilized {
 // ANCHOR_END: stabilizer
 
 impl Stabilized {
-    /// The sign of a string that commutes with all the others: they contain it as a product.
+    /// The sign of a string that commutes with all the others: they contain it as a
+    /// product.
     fn sign_of(&self, question: PauliString) -> bool {
         let mut rest = question;
         let mut strings = self.strings.clone();
@@ -313,7 +354,20 @@ mod tests {
         }
         assert_eq!((-parse("XZZXI")).to_string(), "-XZZX");
         assert_eq!(format!("{:5}", parse("XZZXI")), "XZZXI");
-        assert_eq!("XQ".parse::<PauliString>(), Err('Q'));
+        assert_eq!(format!("{:2}", parse("XZZXI")), "XZZX");
+        for text in ["XZ", "-XZ", "iXYZ", "-iIY"] {
+            assert_eq!(parse(text).to_string(), text);
+        }
+        let error = |text: &str| text.parse::<PauliString>().err();
+        assert_eq!(error("XQ"), Some(ParseStringError::UnknownLetter('Q')));
+        assert_eq!(error(&"X".repeat(128)), None);
+        assert_eq!(error(&"X".repeat(129)), Some(ParseStringError::TooLong));
+    }
+
+    #[test]
+    #[should_panic(expected = "more letters than qubits")]
+    fn a_string_does_not_act_on_missing_qubits() {
+        PauliString::z(2).apply(&[Even2::ONE; 4]);
     }
 
     #[test]

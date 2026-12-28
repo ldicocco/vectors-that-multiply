@@ -12,7 +12,8 @@ use std::f64::consts::TAU;
 type Field<A> = fn(Multivector<A, Dual>) -> Multivector<A, Dual>;
 
 // ANCHOR: source
-/// The field `x / |x|ⁿ` around a point, whose vector derivative is zero everywhere else.
+/// The field `x / |x|ⁿ` around a point, whose vector derivative is zero everywhere
+/// else.
 ///
 /// `n` is the dimension of the space, 2 or 3.
 fn source<A: Algebra, const N: i32>(x: Multivector<A>) -> Multivector<A> {
@@ -21,7 +22,8 @@ fn source<A: Algebra, const N: i32>(x: Multivector<A>) -> Multivector<A> {
 // ANCHOR_END: source
 
 // ANCHOR: rebuild
-/// Pieces of a unit circle or unit sphere: a point, which is also the normal, and a size.
+/// Pieces of a unit circle or unit sphere: a point, which is also the normal, and a
+/// size.
 type Boundary<A> = Vec<(Multivector<A>, f64)>;
 
 /// The field at a point, from the values on the boundary only.

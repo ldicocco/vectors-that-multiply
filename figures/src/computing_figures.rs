@@ -1,4 +1,5 @@
-//! The figures of Volume 4, Part I and the cameras: tables, layouts, signs, projections.
+//! The figures of Volume 4, Part I and the cameras: tables, layouts, signs,
+//! projections.
 
 use bladeworks::algebra::{Pga3, blades};
 use bladeworks::plane::Vector2;

@@ -72,7 +72,7 @@ fn main() {
     // ANCHOR: main
     // Two slits, 4 points wide, at a distance of two wavelengths.
     let lower = |j: usize| (MIDDLE - 14..MIDDLE - 10).contains(&j);
-    let upper = |j: usize| (MIDDLE + 11..MIDDLE + 15).contains(&j);
+    let upper = |j: usize| (MIDDLE + 10..MIDDLE + 14).contains(&j);
     let directions = [0.0, 7.0, 14.5, 22.0, 30.0, 40.0, 48.6];
     let both = brightness(|j| lower(j) || upper(j), &directions);
     let one = brightness(lower, &directions);

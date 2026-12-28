@@ -112,8 +112,8 @@ its phase space:
 
 Read the table by rows and columns:
 
-- $\lbrace q_1, p_1\rbrace = 1$: moving along $p_1$ increases $q_1$ evenly. That is a
-  translation.
+- $\lbrace q_1, p_1\rbrace = 1$: the motion that $p_1$ generates increases $q_1$ evenly.
+  That is a translation.
 - $\lbrace q_1, L_{12}\rbrace = -1.00$, which is minus the second coordinate of the
   position. The component $L_{12}$ of the angular momentum generates the rotation in the
   plane $\mathbf{e}_{12}$, and there $\dot x = -y$.
@@ -201,7 +201,8 @@ two functions is the order of two lines.
 
 > [!TIP]
 > This test tells you whether an integrator is symplectic, for any system and any method,
-> without theory. Try it on a method whose properties you do not know.
+> without theory. One state proves nothing, so take several. Try it on a method whose
+> properties you do not know.
 
 ## The metric that is not there
 
@@ -212,10 +213,10 @@ declaration?
 The metric enters twice, once when the slopes of $H$ are turned into a vector $\nabla H$,
 and once in the contraction. Suppose that we measure $q$ in other units, so that the new
 unit vector is $\mathbf{a}' = s\,\mathbf{a}$, and declare that $\mathbf{a}'$ has length 1.
-The gradient gets another component along $\mathbf{a}'$. But the contraction with
-$\mathbf{a}'\wedge\mathbf{b}$ turns it exactly into the correct velocity for the new unit.
-The two effects cancel. What is left is only the pairing of $\mathbf{a}_i$ with
-$\mathbf{b}_i$, that is, $J$ itself.
+The gradient gets another component along $\mathbf{a}'$. But $J$ has not changed. Written
+with the new unit vector, it is $\mathbf{a}'\wedge\mathbf{b}/s$, and the contraction with it
+gives exactly the correct velocity in the new unit. The two effects cancel. What is left is
+only the pairing of $\mathbf{a}_i$ with $\mathbf{b}_i$, that is, $J$ itself.
 
 There is even a choice that declares nothing. The product $q\,p$ has a physical meaning, an
 action, and $q^2$ and $p^2$ have none. So let us use an algebra in which
@@ -307,8 +308,11 @@ In several planes it turns each part in its own plane. It is a rotation of the w
 as well, but one that turns all planes at once, and no axis or plane is special.
 
 **"Symplectic means that the volume is preserved."** For one degree of freedom, both are the
-same. For more, preserving the volume is much weaker. A map could enlarge one plane and
-shrink another. The motion of a mechanical system can never do that.
+same. For more, preserving the volume is much weaker. A map could double every area in the
+plane of the first pair and halve every area in that of the second. The volume stays the
+same, but $J$ becomes
+$2\,\mathbf{a}_1\wedge\mathbf{b}_1 + \frac12\,\mathbf{a}_2\wedge\mathbf{b}_2$. No motion of
+a mechanical system does that.
 
 **"The planes are preserved one by one."** Their *sum* is. Along the way, area can pass from
 the plane of one pair to that of another.
@@ -348,9 +352,9 @@ have any sign.
    *Hint:* the momentum is a vector and rotates like the position.
 
 5. Test the method of Runge and Kutta with `change_of_planes`. How large is the change for
-   the step 0.1? How does it depend on the step?
-   *Hint:* write the method for `[T; 4]`. Halve the step several times. Here, the change falls
-   like $h^6$.
+   the step 0.1? How does it depend on the step? *Hint:* write the method for `[T; 4]`.
+   Halve the step several times. The change falls like $h^5$, one power faster than the
+   error of the method. At the position of rest, it falls like $h^6$.
 
 6. Show that kick and drift are symplectic for every potential $V(q_1, q_2)$, by applying
    the outermorphism of the kick to $J$.

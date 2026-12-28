@@ -1,6 +1,6 @@
 //! Blades as subspaces: duality, meet and join, projection (Volume 1, Chapter 14).
 
-use crate::algebra::{Algebra, Cga3, G2, G3, Sta};
+use crate::algebra::{Algebra, Cga3, G2, G3, Sta, blade_product};
 use crate::blade::Blade;
 use crate::multivector::Multivector;
 use crate::scalar::{Real, Scalar};
@@ -90,12 +90,18 @@ impl<A: Algebra, T: Real> Multivector<A, T> {
     pub fn inverse(self) -> Option<Self> {
         let product = self * self.reverse();
         let number = product.scalar();
-        let size = self.terms().fold(T::ZERO, |sum, (_, x)| sum + x * x);
-        let tiny = size * T::from(1e-12);
-        let is_tiny = |x: T| -tiny <= x && x <= tiny;
         let rest = product - Self::from(number);
-        let is_number = rest.terms().all(|(_, x)| is_tiny(x));
-        (is_number && !is_tiny(number)).then(|| self.reverse() * (T::ONE / number))
+        // How large the rounding errors of a sum of squares can be.
+        let errors = |m: Self| {
+            m.terms().fold(T::ZERO, |sum, (_, x)| sum + x * x) * T::from(1e-12)
+        };
+        let limit = errors(self);
+        let is_number = rest.terms().all(|(_, x)| -limit <= x && x <= limit);
+        // Blades whose square is zero have no part in the number.
+        let counts = |&(b, _): &(Blade, T)| blade_product::<A>(b, b).0 != 0;
+        let tiny = errors(self.terms().filter(counts).collect());
+        let is_large = number > tiny || number < -tiny;
+        (is_number && is_large).then(|| self.reverse() * (T::ONE / number))
     }
 
     /// The part inside a blade `B`, its projection: `(A ⌋ B) ⌋ B⁻¹`.
@@ -150,7 +156,8 @@ impl<A: Algebra> Multivector<A> {
 impl<A: Algebra> Multivector<A> {
     /// The smallest subspace that contains both blades, as a blade of size 1.
     ///
-    /// A direction counts as new if it leaves the other subspace at an angle whose
+    /// `None` if a blade is zero, or if `rhs` is a number, which has no directions. A
+    /// direction counts as new if it leaves the other subspace at an angle whose
     /// sine is larger than `tolerance`.
     pub fn join(self, rhs: Self, tolerance: f64) -> Option<Self> {
         let directions = rhs.factors()?;
@@ -340,5 +347,14 @@ mod tests {
         }
         let [a, b] = std::array::from_fn(|_| vector::<E5>(&mut random));
         assert!(reciprocal_frame([a, b, a + b]).is_none());
+    }
+
+    #[test]
+    fn inverses_exist_far_away_from_the_origin() {
+        // The coefficients with `e0` are large, but they do not count for the size.
+        let far = Multivector::<Pga3>::basis(1) + Multivector::basis(0) * 1e8;
+        let inverse = far.inverse().expect("a plane");
+        assert_close!((far * inverse).scalar(), 1.0);
+        assert!(Multivector::<Pga3>::basis(0).inverse().is_none());
     }
 }

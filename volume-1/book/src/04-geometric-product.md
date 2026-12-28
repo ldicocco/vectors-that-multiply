@@ -123,7 +123,7 @@ The example `code/examples/ch04_products.rs` prints the table:
 ```
 
 ```text
-{{#include ../../code/output/ch04_products.txt:1:5}}
+{{#include ../../code/output/ch04_products.txt:1:9}}
 ```
 
 ### Why not `a ^ b`?
@@ -160,8 +160,8 @@ multiplies in any dimension.
 
 The library checks the law on a thousand random triples, with the test you saw in Chapter 2:
 `(a * b) * c` against `a * (b * c)`. The left side multiplies an `Even2` by a `Vector2`, the
-right side a `Vector2` by an `Even2`. The test therefore compares two different pieces of code,
-and a wrong sign in either would fail it.
+right side a `Vector2` by an `Even2`. The first uses the shortcut with the reverse, and the
+second the formula itself. A wrong sign in either of them fails the test.
 
 ## Division, and two parts of a vector
 
@@ -173,7 +173,7 @@ Chapter 1 showed that every vector except zero has the inverse $\mathbf{b}^{-1} 
 ```
 
 ```text
-{{#include ../../code/output/ch04_products.txt:6:6}}
+{{#include ../../code/output/ch04_products.txt:10:10}}
 ```
 
 With the dot product alone it cannot. Two quite different vectors give the same number:
@@ -183,7 +183,7 @@ With the dot product alone it cannot. Two quite different vectors give the same 
 ```
 
 ```text
-{{#include ../../code/output/ch04_products.txt:7:7}}
+{{#include ../../code/output/ch04_products.txt:11:11}}
 ```
 
 Division has a second use, and it is the one you will need most. Multiply $\mathbf{a}$ by
@@ -213,7 +213,7 @@ The question mark works on an `Option` as it does on a `Result`: if `direction` 
 ```
 
 ```text
-{{#include ../../code/output/ch04_products.txt:8:8}}
+{{#include ../../code/output/ch04_products.txt:12:12}}
 ```
 
 ## At work: a crate on a ramp

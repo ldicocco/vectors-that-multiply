@@ -1,5 +1,6 @@
 // harness: run
-//! What a simulation of light keeps exactly, and what happens if its steps are too large.
+//! What a simulation of light keeps exactly, and what happens if its steps are too
+//! large.
 //!
 //! Run with: `cargo run --release --example ch07_exact`
 

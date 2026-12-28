@@ -1,8 +1,8 @@
 // harness: run
 //! Where is the vehicle? Beacons in a hall, and satellites with a clock that is wrong.
 //!
-//! Run with: `cargo run --example ch11_beacons`, and with the argument `times` to measure how
-//! long it takes to meet three spheres.
+//! Run with: `cargo run --example ch11_beacons`, and with the argument `times` to
+//! measure how long it takes to meet three spheres.
 
 use std::f64::consts::TAU;
 use std::hint::black_box;
@@ -18,8 +18,8 @@ use volume_4::timing;
 const NONE: &str = "the distances do not determine the place";
 
 // ANCHOR: clock
-/// The place of a receiver whose clock is wrong, and its error, times the speed of light.
-/// Every satellite has a place, and a distance that contains this error.
+/// The place of a receiver whose clock is wrong, and its error, times the speed of
+/// light. Every satellite has a place, and a distance that contains this error.
 fn receiver(satellites: &[(Vector3, f64)]) -> Option<(Vector3, f64)> {
     let mut equations = LeastSquares::new(5);
     for &(c, distance) in satellites {

@@ -130,9 +130,9 @@ few cases remain:
 {{#include ../../../bladeworks/src/mesh.rs:solid}}
 ```
 
-One corner is cut off by a triangle, and two are separated from two others by a square. The
-order of the corners is chosen so that the outside is outside. For this, `split` counts
-swaps, as the engine does for the sign of a blade.
+One corner is cut off by a triangle, and two are separated from two others by a
+quadrilateral, which is two triangles. The order of the corners is chosen so that the outside
+is outside. For this, `split` counts swaps, as the engine does for the sign of a blade.
 
 ![The mesh of the lever, with 37,788 triangles. The method rounds off the sharp edges by the size of a cell.](../images/ch07-lever.png)
 
@@ -248,7 +248,7 @@ simple formulas for all of this:
 The first pair of columns is the curvature of the last section, divided by the area, and is
 positive outside, zero on top, and negative in the inner part of the ring, where the surface
 is a saddle. The second pair is the length of the Laplacian. The mesh has 5760 corners, and
-the numbers agree to three digits.
+the numbers agree to about three parts in a thousand.
 
 This vector has a use. A soap film pulls exactly in this direction, because it wants to
 become smaller. If the corners of a noisy scan give way to this pull a little, the noise
@@ -283,7 +283,9 @@ opposite of the truth.
 Volume 3, Chapter 2 had a better idea: add up the *solid angles* under which the triangles
 are seen from the point. From inside a closed surface, one sees metal in all directions, and
 the angles add up to $4\pi$. From outside, the front and the back cancel, and the sum is
-zero. Divided by $4\pi$ it is the *winding number*:
+zero. Divided by $4\pi$ it is the *winding number*. Alec Jacobson, Ladislav Kavan and Olga
+Sorkine-Hornung showed how well this works for damaged meshes, in *Robust Inside-Outside
+Segmentation using Generalized Winding Numbers* (2013):
 
 ```rust
 {{#include ../../../bladeworks/src/mesh.rs:winding}}

@@ -20,8 +20,10 @@ MeV fm is the number that converts.
 
 To get back to SI units, insert powers of $c$ until the units match; there is only one way
 to do it. For example, $E^2 - \mathbf{p}^2 = m^2$ becomes
-$E^2 - \mathbf{p}^2 c^2 = m^2 c^4$. For electromagnetism the charge changes as well, as the
-next table shows.
+$E^2 - \mathbf{p}^2 c^2 = m^2 c^4$. For electromagnetism, first replace $q$ by
+$q/\sqrt{\varepsilon_0}$ (and $\rho$ and $\mathbf{J}$ in the same way), $\mathbf{E}$ by
+$\sqrt{\varepsilon_0}\thinspace \mathbf{E}$, and $\mathbf{B}$ by $\mathbf{B}/\sqrt{\mu_0}$. Then
+insert the powers of $c$. The next tables show the results.
 
 ### Maxwell's equations in three systems
 

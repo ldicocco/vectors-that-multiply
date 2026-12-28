@@ -99,8 +99,9 @@ and in the end the charge hits the wall. The charge sits on top of a hill and is
 by going around. A trap of this kind works because the slow circle has hardly any friction.
 In a good vacuum, it would take years.
 
-This is also a warning for simulations. A method that loses energy, like that of Runge and
-Kutta in Chapter 18, would lose the particle too, and one might take it for physics.
+This is also a warning for simulations. With the method of Runge and Kutta, the fast circle
+would shrink by itself, without any friction in the program, and one might take it for
+physics.
 
 ## Design of the program
 

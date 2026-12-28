@@ -10,7 +10,8 @@ use bladeworks::{Blade, Multivector};
 type M = Multivector<Pga2>;
 
 // ANCHOR: sight
-/// The line of sight from a station. The bearing counts clockwise from north, in degrees.
+/// The line of sight from a station. The bearing counts clockwise from north, in
+/// degrees.
 fn sight(station: [f64; 2], bearing: f64) -> M {
     let (east, north) = bearing.to_radians().sin_cos();
     M::point(station).vee(M::direction([east, north]))

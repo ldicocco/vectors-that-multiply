@@ -315,24 +315,37 @@ Neptune   30.21
 (The numbers differ slightly from those in tables, since the planets disturb each other and
 the Sun moves as well.) Now three methods, each with 96 evaluations of the forces in 2000
 days. For leapfrog this means a step of three weeks, for the fourth-order method two months,
-and for Runge–Kutta twelve weeks:
+and for Runge–Kutta twelve weeks. (Leapfrog can use the force at the end of a step again at
+the beginning of the next one, so we count one per step. Our function calculates it twice,
+for simplicity.)
 
 ```rust
-/// The same number of forces per year for each method.
-fn two_thousand_days(method: &str, state: State) -> State {
-    let leapfrog = |state: State, dt| state.leapfrog(dt, attraction);
-    let rate = |state: State| Motion {
+fn leapfrog(state: State, dt: f64) -> State {
+    state.leapfrog(dt, attraction)
+}
+
+fn rate(state: State) -> State {
+    Motion {
         position: state.velocity,
         velocity: attraction(state.position),
-    };
-    match method {
-        "leapfrog" => (0..96).fold(state, |s, _| leapfrog(s, 2_000.0 / 96.0)),
-        "fourth order" => {
-            (0..32).fold(state, |s, _| fourth_order_step(s, 2_000.0 / 32.0, leapfrog))
-        }
-        _ => (0..24).fold(state, |s, _| rk4_step(s, 2_000.0 / 24.0, rate)),
     }
 }
+
+/// A method with its name, and a function that calculates the next 2000 days.
+type Method = (&'static str, fn(State) -> State);
+
+/// Each needs 96 forces for this, if the last one of a leapfrog step is used again.
+const METHODS: [Method; 3] = [
+    ("leapfrog", |state| {
+        (0..96).fold(state, |s, _| leapfrog(s, 2_000.0 / 96.0))
+    }),
+    ("fourth order", |state| {
+        (0..32).fold(state, |s, _| fourth_order_step(s, 2_000.0 / 32.0, leapfrog))
+    }),
+    ("Runge-Kutta 4", |state| {
+        (0..24).fold(state, |s, _| rk4_step(s, 2_000.0 / 24.0, rate))
+    }),
+];
 ```
 
 ```text

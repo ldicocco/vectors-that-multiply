@@ -47,7 +47,10 @@ acts on the satellite. What do we neglect? The poles are 21 km closer to the cen
 equator, so heights above the ground may be wrong by more than 10 km. The bulge at the
 equator also turns the plane of a low orbit, by several degrees per day, and the thin air
 slows the satellite down, so that it loses some kilometers of height in a month. For one
-pass of a few minutes, none of this matters. For the plan of next week it would.
+pass of a few minutes, the thin air does not matter, and the turning of the plane only a
+little. The flattening does: a real place at 31° north lies about 19 km from where our
+sphere puts it, and a real camera would miss it. A real program replaces the sphere by an
+ellipsoid, and its structure stays the same. For the plan of next week, all three matter.
 
 ## The orbit
 
@@ -199,22 +202,23 @@ camera and the vertical, and how fast the satellite has to turn:
 ```
 
 Follow the columns down. At first the satellite stands low above the horizon. It passes at a
-distance of about 430 km, and eight minutes after the first line it has almost disappeared
-again. The best pictures are possible during one or two of them.
+distance of about 420 km, between two lines of the table, and eight minutes after the first
+line it has almost disappeared again. The best pictures are possible during one or two of
+them.
 
 The last column is the logarithm of a rotor. Take the attitudes half a second before and
 after the moment. The motion from one to the other is `after * before.inverse()`, and its
 logarithm is the plane and the angle of this motion, in one second. Its area is the angle,
 so it is the rate of turning. The camera starts with a tenth of a degree per second. At the
-closest approach it is almost one degree per second, and shortly afterwards it slows down
+closest approach it is about one degree per second, and shortly afterwards it slows down
 again. An engineer reads from this table how strong the wheels must be that turn the
 satellite. The bivector also contains the *plane* of the turn, and a more complete program
 would use it, because a satellite is not equally easy to turn in all planes. Volume 2,
-Chapter 11 is about that.
+Chapter 7 is about that.
 
 You can check the largest value roughly. An observer who moves past an object at the speed
 $v$ and the distance $d$ has to turn by $v/d$ radians per second. For $7.4$ km/s, relative
-to the turning ground, and $435$ km, this is about 1° per second.
+to the turning ground, and $420$ km, this is about 1° per second.
 
 ### When can we send the pictures home?
 
@@ -287,7 +291,7 @@ functions have to give the same answer:
 ```
 
 Without an error, the camera sees the delta, so the attitude, the turning Earth and the line
-of sight fit together. An error of 0.1° moves the picture by almost a kilometer. This number
+of sight fit together. An error of 0.1° moves the picture by about 800 meters. This number
 tells you how precisely the satellite must know its own attitude. And with an error of 60°
 the camera sees no ground at all. Both methods say so by returning `None`.
 
@@ -329,7 +333,8 @@ the height changes from 800 km to 10,000 km:
 
 The area per second is the same to all printed digits, near the Earth and far away. The
 satellite is fast below and slow above, just so that the triangle has the same size. That is
-Kepler's second law, and nobody has told the program about it: only the clock knows it.
+Kepler's second law. We put it in only once, in the clock. That it comes out again from the
+position and the velocity shows that the parts fit together.
 
 These checks cannot tell you whether the *model* is right. If the plan is for next week, all
 of them pass, and the satellite will still be somewhere else, because the bulge of the Earth
@@ -348,12 +353,12 @@ Look back at the tools that this program uses, and where they come from:
 | Test of the ground point | meet of a line and a sphere | Chapters 14 and 19 |
 | Kepler's equation, velocity | dual numbers | Chapter 20 |
 
-There are no angles that lose their meaning in special cases, no matrices whose rows and
-columns have to be remembered, and no arrow that points out of a plane as a substitute for
-the plane. There is also not much code. Could the same program be written with vectors,
-matrices and quaternions? Of course, and such programs fly in real satellites. The numbers
-would be the same. What you have now is one language for all the parts, in which every
-object has a type and a picture.
+The orbit and the attitude need no angles that lose their meaning in special cases. There
+are no matrices whose rows and columns have to be remembered, and no arrow that points out
+of a plane as a substitute for the plane. There is also not much code. Could the same
+program be written with vectors, matrices and quaternions? Of course, and such programs fly
+in real satellites. The numbers would be the same. What you have now is one language for all
+the parts, in which every object has a type and a picture.
 
 ## Where to go from here
 

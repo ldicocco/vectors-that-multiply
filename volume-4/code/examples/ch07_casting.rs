@@ -1,8 +1,8 @@
 // harness: run
 //! A cast lever is weighed and balanced before it is poured.
 //!
-//! Run with: `cargo run --example ch07_casting`. With the name of a file as an argument, it
-//! draws the lever, as shown in the book.
+//! Run with: `cargo run --example ch07_casting`. With the name of a file as an
+//! argument, it draws the lever, as shown in the book.
 
 use std::f64::consts::TAU;
 use std::io;
@@ -17,7 +17,8 @@ use bladeworks::space::{Bivector3, Rotor3, Vector3};
 use volume_4::png::write_gray;
 
 // ANCHOR: solid
-/// How deep inside the lever is a point? Negative inside. All lengths are in centimeters.
+/// How deep inside the lever is a point? Negative inside. All lengths are in
+/// centimeters.
 fn depth(p: Vector3) -> f64 {
     let flat = Vector2::new(p.x, p.y);
     let small = Vector2::new(12.0, 2.0);
@@ -126,8 +127,8 @@ fn main() -> Result<(), &'static str> {
     // ANCHOR: balance
     let center = lever.center().ok_or(nothing)?;
     println!("center of mass:      {center:.2} cm");
-    // The shaft in the hub turns with 1500 revolutions per minute. The force that keeps the
-    // center on its circle, in newtons:
+    // The shaft in the hub turns with 1500 revolutions per minute. The force that keeps
+    // the center on its circle, in newtons:
     let rate = 1500.0 / 60.0 * TAU;
     let mass = IRON * lever.volume() / 1000.0;
     let force = mass * rate * rate * center.length() / 100.0;

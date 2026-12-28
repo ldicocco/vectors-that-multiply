@@ -18,7 +18,8 @@ type Operation = fn(M, M) -> M;
 type Trial = ([M; 2], Versor<G3>, Versor<G3>);
 
 // ANCHOR: test
-/// Does it make no difference whether the motion comes before the operation or after it?
+/// Does it make no difference whether the motion comes before the operation or after
+/// it?
 fn agrees(operation: Operation, motion: Versor<G3>, [x, y]: [M; 2]) -> bool {
     let first = operation(motion.apply(x), motion.apply(y));
     let last = motion.apply(operation(x, y));

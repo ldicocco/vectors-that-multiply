@@ -11,9 +11,7 @@ use std::f64::consts::{FRAC_PI_2, PI};
 // ANCHOR: signal
 /// The size of the average spin in the plane of `e1` and `e2`, which an antenna hears.
 fn signal(states: &[Even3]) -> f64 {
-    let sum = states
-        .iter()
-        .fold(Vector3::default(), |sum, &state| sum + spin(state));
+    let sum: Vector3 = states.iter().map(|&state| spin(state)).sum();
     sum.x.hypot(sum.y) / states.len() as f64
 }
 // ANCHOR_END: signal

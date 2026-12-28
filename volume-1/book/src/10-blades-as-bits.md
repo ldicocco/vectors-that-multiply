@@ -120,8 +120,8 @@ Rust has the operator traits `BitAnd` and `BitXor`, and for a set of flags they 
 natural choice. The library uses the names `common` and `symmetric_difference` instead. The
 second is also the name of the method on `HashSet`. The reason is the sign `^`. Many
 programs for geometric algebra use it for the outer product, and Chapter 4 explained why
-this course does not. A line `a ^ b` that meant neither of the two things a reader expects
-would be a trap.
+this course does not. A line `a ^ b` that is XOR to one reader and the outer product to
+another would be a trap.
 
 ## Trusting the count
 

@@ -70,11 +70,12 @@ pub fn vector_derivative<A: Nondegenerate>(
     (0..)
         .take(A::BASIS.len())
         .map(Multivector::<A>::basis)
-        .fold(Multivector::zero(), |sum, e| {
+        .map(|e| {
             // The square of `e` is 1 or -1, so its inverse is `e` times the square.
             let inverse = e * (e * e).scalar();
-            sum + inverse * derivative_along(&field, at, e)
+            inverse * derivative_along(&field, at, e)
         })
+        .sum()
 }
 // ANCHOR_END: nabla
 
@@ -90,7 +91,7 @@ pub fn laplacian<A: Nondegenerate>(
     (0..)
         .take(A::BASIS.len())
         .map(Multivector::<A>::basis)
-        .fold(Multivector::zero(), |sum, e| {
+        .map(|e| {
             // The value and the slope both have the slope `e`.
             let start = at.terms().zip(e.terms()).map(|((blade, x), (_, slope))| {
                 let value = Dual { value: x, slope };
@@ -100,8 +101,9 @@ pub fn laplacian<A: Nondegenerate>(
             let value = field(start.collect());
             let second = value.terms().map(|(blade, x)| (blade, x.slope.slope));
             let second: Multivector<A> = second.collect();
-            sum + second * (e * e).scalar()
+            second * (e * e).scalar()
         })
+        .sum()
 }
 // ANCHOR_END: laplacian
 
@@ -127,22 +129,23 @@ pub fn value_at<A: Algebra>(
 // ANCHOR_END: value
 
 // ANCHOR: multivector
-/// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small `dX`.
+/// The derivative `∂f` of a number by a multivector: `df = ⟨dX ∂f⟩` for every small
+/// `dX`.
 ///
-/// It has a part for every grade. If `X` is known to be a vector, only the vector part of
-/// the result has a meaning, and so on.
+/// It has a part for every grade. If `X` is known to be a vector, only the vector part
+/// of the result has a meaning, and so on.
 pub fn multivector_derivative<A: Nondegenerate>(
     f: impl Fn(Multivector<A, Dual>) -> Dual,
     at: Multivector<A>,
 ) -> Multivector<A> {
     let f = |x| Multivector::from(f(x));
-    let all = blades::<A>().into_iter();
-    all.fold(Multivector::zero(), |sum, blade| {
+    let parts = blades::<A>().into_iter().map(|blade| {
         let blade = Multivector::term(blade, 1.0);
         // The blade that gives 1 with this one, and 0 with all others.
         let inverse = blade * (blade * blade).scalar();
-        sum + inverse * derivative_along(f, at, blade).scalar()
-    })
+        inverse * derivative_along(f, at, blade).scalar()
+    });
+    parts.sum()
 }
 // ANCHOR_END: multivector
 
@@ -268,7 +271,8 @@ mod tests {
         assert_close!(nabla, Multivector::from(4.0));
         let square = vector_derivative(|x: Multivector<Sta, Dual>| x * x, at);
         assert_close!(square, at * 2.0);
-        // In the plane, z = e1 x has the vector derivative zero, and so have its powers.
+        // In the plane, z = e1 x has the vector derivative zero, and so have its
+        // powers.
         let e1 = Multivector::<G2, Dual>::basis(0);
         let power = |x: Multivector<G2, Dual>| e1 * x * e1 * x * e1 * x;
         let at = Multivector::<G2>::basis(0) * 0.7 + Multivector::basis(1) * 1.9;

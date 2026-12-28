@@ -10,7 +10,8 @@ use bladeworks::plane::Vector2;
 
 type State = Motion<Vector2>;
 
-/// The attraction of the Sun, with the distance in astronomical units and one year as 2π.
+/// The attraction of the Sun, with the distance in astronomical units and one year as
+/// 2π.
 fn gravity(position: Vector2) -> Vector2 {
     let r = position.length();
     position * (-1.0 / (r * r * r))

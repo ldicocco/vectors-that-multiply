@@ -186,7 +186,8 @@ celestial mechanics, a constant of this kind is called a Jacobi integral.)
 
 ```rust
 impl Satellite {
-    /// The part of the potential energy that depends on the attitude: `3 n² ½ H · 𝓘(H)`.
+    /// The part of the potential energy that depends on the attitude:
+    /// `3 n² ½ H · 𝓘(H)`.
     pub fn potential(self) -> f64 {
         3.0 * self.orbit * self.orbit * self.body.inertia.energy(self.seen())
     }
@@ -729,7 +730,7 @@ and only a real satellite could check the assumptions behind it.
 - Angles fail at their poles. Runge–Kutta methods drift in proportion to the time,
   splittings do not.
 - Counted in torques, the splitting wins. Counted in time, the standard method wins for the
-  first ten thousand orbits. Always ask what was counted.
+  quiet release over ten thousand orbits. Always ask what was counted.
 
 ## Exercises
 

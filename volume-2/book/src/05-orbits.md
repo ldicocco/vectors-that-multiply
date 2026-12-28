@@ -223,8 +223,9 @@ The first program jumped, and the second one took 200,000 steps.
 ### Six numbers for an orbit
 
 Catalogs of satellites and comets do not list positions and velocities, since those are out
-of date after a minute. They list six numbers, five of which never change for an undisturbed
-orbit. All of them can be read off from $h$ and $\mathbf{e}$:
+of date after a minute. They list six numbers, and none of them changes for an undisturbed
+orbit. Five can be read off from $h$ and $\mathbf{e}$. The sixth also needs the position at
+one moment:
 
 | Name | Meaning | From our quantities |
 |---|---|---|

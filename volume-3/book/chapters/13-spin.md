@@ -388,7 +388,8 @@ fn exchange(spins: u32, listening: bool, random: &mut Random) -> (u32, u32) {
         // The receiver: another random axis.
         let read = axis(coin(random));
         let (answer, _) = ask(spin, read, random);
-        // Afterward, both tell their axes in public, and keep the bits where they agree.
+        // Afterward, both tell their axes in public, and keep the bits where they
+        // agree.
         if read == sent {
             kept += 1;
             wrong += u32::from(answer != bit);
@@ -405,9 +406,10 @@ somebody listens   9981 bits kept, 2538 of them wrong
 
 A quarter of the bits is wrong, half for the wrong axis times half for the coin toss. To
 find out, the two compare a few hundred bits in public. If they all agree, nobody has
-listened, and the remaining bits are secret. The security does not depend on a hard
-calculation but on the third line of the table with the magnets. In practice, one uses
-polarized light in glass fibers instead of spins. It has the same algebra.
+listened to more than a small part, and the remaining bits are secret, or nearly so. (Real
+protocols estimate this part and shorten the key accordingly.) The security does not depend
+on a hard calculation but on the fourth line of the table with the magnets. In practice, one
+uses polarized light in glass fibers instead of spins. It has the same algebra.
 
 ## Common confusions
 

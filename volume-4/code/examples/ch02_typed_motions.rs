@@ -19,7 +19,8 @@ fn main() -> Result<(), &'static str> {
     // The tripod stands at (12, 5), and its head is not quite level.
     let tilt = turn(Bivector3::E31, 1.5)?;
     let tripod = Motor::from_parts(tilt, Vector3::new(12.0, 5.0, 0.0));
-    // The instrument sits 1.6 m above the foot. It is turned by 30°, then aimed up by 4°.
+    // The instrument sits 1.6 m above the foot. It is turned by 30°, then aimed up by
+    // 4°.
     let bearing = Motor::from(turn(Bivector3::E12, 30.0)?);
     let elevation = Motor::from(turn(Bivector3::E31, -4.0)?);
     let instrument =

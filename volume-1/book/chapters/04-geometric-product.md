@@ -203,18 +203,26 @@ The example `code/examples/ch04_products.rs` prints the table:
 
 ```rust
 let (e1, e2, e12) = (Vector2::E1, Vector2::E2, Bivector2::I);
-println!("e1 e1  = {:<4} e1 e2  = {}", e1 * e1, e1 * e2);
-println!("e2 e1  = {:<4} e2 e2  = {}", e2 * e1, e2 * e2);
-println!("e1 e12 = {:<4} e12 e1 = {}", e1 * e12, e12 * e1);
-println!("e2 e12 = {:<4} e12 e2 = {}", e2 * e12, e12 * e2);
+println!("e1 e1   = {}", e1 * e1);
+println!("e2 e2   = {}", e2 * e2);
+println!("e1 e2   = {}", e1 * e2);
+println!("e2 e1   = {}", e2 * e1);
+println!("e1 e12  = {}", e1 * e12);
+println!("e12 e1  = {}", e12 * e1);
+println!("e2 e12  = {}", e2 * e12);
+println!("e12 e2  = {}", e12 * e2);
 println!("e12 e12 = {}", e1 * e2 * (e1 * e2));
 ```
 
 ```text
-e1 e1  = 1 e1 e2  = e12
-e2 e1  = -e12 e2 e2  = 1
-e1 e12 = e2 e12 e1 = -e2
-e2 e12 = -e1 e12 e2 = e1
+e1 e1   = 1
+e2 e2   = 1
+e1 e2   = e12
+e2 e1   = -e12
+e1 e12  = e2
+e12 e1  = -e2
+e2 e12  = -e1
+e12 e2  = e1
 e12 e12 = -1
 ```
 
@@ -251,8 +259,8 @@ multiplies in any dimension.
 
 The library checks the law on a thousand random triples, with the test you saw in Chapter 2:
 `(a * b) * c` against `a * (b * c)`. The left side multiplies an `Even2` by a `Vector2`, the
-right side a `Vector2` by an `Even2`. The test therefore compares two different pieces of code,
-and a wrong sign in either would fail it.
+right side a `Vector2` by an `Even2`. The first uses the shortcut with the reverse, and the
+second the formula itself. A wrong sign in either of them fails the test.
 
 ## Division, and two parts of a vector
 

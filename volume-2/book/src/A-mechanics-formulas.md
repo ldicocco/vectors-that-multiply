@@ -73,7 +73,8 @@ a point $P$ in the direction $F$.
 | equation of motion, in the body | $\dot P_B = V_B\times P_B + W_B$ | 8 |
 | power, energy | $V\vee W$, $\frac12\,V\vee P$ | 8 |
 
-In this table $M$ is the motor of the body, and $P$ in the last three lines is its momentum.
+In this table $M$ is the motor of the body, $\Omega$ is the rate in space, and $P$ in the
+last three lines is the momentum.
 
 ## Lagrange
 

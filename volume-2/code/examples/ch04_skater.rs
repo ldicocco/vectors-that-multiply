@@ -10,8 +10,8 @@ use bladeworks::space::{Bivector3, Vector3};
 const TRUNK: f64 = 1.2;
 const HANDS: f64 = 8.0;
 
-/// The rate of turning, when the angular momentum is `momentum` and the hands are at the
-/// distance `reach` from the axis.
+/// The rate of turning, when the angular momentum is `momentum` and the hands are at
+/// the distance `reach` from the axis.
 fn rate(momentum: Bivector3, reach: f64) -> Bivector3 {
     momentum / (TRUNK + HANDS * reach * reach)
 }

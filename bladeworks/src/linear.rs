@@ -3,7 +3,7 @@
 use std::ops::Mul;
 
 use crate::algebra::Algebra;
-use crate::approx::Approx;
+use crate::approx::{Approx, largest};
 use crate::multivector::Multivector;
 use crate::scalar::{Real, Scalar};
 use crate::subspace::{Nondegenerate, volume_blade};
@@ -11,13 +11,6 @@ use crate::subspace::{Nondegenerate, volume_blade};
 /// All basis vectors of an algebra.
 fn basis<A: Algebra, T: Scalar>() -> impl Iterator<Item = Multivector<A, T>> {
     (0..).take(A::BASIS.len()).map(Multivector::basis)
-}
-
-/// Adds up multivectors.
-fn sum<A: Algebra, T: Scalar>(
-    terms: impl Iterator<Item = Multivector<A, T>>,
-) -> Multivector<A, T> {
-    terms.fold(Multivector::zero(), |sum, term| sum + term)
 }
 
 // ANCHOR: map
@@ -38,14 +31,13 @@ impl<A: Algebra, T: Scalar> LinearMap<A, T> {
 
     /// The image of a vector, an area, or any sum of blades.
     pub fn apply(&self, element: Multivector<A, T>) -> Multivector<A, T> {
-        sum(element
-            .terms()
-            .filter(|&(_, x)| x != T::ZERO)
-            .map(|(blade, x)| {
-                // F(a ∧ b) = F(a) ∧ F(b), for as many factors as there are.
-                let images = blade.factors().map(|i| self.images[i as usize]);
-                images.fold(Multivector::from(x), Multivector::wedge)
-            }))
+        let terms = element.terms().filter(|&(_, x)| x != T::ZERO);
+        let images = terms.map(|(blade, x)| {
+            // F(a ∧ b) = F(a) ∧ F(b), for as many factors as there are.
+            let images = blade.factors().map(|i| self.images[i as usize]);
+            images.fold(Multivector::from(x), Multivector::wedge)
+        });
+        images.sum()
     }
 
     /// The factor by which volumes grow: `F(I) = det(F) I`.
@@ -70,9 +62,10 @@ impl<A: Nondegenerate, T: Scalar> LinearMap<A, T> {
     pub fn adjoint(&self) -> Self {
         Self::from_fn(|a| {
             // The component of the result along `e` is a · F(e), divided by e².
-            sum(basis::<A, T>()
+            basis::<A, T>()
                 .zip(&self.images)
-                .map(|(e, &image)| e * (e * e).scalar() * a.scalar_product(image)))
+                .map(|(e, &image)| e * (e * e).scalar() * a.scalar_product(image))
+                .sum()
         })
     }
 }
@@ -142,11 +135,8 @@ fn pairs(count: usize) -> impl Iterator<Item = (usize, usize)> {
 
 impl<A: Algebra> Approx for LinearMap<A> {
     fn deviation(&self, other: &Self) -> f64 {
-        self.images
-            .iter()
-            .zip(&other.images)
-            .map(|(a, b)| a.deviation(b))
-            .fold(0.0, f64::max)
+        let pairs = self.images.iter().zip(&other.images);
+        largest(pairs.map(|(a, b)| a.deviation(b)))
     }
 }
 

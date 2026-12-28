@@ -107,8 +107,8 @@ measures from the first hole, and the second one gives the direction of the x-ax
 frame of the part is not at a corner or at the center of mass, but exactly there:
 
 ```rust
-/// Three equations that say what the drawing measures from: the first hole is at the
-/// origin, and the second one on the x-axis.
+/// Three equations that say what the drawing measures from: the first hole is at
+/// the origin, and the second one on the x-axis.
 fn add_datum(&self, equations: &mut LeastSquares) {
     if let Some([first, second, ..]) =
         self.part.as_ref().map(|part| &part.holes[..])
@@ -191,8 +191,8 @@ fn add_rim(
     let distance = ray.to_plane(face)?;
     let center = pose.place(Vector3::new(hole.x, hole.y, 0.0));
     let outward = (ray.at(distance) - center).normalized()?;
-    // The rim, close to the ray, and the direction in which the two miss each other: it
-    // is perpendicular to both.
+    // The rim, close to the ray, and the direction in which the two miss each
+    // other: it is perpendicular to both.
     let rim = center + outward * hole.radius;
     let tangent = face.normal.cross(outward);
     let across = ray.direction.cross(tangent).normalized()?;
@@ -226,7 +226,7 @@ added:
 fn after(&self, step: &[f64]) -> Self {
     let moved = |pose: Motor, first: usize| {
         let parts = simple_motions().into_iter().zip(&step[first..]);
-        Motor::exp(parts.fold(Line::default(), |sum, (m, &x)| sum + m * x)) * pose
+        Motor::exp(parts.map(|(m, &x)| m * x).sum()) * pose
     };
     let angles = self.angles.iter().zip(step[ANGLES..].as_chunks().0);
     let part = self.part.as_ref().map(|part| {
@@ -286,7 +286,6 @@ fn small_steps_change_the_errors_as_predicted() {
         .equations()
         .map_or(vec![], |equations| equations.slopes());
     assert_eq!(slopes.len(), cell.unknowns());
-    let largest = slopes.iter().fold(0.0_f64, |max, x| max.max(x.abs()));
     for (i, slope) in slopes.iter().enumerate() {
         // The sum of the squares, a bit to the left and to the right.
         let [right, left] = [1e-7, -1e-7].map(|size| {
@@ -295,7 +294,7 @@ fn small_steps_change_the_errors_as_predicted() {
             sum(&step)
         });
         let measured = (right - left) / 2e-7;
-        assert!((measured - slope).abs() < 1e-3 * largest, "{i}");
+        assert!((measured - slope).abs() < 0.01 * slope.abs(), "{i}");
     }
 }
 ```
@@ -402,8 +401,8 @@ This is a *greedy* choice. It takes the best next step, and never looks back. Th
 better selection, but nobody would notice the difference here.
 
 Then the arm has to get from one place to the next. It goes to the nearest one that is left. The
-check of Chapter 11 makes sure that nothing is touched between two positions. If the direct way
-is blocked, the arm is lifted a little, and then more.
+check of Chapter 11 makes sure that the arm keeps a margin of 20 millimeters, also between two
+positions. If the direct way is blocked, the arm is lifted a little, and then more.
 
 ```text
 possible: 21 of 24, chosen: 6
@@ -416,18 +415,18 @@ angle to the vertical   holes seen
                   40°   1 3 4 5 6
                   40°   1 2 3 5 6
 
-way   narrowest gap in mm
-  1                    70
+way   narrowest gap measured, in mm
+  1                    67
   2                    63
   3                   166
   4                   273
-  5                   186
-  6                   137
+  5                   185
+  6                   136
 ```
 
-Three of the 24 places are not possible, because the lamp stands there. Six photos are enough.
-Four of them show only five holes, since the bolt hides the sixth. The narrowest gap on the whole
-tour is 63 millimeters.
+Three of the 24 places are not possible, because the lamp stands there. Six photos are enough. Four
+of them show only five holes, since the bolt hides the sixth. The narrowest gap that was measured
+on the whole tour is 63 millimeters.
 
 ## The report
 
@@ -481,7 +480,8 @@ fn verdict([place, diameter]: Finding) -> Verdict {
 ```
 
 ```rust
-/// Takes all photos, finds all unknowns at once, and compares the holes with the drawing.
+/// Takes all photos, finds all unknowns at once, and compares the holes with the
+/// drawing.
 fn inspect(
     world: &World,
     views: &[View],
@@ -552,7 +552,23 @@ hole   true deviations   good   open   bad   in 100 runs
 There is not a single wrong verdict. Hole 6 is truly 0.092 millimeters off, just inside the
 limit. The program calls it good 7 times and leaves it open 93 times, but it never calls it bad.
 
-And which errors matter? In a simulation, one can switch them off:
+And the spread itself? We compare what the reports claim with the errors that they really have, in
+micrometers:
+
+```text
+hole   error of the place: claimed, real   of the diameter: claimed, real
+   1                          0.1    0.0                        3.4    3.6
+   2                          7.8    7.4                        3.5    3.2
+   3                          8.2    5.5                        3.5    3.7
+   4                          5.5    4.4                        3.5    3.5
+   5                          4.1    4.0                        3.8    3.7
+   6                          6.5    3.7                        3.8    3.7
+```
+
+For the diameter, the claim is right. For the place, the report claims rather too much, because the
+program takes the larger one of the uncertainties along the two axes. That is the safe side.
+
+And which errors matter? In a simulation, one can switch them off. This is hole 6 again:
 
 ```text
 errors of                typical error in µm: place   diameter
@@ -659,9 +675,9 @@ What remains is the *one* language. Someone who has understood what $e^{-B/2}$ d
 a turn, a screw, a boost and a gate, and needs no new table of signs for any of them.
 
 And there is the engine. It has multiplied two bit rows since Volume 1, slowly and correctly. It
-has checked every faster formula in this volume. If you take one thing from this course into your
-own work, in whatever field, take this: write the obvious version first, keep it, and let it test
-the clever one.
+has checked most of the faster formulas in this volume. If you take one thing from this course into
+your own work, in whatever field, take this: write the obvious version first, keep it, and let it
+test the clever one.
 
 ## Common confusions
 

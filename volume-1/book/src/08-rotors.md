@@ -7,9 +7,10 @@ and do the two steps in the other order. The book ends up in a different positio
 In the plane this could not happen. All rotations took place in the same plane, their angles
 simply added, and the order did not matter. In space every rotation brings its own plane
 with it, and combining two of them is a real calculation. It is also a practical one.
-Satellites, cameras, telescopes and robot hands must be turned from one attitude to another,
-and the programs that do it need a representation of rotations that composes well, does not
-break at special angles, and can be repaired when rounding errors pile up.
+Satellites, cameras, telescopes and robot hands must be turned from one **attitude**, the
+way in which a body is oriented in space, to another, and the programs that do it need a
+representation of rotations that composes well, does not break at special angles, and can be
+repaired when rounding errors pile up.
 
 We have that representation already. Two mirrors made a rotor in Chapter 6, and nothing in
 the derivation was restricted to the plane.
@@ -201,7 +202,8 @@ to make it in, and a function should not pretend that one of them is the answer.
 A real satellite cannot jump from one attitude to another. It is turned at a steady rate, so
 we need the attitudes in between. Take the rotation that is still missing,
 `target * self⁻¹`, find its bivector, do a fraction $t$ of it. That is the method
-`interpolate` above, and the example uses it for a turn in four equal steps:
+`interpolate` above, and the example uses it for a turn in four equal steps. (Engineers call
+the turn of a satellite a *slew*.)
 
 ```rust
 {{#include ../../code/examples/ch08_attitude.rs:slew}}

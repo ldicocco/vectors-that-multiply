@@ -42,7 +42,8 @@ fn exchange(spins: u32, listening: bool, random: &mut Random) -> (u32, u32) {
         // The receiver: another random axis.
         let read = axis(coin(random));
         let (answer, _) = ask(spin, read, random);
-        // Afterward, both tell their axes in public, and keep the bits where they agree.
+        // Afterward, both tell their axes in public, and keep the bits where they
+        // agree.
         if read == sent {
             kept += 1;
             wrong += u32::from(answer != bit);

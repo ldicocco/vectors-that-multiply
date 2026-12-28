@@ -40,12 +40,13 @@ fn out_of_ball(sources: &[Source], center: Vector3, radius: f64) -> Vector3 {
 /// The momentum that crosses the plane `x = 0`, by rings around the axis.
 fn through_plane(sources: &[Source]) -> Vector3 {
     let rings = (0..20_000).map(|k| (f64::from(k) + 0.5) * 0.02);
-    rings.fold(Vector3::default(), |total, r| {
+    let parts = rings.map(|r| {
         let field = static_field(sources, Vector3::E2 * r);
         // Around the ring, only the component along the axis does not cancel.
         let along = momentum_flow(field, Vector3::E1).dot(Vector3::E1);
-        total + Vector3::E1 * (along * TAU * r * 0.02)
-    })
+        Vector3::E1 * (along * TAU * r * 0.02)
+    });
+    parts.sum()
 }
 // ANCHOR_END: surfaces
 

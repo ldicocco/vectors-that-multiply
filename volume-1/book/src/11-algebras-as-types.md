@@ -67,8 +67,8 @@ The first row turns: each multiplication by $1 + i$ is an eighth of a full turn,
 stretch by $\sqrt2$. After four steps we are at $-4$, on the opposite side.
 
 The second row doubles. Since $(1 + j)^2 = 2(1 + j)$, the element never leaves its
-direction. That is a strange property for something that is not zero. It also has no
-inverse: $(1 + j)(1 - j) = 1 - j^2 = 0$.
+direction. That is a strange property for something that is not an ordinary number. It also
+has no inverse: $(1 + j)(1 - j) = 1 - j^2 = 0$.
 
 The third row counts. $(1 + \varepsilon)^n = 1 + n\varepsilon$, because every term with
 $\varepsilon^2$ disappears. Look at it once more: the derivative of $x^n$ at $x = 1$ is $n$.
@@ -156,7 +156,7 @@ out on the spot. It is a calculation, but one without generic parameters, so it 
 the compiler knows the result when it reads the type. `$crate` stands for the library's own
 path, so that the macro also works in other crates, as in the example above.
 
-The algebras of the course are then six declarations:
+The algebras of this volume are then six declarations:
 
 ```rust
 {{#include ../../../bladeworks/src/algebra.rs:algebras}}

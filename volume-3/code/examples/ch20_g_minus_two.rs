@@ -1,5 +1,6 @@
 // harness: run
-//! The spin of an electron runs ahead of its velocity, by a little more than a thousandth.
+//! The spin of an electron runs ahead of its velocity, by a little more than a
+//! thousandth.
 //!
 //! Run with: `cargo run --example ch20_g_minus_two`
 
@@ -21,8 +22,8 @@ struct Electron {
 }
 
 impl Electron {
-    /// A step in a uniform field: half a turn with the field, as in Chapter 12, then the
-    /// additional turn that leaves the velocity alone, and the other half.
+    /// A step in a uniform field: half a turn with the field, as in Chapter 12, then
+    /// the additional turn that leaves the velocity alone, and the other half.
     fn step(self, field: Spacetime, time: f64) -> Self {
         let half = Versor::exp(field * (-time / 2.0));
         let middle = half * self.frame;

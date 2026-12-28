@@ -8,11 +8,12 @@ use crate::rigid::{Join, Line, Motor, Point};
 use crate::space::Vector3;
 
 // ANCHOR: arm
-/// An arm with `N` joints, described in its home position, in which all angles are zero.
+/// An arm with `N` joints, described in its home position, in which all angles are
+/// zero.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Arm<const N: usize> {
-    /// The axes of the joints, from the base to the tool: unit lines. A joint that slides
-    /// has a line at infinity.
+    /// The axes of the joints, from the base to the tool: unit lines. A joint that
+    /// slides has a line at infinity.
     pub axes: [Line; N],
     /// The pose of the tool.
     pub tool: Motor,
@@ -36,8 +37,8 @@ impl<const N: usize> Arm<N> {
             .map_or(self.tool, |&motion| motion * self.tool)
     }
 
-    /// Where the axes are now. They are the columns of the Jacobian: the velocity of the
-    /// tool is their sum, each multiplied by the rate of its joint.
+    /// Where the axes are now. They are the columns of the Jacobian: the velocity of
+    /// the tool is their sum, each multiplied by the rate of its joint.
     pub fn axes_now(&self, angles: [f64; N]) -> [Line; N] {
         let motions = self.motions(angles);
         // Its own joint does not move an axis.
@@ -73,7 +74,8 @@ impl<const N: usize> Arm<N> {
             }
             // The damping disappears together with the error.
             let change = equations.solve(1e-3 * error.min(1.0).powi(2) + 1e-14)?;
-            // Longer steps than half a radian would leave the range of the linear equations.
+            // Longer steps than half a radian would leave the range of the linear
+            // equations.
             let largest = change.iter().fold(0.5_f64, |max, x| max.max(x.abs()));
             for (angle, change) in angles.iter_mut().zip(change) {
                 *angle += change * 0.5 / largest;
@@ -98,13 +100,14 @@ pub struct Link {
     pub mass: f64,
     /// The inertia for turning about the center of mass.
     pub inertia: Inertia,
-    /// The frame with the center of mass as its origin and the principal axes as its axes.
+    /// The frame with the center of mass as its origin and the principal axes as its
+    /// axes.
     pub frame: Motor,
 }
 
 impl Link {
-    /// The momentum, a sum of lines, if the link has been moved by `motion` from its home
-    /// and has the velocity `velocity`.
+    /// The momentum, a sum of lines, if the link has been moved by `motion` from its
+    /// home and has the velocity `velocity`.
     pub fn momentum(&self, motion: Motor, velocity: Line) -> Line {
         let frame = motion * self.frame;
         // In its own frame, turning and moving do not mix.
@@ -131,8 +134,8 @@ pub struct Movement<const N: usize> {
 
 // ANCHOR: torques
 impl<const N: usize> Arm<N> {
-    /// The torques that the motors in the joints need for a movement: the method of Newton
-    /// and Euler. `load` is the force on the tool from outside, a line.
+    /// The torques that the motors in the joints need for a movement: the method of
+    /// Newton and Euler. `load` is the force on the tool from outside, a line.
     pub fn torques(
         &self,
         links: &[Link; N],
@@ -142,7 +145,8 @@ impl<const N: usize> Arm<N> {
     ) -> [f64; N] {
         let motions = self.motions(movement.angles);
         let axes = self.axes_now(movement.angles);
-        // Outward: the velocity and the acceleration of each link, and the force it needs.
+        // Outward: the velocity and the acceleration of each link, and the force it
+        // needs.
         let (mut velocity, mut acceleration) = (Line::default(), Line::default());
         let needed: [Line; N] = array::from_fn(|i| {
             let (rate, axis) = (movement.rates[i], axes[i]);
@@ -224,7 +228,7 @@ mod tests {
             let axes = arm.axes_now(angles).into_iter().zip(rates);
             let now = Moving {
                 pose: arm.pose(angles),
-                velocity: axes.fold(Line::default(), |sum, (axis, w)| sum + axis * w),
+                velocity: axes.map(|(axis, w)| axis * w).sum(),
             };
             let h = 1e-5;
             let later = |h: f64| arm.pose(array::from_fn(|i| angles[i] + h * rates[i]));
@@ -244,9 +248,9 @@ mod tests {
             let angles: [f64; 6] = array::from_fn(|_| random.between(-1.0, 1.0));
             let goal = arm.pose(angles);
             if let Some((angles, _)) = arm.reach(goal, [0.0; 6]) {
-                assert!(
-                    (goal * arm.pose(angles).inverse()).log().direction.length() < 1e-8
-                );
+                let rest = (goal * arm.pose(angles).inverse()).log();
+                assert!(rest.direction.length() < 1e-8);
+                assert!(rest.moment.length() < 1e-8);
                 found += 1;
             }
         }

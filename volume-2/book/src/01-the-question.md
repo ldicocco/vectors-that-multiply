@@ -171,8 +171,9 @@ would be about proportional to the disturbance, and one direction would lower th
 > [!NOTE]
 > The duration of 0.8 seconds was not chosen by chance. If you wait longer than about half a
 > period, the action at the real motion is no longer the bottom of a valley but a saddle,
-> and the simple search does not settle. The principle remains true. Only the word *least*
-> in "principle of least action" becomes wrong. Chapters 9 and 11 return to this.
+> and the simple search slides away from it, to another motion with the same two ends. The
+> principle remains true. Only the word *least* in "principle of least action" becomes
+> wrong. Chapters 9 and 11 return to this.
 
 ## What each method asks for
 
@@ -246,9 +247,9 @@ We turn the question into five claims, each precise enough to fail.
 You may suspect already that the last claim will not do well. We will see.
 
 For each claim we compare with a competent opponent. It is easy to win against a clumsy
-version of the usual method. So the comparison for rotors is not only with Euler's angles
-but also with quaternions and matrices, and the one for phase space is with the tool that
-specialists use, which is called differential forms.
+version of the usual method. So Chapter 21 compares rotors not only with Euler's angles but
+also with quaternions and matrices, and in phase space with the tool that specialists use,
+which is called differential forms.
 
 ## At work: which method would an engineer choose?
 
@@ -315,8 +316,9 @@ is the energy, which is constant along the motion and says nothing about its sha
    $-kl^2\dot\theta$ times the unit area.
 
 3. Change `DURATION` to 1.5 seconds, with 150 steps. What does the method with the action
-   return? Is it a motion of the pendulum?
-   *Hint:* print the largest angle after 1,000, 2,000 and 3,000 rounds.
+   return? Is it a motion of the pendulum? *Hint:* print the largest angle after 1,000,
+   3,000, 10,000 and 40,000 rounds. Then start `newton` with the initial rate of the path
+   that you found.
 
 4. For a ball that falls straight down, $H = \frac{p^2}{2m} + mgq$. Draw some contour lines
    of $H$ in the plane of $q$ and $p$. What is the path of the state, and in which direction

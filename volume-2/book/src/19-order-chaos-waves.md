@@ -3,7 +3,7 @@
 The motions of the first chapters were orderly: swings, orbits, precession. For a long time
 physicists believed that this is the normal case, and that systems which cannot be solved
 are merely difficult. Around 1890, Henri Poincaré found that three bodies attracting each
-other can move in a way that no formula will ever capture, although every step is determined
+other can move in a way that no useful formula captures, although every step is determined
 by the one before.
 
 This chapter visits both sides. Orderly systems have coordinates in which nothing happens
@@ -150,11 +150,12 @@ Then the square of the frequency grows from 1 to 4, quickly or slowly:
 ```
 
 The area enclosed by the 200 states is constant in every case, by Liouville's theorem. But
-if the change is sudden, the circle becomes an oblong ellipse. The energies then lie between 0.5
-and 2, depending on the phase in which the change found the oscillator. If the change is
-slow, the circle becomes an ellipse of the *new* system, and all energies are nearly equal.
-The last two columns show what they have in common: $E/\omega = 0.5$, the area of the orbit
-divided by $2\pi$, the same as at the beginning.
+if the change is sudden, the states have no time to move, and the circle is still almost a
+circle. In the new system, a circle is not a line of equal energy. The energies then lie
+between 0.5 and 2, depending on the phase in which the change found the oscillator. If the
+change is slow, the circle becomes an ellipse of the *new* system, and all energies are
+nearly equal. The last two columns show what they have in common: $E/\omega = 0.5$, the area
+of the orbit divided by $2\pi$, the same as at the beginning.
 
 So the area is conserved under slow changes, although the energy is not. It is called an **adiabatic
 invariant**. In the early days of quantum theory, this was a decisive hint. If something in
@@ -213,8 +214,8 @@ $$
 and found his equation. For small $\hbar$ it turns into the Hamilton–Jacobi equation, and
 the wave fronts are the curves in our picture.
 
-This also answers the question that Chapter 9 left open: how does a ball know which path is
-stationary? The wave takes *all* paths. Where the action changes from path to path, the
+This also gives a second answer to a question of Chapter 9: how does a ball know which path
+is stationary? The wave takes *all* paths. Where the action changes from path to path, the
 waves have different phases and cancel each other. Where the action is stationary,
 neighboring paths have the same phase, and the waves add up. There we find the ball. Volume
 3 will take up the thread.

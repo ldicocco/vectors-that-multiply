@@ -39,8 +39,8 @@ image plane is divided into pixels:
 ```rust
 /// A camera without a lens: light passes through one point onto a plane.
 ///
-/// In its own frame, the camera is at the origin and looks along `e3`. In the image, `e1`
-/// points to the right and `e2` down.
+/// In its own frame, the camera is at the origin and looks along `e3`. In the image,
+/// `e1` points to the right and `e2` down.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Camera {
     /// The motion from the camera's frame to the world.
@@ -67,7 +67,8 @@ impl Camera {
         self.image_plane().meet(self.center().join(point))
     }
 
-    /// The pixel in which a point appears, or `None` if it is not in front of the camera.
+    /// The pixel in which a point appears, or `None` if it is not in front of the
+    /// camera.
     pub fn project(&self, point: Point) -> Option<Vector2> {
         // The formula cannot tell front from back, because a line has two ends.
         let ahead = self.pose.apply(Plane::new(Vector3::E3, 0.0)).height(point);
@@ -203,7 +204,8 @@ let camera = Camera {
     focal: 1000.0,
     middle: Vector2::new(640.0, 480.0),
 };
-// A board with squares of 30 mm, 0.5 m away and turned by 50° about its vertical edge.
+// A board with squares of 30 mm, 0.5 m away and turned by 50° about its vertical
+// edge.
 let turn = Rotor3::exp(Bivector3::E31 * -50_f64.to_radians());
 let board = Motor::from_parts(turn, Vector3::new(-0.06, -0.06, 0.5));
 let corner = |column: i32, row: i32| {
@@ -220,11 +222,11 @@ corner    join and meet       matrix
 (0, 3)    520.00  540.00    520.00  540.00
 ```
 
-Which one should you use? For many points, the matrix, for the reasons of Chapter 4: twelve
+Which one should you use? For many points, the matrix, for the reasons of Chapter 4: nine
 multiplications and two divisions. It also has a tradition of decades, with methods to
-determine its entries from images. The formula with join and meet tells you why the matrix
-is right, and it applies to lines without a second formula. With matrices, the images of
-lines need another matrix, of 3 by 6 numbers, which many textbooks do not mention.
+determine its entries from images. The formula with join and meet tells you why the matrix is
+right, and it applies to lines without a second formula. With matrices, the images of lines
+need another matrix, of 3 by 6 numbers, which many textbooks do not mention.
 
 A real lens is not a pinhole. It bends straight lines a little, most of all near the edge of
 the image. This is not a projective map, and no algebra turns it into one. A program
@@ -273,6 +275,8 @@ impl Ray {
     }
 
     /// The distance to a plane, or `None` if the ray is parallel to it.
+    ///
+    /// Like all distances of this type, it is negative for what lies behind the origin.
     pub fn to_plane(self, plane: Plane) -> Option<f64> {
         let hit = plane.meet(self.line()).position()?;
         Some(self.distance_of(hit))
@@ -368,11 +372,11 @@ fn conformal_algebra_finds_the_same_points_of_a_sphere() {
 ```
 
 It is the same calculation for a circle and a plane, or for three spheres. Nobody has to
-derive a formula. But the vector solution takes some twenty multiplications, and the
-conformal one several times as many, even with generated code: first the planes, then two
-products, then the two points have to be extracted from their pair. In a program that asks
-this question a hundred million times, that decides. So the conformal algebra serves as the
-judge, and the vectors do the work.
+derive a formula. But the vector solution takes 13 multiplications, and the conformal one
+several times as many, even with generated code: first the planes, then two products, then
+the two points have to be extracted from their pair. In a program that asks this question a
+hundred million times, that decides. So the conformal algebra serves as the judge, and the
+vectors do the work.
 
 ## Light
 
@@ -560,8 +564,8 @@ fn inside_ball(random: &mut Random) -> Vector3 {
     }
 }
 
-/// A random direction. Added to a normal, it favors directions close to the normal, as a
-/// dull surface does.
+/// A random direction. Added to a normal, it favors directions close to the normal, as
+/// a dull surface does.
 fn on_sphere(random: &mut Random) -> Vector3 {
     let point = inside_ball(random);
     point.normalized().unwrap_or(Vector3::E3)

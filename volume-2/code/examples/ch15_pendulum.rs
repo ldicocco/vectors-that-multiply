@@ -28,20 +28,20 @@ fn main() {
     for release in [0.1, 1.0, 2.0, 3.0] {
         let (dt, start) = (0.001, at_rest(release));
         let mut state = start;
-        let mut time = 0.0;
+        let mut steps = 1_u32;
         // Half a period ends when the momentum is back at zero, on the other side.
         loop {
             let next = rk4_step(state, dt, |x| hamilton_flow(hamiltonian, x));
-            time += dt;
             if state.y < 0.0 && next.y >= 0.0 {
                 break;
             }
             state = next;
+            steps += 1;
         }
         let drift = energy(state.x, state.y) - energy(start.x, start.y);
         println!(
             "{release:.1}       {:.2}     {}",
-            2.0 * time,
+            2.0 * f64::from(steps) * dt,
             drift.abs() < 1e-9
         );
     }

@@ -20,7 +20,8 @@ struct Complex<T> {
     im: T,
 }
 
-/// A multivector of space as a 2×2 matrix of complex numbers, as in Volume 1, Chapter 9.
+/// A multivector of space as a 2×2 matrix of complex numbers, as in Volume 1, Chapter
+/// 9.
 #[derive(Clone, Copy)]
 struct Matrix<T>([[Complex<T>; 2]; 2]);
 

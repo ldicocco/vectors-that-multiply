@@ -1,4 +1,5 @@
-//! Orbits and attitudes of satellites (Volume 1, Chapter 23; Volume 2, Chapters 5 and 6).
+//! Orbits and attitudes of satellites (Volume 1, Chapter 23; Volume 2, Chapters 5 and
+//! 6).
 
 use std::f64::consts::{PI, TAU};
 use std::ops::{Add, Mul};
@@ -8,12 +9,12 @@ use crate::scalar::Real;
 use crate::space::{Bivector3, Even3, Rotor3, Vector3};
 
 // ANCHOR: aim
-/// The rotation that turns `e1` into the direction `first`, and `e2` as close to `second`
-/// as that allows.
+/// The rotation that turns `e1` into the direction `first`, and `e2` as close to
+/// `second` as that allows.
 ///
 /// `None` if the two do not span a plane.
 pub fn aim(first: Vector3, second: Vector3) -> Option<Rotor3> {
-    let first = first.normalized()?;
+    let (first, second) = (first.normalized()?, second.normalized()?);
     // What `second` says beyond `first`.
     let second = second - first * first.dot(second);
     if second.length() < 1e-12 {
@@ -86,10 +87,11 @@ impl Orbit {
 
 // ANCHOR: at
 impl Orbit {
-    /// Position and velocity at a time, counted from a passage through the lowest point.
+    /// Position and velocity at a time, counted from a passage through the lowest
+    /// point.
     ///
-    /// `None` if Newton's method does not settle. The tests have not seen that happen for
-    /// eccentricities up to 0.95.
+    /// `None` if Newton's method does not settle. The tests have not seen that happen
+    /// for eccentricities up to 0.95.
     pub fn at(&self, time: f64) -> Option<State> {
         let e = self.eccentricity;
         // Kepler's equation: this function of the angle grows evenly with the time.
@@ -99,7 +101,8 @@ impl Orbit {
         let angle =
             find_root(|x| clock(x) - Dual::from(hand), hand + e * hand.signum())?;
 
-        // The angle as a function of time: its slope is the rate over the clock's slope.
+        // The angle as a function of time: its slope is the rate over the clock's
+        // slope.
         let angle = Dual {
             value: angle,
             slope: rate / clock(Dual::variable(angle)).slope,
@@ -129,8 +132,8 @@ impl State {
         0.5 * self.velocity.length_squared() - gravity / self.position.length()
     }
 
-    /// The vector `h v / k - x / r`. It points to the lowest point of the orbit, and its
-    /// length is the eccentricity.
+    /// The vector `h v / k - x / r`. It points to the lowest point of the orbit, and
+    /// its length is the eccentricity.
     pub fn eccentricity(self, gravity: f64) -> Vector3 {
         let turned = (self.area_rate() * self.velocity).vector;
         turned / gravity - self.position / self.position.length()
@@ -180,8 +183,9 @@ impl Orbit {
 // ANCHOR: root
 /// The square root of a motion around a center of gravity.
 ///
-/// The position is `x = U e1 Ũ`. The clock `s` runs slower than the time near the center,
-/// `dt = r ds`, and with it `U` swings like a weight on a spring: `U'' = ½ E U`.
+/// The position is `x = U e1 Ũ`. The clock `s` runs fast near the center, `dt = r ds`,
+/// so equal steps of `s` are short steps in time there. With this clock, `U` swings
+/// like a weight on a spring: `U'' = ½ E U`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Root {
     /// The even element `U`: a rotation, and a stretch by the root of the distance.
@@ -242,7 +246,8 @@ impl Root {
         };
         // The time is the integral of r = U Ũ.
         let sine_squares = if (w * ds).abs() < 1e-2 {
-            ds.powi(3) * (1.0 / 3.0 + lambda * ds * ds / 15.0)
+            let z = lambda * ds * ds;
+            ds.powi(3) * (1.0 / 3.0 + z / 15.0 + 2.0 * z * z / 315.0)
         } else {
             (cos * sin - ds) / (2.0 * lambda)
         };
@@ -288,8 +293,9 @@ impl Mul<f64> for Root {
 }
 
 impl Root {
-    /// The change of everything with the clock `s`, if a small acceleration `extra` acts
-    /// besides the attraction of the center. Nothing here is divided by the distance.
+    /// The change of everything with the clock `s`, if a small acceleration `extra`
+    /// acts besides the attraction of the center. Nothing here is divided by the
+    /// distance.
     pub fn change(self, extra: Vector3) -> Self {
         let distance = self.value.length_squared();
         // The velocity times the distance.
@@ -531,6 +537,30 @@ mod tests {
             assert!((far.energy(gravity)).abs() < 1e-7);
             // The orbit equation for e = 1: r + x = h²/k.
             assert!((far.position.length() + far.position.x - 2.0).abs() < 1e-7);
+        }
+    }
+
+    #[test]
+    fn aiming_does_not_depend_on_lengths() {
+        let expected = aim(Vector3::E2, Vector3::E3);
+        assert_close!(aim(Vector3::E2 * 1e-15, Vector3::E3 * 1e-15), expected);
+        let nearly = Vector3::E1 * 1e5 + Vector3::E2 * 1e-9;
+        assert_eq!(aim(Vector3::E1, nearly), None);
+    }
+
+    #[test]
+    fn many_short_steps_make_a_long_one() {
+        let state = State {
+            position: Vector3::E1,
+            velocity: Vector3::new(0.0, 1.1, 0.2),
+        };
+        let root = Root::of(state, 1.0).expect("not at the center");
+        // On both sides of the limit where the series takes over.
+        for (step, count) in [(1e-4, 10_000), (1e-2, 100)] {
+            let short = (0..count).fold(root, |root, _| root.advance(step));
+            let long = root.advance(step * f64::from(count));
+            assert_close!(short.state().position, long.state().position);
+            assert_close!(short.time, long.time);
         }
     }
 }

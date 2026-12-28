@@ -15,6 +15,9 @@ implementation. Chapter 11.
 
 **Associative.** $(ab)c = a(bc)$: brackets are not needed. Chapters 4 and 10.
 
+**Attitude.** The way in which a body is oriented in space. It is described by the rotor
+that turns the body from a reference position into the present one. Chapter 8.
+
 **Automatic differentiation.** Computing the derivative of a program by applying the chain
 rule to each of its steps, for example with dual numbers. Chapter 20.
 

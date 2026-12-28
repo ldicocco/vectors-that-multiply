@@ -277,8 +277,9 @@ that makes a quantum computer more than a set of tops is in them.
 
 The algebra can follow. One needs a copy of the algebra of space for each particle, and a
 rule that identifies their phases. Volume 4, Chapter 14 shows how this looks and what it
-costs. For many particles, matrices and tensors are the more practical tool, and all
-programs that simulate quantum computers use them.
+costs. For many particles, matrices and tensors are the more practical tool, and most
+programs that simulate quantum computers use them. (Volume 4, Chapter 15 shows an
+exception.)
 
 ## At work: a scanner and a clock
 

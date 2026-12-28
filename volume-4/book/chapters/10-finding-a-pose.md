@@ -66,8 +66,8 @@ const BASIS: [[f64; 4]; 4] = [
 /// The rotation that brings the first vector of each pair as close as possible to the
 /// second one: the sum of the squared distances is the smallest.
 ///
-/// Longer vectors have more weight. `None` if the pairs leave the rotation open, because
-/// all vectors are parallel, or almost.
+/// Longer vectors have more weight. `None` if the pairs leave the rotation open,
+/// because all vectors are parallel, or almost.
 pub fn best_rotor(pairs: &[[Vector3; 2]]) -> Option<Rotor3> {
     let basis = BASIS.map(even);
     // The sum of ⟨y A x B̃⟩, for basis elements A and B.
@@ -156,9 +156,11 @@ $$
 \frac{\sigma}{\sqrt{I}}
 $$
 
-with the moment of inertia $I$ about this axis, and with a mass of 1 for each star. The
-program `ch10_star_tracker` uses the function `Inertia::of_points` from Volume 2, Chapter 7
-for it. It was written for tennis rackets.
+with the moment of inertia $I$ about this axis, and with a mass of 1 for each star. This
+holds for a principal axis. For any other one, with the components $b_1, b_2, b_3$ along the
+principal axes, it is $\sigma\sqrt{b_1^2/I_1 + b_2^2/I_2 + b_3^2/I_3}$. The program
+`ch10_star_tracker` uses the function `Inertia::of_points` from Volume 2, Chapter 7 for it.
+It was written for tennis rackets.
 
 The camera sees 10° to each side, and each star is measured with an error of 10 seconds of
 arc. This is about the size of a coin seen from 500 meters.
@@ -224,13 +226,14 @@ For any rotation, the best translation brings the *center* of the first set to t
 the second one. So subtract the centers, find the rotation, and shift:
 
 ```rust
-/// The mean of several points.
+/// The mean of several points. Without any points, its coordinates are not numbers.
 pub fn center(points: impl ExactSizeIterator<Item = Vector3>) -> Vector3 {
     let count = points.len() as f64;
-    points.fold(Vector3::default(), |sum, point| sum + point) / count
+    points.sum::<Vector3>() / count
 }
 
-/// The motion that brings the first point of each pair as close as possible to the second.
+/// The motion that brings the first point of each pair as close as possible to the
+/// second.
 ///
 /// `None` if the pairs leave it open, because all points lie on a line.
 pub fn best_motor(pairs: &[[Vector3; 2]]) -> Option<Motor> {
@@ -257,7 +260,7 @@ the moment*. For these pairs, find the best motion. Now the scans are a little c
 together, and the guess gets better. Repeat this until nothing changes. It is known as
 *iterative closest point*, and was published by Paul Besl and Neil McKay in 1992.
 
-![Three rounds of the method: every point of the blue scan looks for its closest partner.](../images/ch10-scans.svg)
+![The method at the start, after 3 rounds and after 30: every point of the blue scan looks for its closest partner.](../images/ch10-scans.svg)
 
 ```rust
 /// A point of a surface, with the direction in which the surface looks there.
@@ -306,10 +309,10 @@ does not see. Points on these sides have no partner, but the method gives them o
 same, and they pull in a wrong direction. So the pairs with the largest distances are left
 out.
 
-In the figure you can see a weakness of the method. After 3 rounds, the blue curve is close to
-the outline, but it is turned. To get into the right position, it has to slide along the
-outline. The pairs of closest points hold it back, because each point would have to move
-away from its partner. This can take hundreds of rounds.
+In the figure you can see a weakness of the method. After 3 rounds, the blue curve is close
+to the outline, but it is turned. To get into the right position, it has to slide along the
+outline. The pairs of closest points hold it back, because each point would have to move away
+from its partner. This can take many rounds, and the method can also get stuck for good.
 
 The remedy is not to ask for the *point*, but for the *surface* at this point. A scanner
 knows the direction in which the surface looks, from the neighbors of each point. The new
@@ -321,8 +324,8 @@ in this direction. The number is $\Theta \vee N$, as the power of a force is $V 
 is one linear equation for the six coefficients of $\Theta$:
 
 ```rust
-/// The small motion that brings every point as close as possible to the *surface* at its
-/// partner. It is free to slide along the surface.
+/// The small motion that brings every point as close as possible to the *surface* at
+/// its partner. It is free to slide along the surface.
 pub fn toward_planes(pairs: &[Pair]) -> Option<Motor> {
     let mut equations = LeastSquares::new(6);
     for &(point, Sample { place, normal }) in pairs {
@@ -399,9 +402,10 @@ start 80° wrong, planes,  70% of pairs    96.48    98.10    98.13
 - With planes and with 70% of the pairs, the error falls to 0.07 mm, in five rounds or a few
   more. The points themselves have errors of 0.05 mm.
 - With all pairs, the result is wrong by several millimeters. The hidden sides pull.
-- With points as partners, the result is not good either. It is not only slow. There are 1,500
-  points of the model, and between them there is a distance of one or two millimeters. A
-  point seldom has an exact partner.
+- With points as partners, the result is not good either, and more rounds do not help. The
+  method is stuck in a position in which the pairs hold each other back. There are 1,500
+  points of the model, and between them there is a distance of one or two millimeters, so a
+  point seldom has an exact partner. A denser model helps only if the start is good.
 - If the start is wrong by 80°, every method fails, or needs luck. All of them look only at
   what is near.
 
@@ -427,8 +431,10 @@ coefficients does not change if all of them change their sign. So sum these prod
 rotors, and look for the direction in which the sum is the largest:
 
 ```rust
-/// The rotation in the middle of several others: the sum of the squared distances of the
-/// rotors is the smallest, and `R` and `-R` count as the same.
+/// The rotation in the middle of several others: the sum of the squared distances of
+/// their *matrices* is the smallest, so `R` and `-R` count as the same.
+///
+/// `None` if there is no single one, as for two rotations that are half a turn apart.
 pub fn mean_rotor(rotors: &[Rotor3]) -> Option<Rotor3> {
     let mut form = [[0.0; 4]; 4];
     for &rotor in rotors {
@@ -440,7 +446,10 @@ pub fn mean_rotor(rotors: &[Rotor3]) -> Option<Rotor3> {
             }
         }
     }
-    let [.., (_, best)] = principal_directions(form);
+    let [.., (second, _), (largest, best)] = principal_directions(form);
+    if largest - second <= 1e-12 * largest {
+        return None;
+    }
     Rotor3::normalize(even(best))
 }
 ```
@@ -497,10 +506,11 @@ the translation. If a line with the direction $\mathbf{d}$ is shifted by $\mathb
 moment changes by $\mathbf{t} \times \mathbf{d}$. That is linear in $\mathbf{t}$:
 
 ```rust
-/// The motion that brings the first line of each pair as close as possible to the second.
+/// The motion that brings the first line of each pair as close as possible to the
+/// second.
 ///
-/// It works for sums of lines too, such as the logarithms of motions. `None` if the pairs
-/// leave the motion open, because all lines are parallel.
+/// It works for sums of lines too, such as the logarithms of motions. `None` if the
+/// pairs leave the motion open, because all lines are parallel.
 pub fn best_motor_for_lines(pairs: &[[Line; 2]]) -> Option<Motor> {
     let directions: Vec<_> =
         pairs.iter().map(|pair| pair.map(|l| l.direction)).collect();
@@ -518,8 +528,8 @@ pub fn best_motor_for_lines(pairs: &[[Line; 2]]) -> Option<Motor> {
     Some(Motor::from_parts(rotor, shift.into()))
 }
 
-/// The pose `X` of a camera on a hand, from several poses of the hand, and of a board that
-/// the camera saw at the same moments.
+/// The pose `X` of a camera on a hand, from several poses of the hand, and of a board
+/// that the camera saw at the same moments.
 ///
 /// `None` if the hand never turned, or always about parallel axes.
 pub fn hand_from_camera(views: &[[Motor; 2]]) -> Option<Motor> {
@@ -539,10 +549,11 @@ pub fn hand_from_camera(views: &[[Motor; 2]]) -> Option<Motor> {
 Rotations by large angles have long direction vectors, and so they get more weight. This is
 what we want, because their axes are known better.
 
-Konstantinos Daniilidis solved the problem in this way in 1999, with dual quaternions. They
-are the motors of the projective algebra under another name. The older solutions with
-matrices need two steps as well, but their equations do not say what they mean. This is
-one of the best examples for the algebra of lines.
+Homer Chen described the problem with the axes of screws in 1991. Konstantinos Daniilidis
+turned this into a method with dual quaternions in 1999, which finds the rotation and the
+translation in one step. Dual quaternions are the motors of the projective algebra under
+another name. Our method takes two steps, like the older one by Roger Tsai and Reimar Lenz
+(1989), which uses matrices. This is one of the best examples for the algebra of lines.
 
 By the way, there is a check that needs no $X$ at all. The angle of $A$ must be that of $B$,
 and the slides along the axes must agree, too. If they do not, somebody has bumped into the
@@ -598,8 +609,8 @@ only half as large.
 
 So a careful choice of poses is worth more than patience. The picture with the lines says
 why. If the hand turns by a small angle, the axis is uncertain, as the crossing of two lines
-at a small angle is uncertain. Somebody who thinks in matrices will find the same rule. But
-they will probably find it in a table like this one, and not before.
+at a small angle is uncertain. Tsai and Lenz derived the same rule from their formulas. With
+the lines, one can see it.
 
 ## Common confusions
 
@@ -612,8 +623,9 @@ together. A scan of a flat table fits perfectly, wherever you push it.
 **"The mean of the rotation angles is the angle of the mean."** Only if all rotations have
 the same plane.
 
-**"The arm is exact, so the calibration must be exact."** The result can never be better than
-the poses that the camera reports. In Chapter 12, we will use the images themselves instead.
+**"The arm is exact, so the calibration must be exact."** The camera has errors as well, and
+they remain in the result. Many poses make them smaller, but slowly. In Chapter 12, we will
+use the images themselves instead.
 
 ## Summary
 
@@ -646,7 +658,8 @@ the poses that the camera reports. In Chapter 12, we will use the images themsel
    *Hint:* `log`, and Chapter 8.
 
 5. Calibrate with a hand that only turns about the vertical axis and moves along it. Which
-   part of $X$ remains open? *Hint:* shift the camera along the axis. Do the lines change?
+   part of $X$ remains open? *Hint:* shift the camera along the axis, and turn it about the
+   axis. Do the lines change?
 
 6. Show that the angle and the slide of $A$ and $B$ agree. *Hint:* for the scalar part, use
    $\langle XB\widetilde{X}\rangle = \langle B\widetilde{X}X\rangle$. What about the part with

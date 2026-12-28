@@ -10,7 +10,7 @@ use bladeworks::camera::Camera;
 use bladeworks::least_squares::LeastSquares;
 use bladeworks::plane::Vector2;
 use bladeworks::random::Random;
-use bladeworks::rigid::{Line, Motor};
+use bladeworks::rigid::Motor;
 use bladeworks::space::{Bivector3, Rotor3, Vector3};
 
 /// The error of a pixel, and of the ruler in millimeters.
@@ -63,7 +63,7 @@ impl Guess for Bundle<'_> {
         let cameras = self.cameras.iter().zip(of_cameras.as_chunks::<6>().0);
         let cameras = cameras.map(|(camera, step)| {
             let parts = simple_motions().into_iter().zip(step);
-            let motion = parts.fold(Line::default(), |sum, (m, &x)| sum + m * x);
+            let motion = parts.map(|(m, &x)| m * x).sum();
             let pose = Motor::exp(motion) * camera.pose;
             Camera { pose, ..*camera }
         });

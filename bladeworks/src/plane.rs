@@ -4,7 +4,7 @@ use std::f64::consts::PI;
 use std::fmt;
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub};
 
-use crate::approx::Approx;
+use crate::approx::{Approx, largest};
 use crate::display::write_terms;
 
 // ANCHOR: vector
@@ -108,7 +108,7 @@ impl From<Vector2> for [f64; 2] {
 
 impl Approx for Vector2 {
     fn deviation(&self, other: &Self) -> f64 {
-        self.x.deviation(&other.x).max(self.y.deviation(&other.y))
+        largest([self.x.deviation(&other.x), self.y.deviation(&other.y)])
     }
 }
 
@@ -216,6 +216,12 @@ macro_rules! linear_space {
             }
         }
 
+        impl std::iter::Sum for $type {
+            fn sum<I: Iterator<Item = Self>>(items: I) -> Self {
+                items.fold(Self::default(), |sum, item| sum + item)
+            }
+        }
+
         impl std::ops::Sub for $type {
             type Output = Self;
 
@@ -258,9 +264,7 @@ macro_rules! linear_space {
 
         impl $crate::Approx for $type {
             fn deviation(&self, other: &Self) -> f64 {
-                [$(self.$field.deviation(&other.$field)),+]
-                    .into_iter()
-                    .fold(0.0, f64::max)
+                $crate::approx::largest([$(self.$field.deviation(&other.$field)),+])
             }
         }
     };
@@ -484,12 +488,8 @@ impl From<Rotor2> for Even2 {
 ///
 /// Positive when the corners go around counterclockwise.
 pub fn polygon_area(corners: &[Vector2]) -> Bivector2 {
-    let next = corners.iter().cycle().skip(1);
-    corners
-        .iter()
-        .zip(next)
-        .fold(Bivector2::default(), |sum, (&a, &b)| sum + a.wedge(b))
-        / 2.0
+    let sides = corners.iter().zip(corners.iter().cycle().skip(1));
+    sides.map(|(&a, &b)| a.wedge(b)).sum::<Bivector2>() / 2.0
 }
 // ANCHOR_END: polygon
 
@@ -576,5 +576,19 @@ mod tests {
         assert_eq!(Vector2::new(1.0, -2.5).to_string(), "e1 - 2.5 e2");
         assert_eq!(Vector2::default().to_string(), "0");
         assert_eq!(format!("{:.2}", Even2::new(-1e-9, 1.0)), "1.00 e12");
+    }
+
+    #[test]
+    fn the_small_functions_do_what_they_say() {
+        let mut a = Vector2::new(1.0, 2.0);
+        a += Vector2::new(0.5, -1.0);
+        assert_close!(a, Vector2::new(1.5, 1.0));
+        let z = Even2::new(0.3, 0.7);
+        assert_close!(z.inverse().map(|w| z * w), Some(Even2::ONE));
+        let mirrored = Vector2::new(1.0, 2.0).reflect(Vector2::E1);
+        assert_close!(mirrored, Some(Vector2::new(-1.0, 2.0)));
+        // Angles stay between half a turn to the right and to the left.
+        let twice = Rotor2::new(-3.0) * Rotor2::new(-3.0);
+        assert_close!(twice.angle(), 2.0 * PI - 6.0);
     }
 }

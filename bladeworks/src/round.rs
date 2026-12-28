@@ -50,9 +50,12 @@ impl Ball {
 
 // ANCHOR: through
 impl Ball {
-    /// The ball whose surface passes as close as possible to all the points.
+    /// The ball whose surface passes close to all the points: the sum of the squares of
+    /// `P · S` is the smallest.
     ///
-    /// `None` if there are fewer than four, or if they lie in a plane.
+    /// `None` if there are fewer than four, or if they lie in a plane. If they lie
+    /// nearly in one, up to rounding errors, there may be an answer, but it means
+    /// nothing.
     pub fn through(points: &[Vector3]) -> Option<Self> {
         // The numbers get smaller, and the errors too, if the origin is close.
         let origin = *points.first()?;
@@ -75,10 +78,11 @@ impl Ball {
 // ANCHOR_END: through
 
 // ANCHOR: locate
-/// The point whose distances from the centers are the radii, as well as possible, for the
-/// sum of the squared errors of `X · S`.
+/// The point whose distances from the centers are the radii, as well as possible, for
+/// the sum of the squared errors of `X · S`.
 ///
-/// `None` if the centers lie in a plane.
+/// `None` if the centers lie in a plane. As for [`Ball::through`], rounding errors can
+/// hide that.
 pub fn first_guess(beacons: &[Ball]) -> Option<Vector3> {
     let origin = beacons.first()?.center;
     let mut equations = LeastSquares::new(4);
@@ -125,19 +129,20 @@ pub fn closest_points(first: [Vector3; 2], second: [Vector3; 2]) -> [Vector3; 2]
     // On the infinite lines, the shortest way is perpendicular to both.
     let s = (c - a).cross(v).dot(normal) / square;
     let t = (c - a).cross(u).dot(normal) / square;
-    if (0.0..=1.0).contains(&s) && (0.0..=1.0).contains(&t) {
-        return [a + u * s, c + v * t];
-    }
-    // Otherwise, one of the four ends is involved.
-    [
+    let is_inside = [s, t].iter().all(|x| (0.0..=1.0).contains(x));
+    // If it ends outside of a segment, one of the four ends is involved. For parallel
+    // lines, `s` and `t` mean nothing, so the ends always take part.
+    let at_ends = [
         [a, on_segment(a, second)],
         [b, on_segment(b, second)],
         [on_segment(c, first), c],
         [on_segment(d, first), d],
-    ]
-    .into_iter()
-    .min_by(|[a, b], [c, d]| (*a - *b).length().total_cmp(&(*c - *d).length()))
-    .unwrap_or([a, c])
+    ];
+    at_ends
+        .into_iter()
+        .chain(is_inside.then(|| [a + u * s, c + v * t]))
+        .min_by(|[a, b], [c, d]| (*a - *b).length().total_cmp(&(*c - *d).length()))
+        .unwrap_or([a, c])
 }
 
 /// The point of a segment that is closest to a given one.
@@ -266,9 +271,13 @@ mod tests {
         let mut random = Random::new(112);
         for round in 0..2000 {
             let mut point = || random.vector3();
-            let [a, b, c, mut d] = [point(), point(), point(), point()];
-            if round % 4 == 0 {
-                // Parallel segments, where the lines have no unique answer.
+            let [a, b, mut c, mut d] = [point(), point(), point(), point()];
+            // Parallel segments, where the lines have no unique answer. Some of them
+            // lie on the same line, up to rounding.
+            if round % 4 < 2 {
+                if round % 4 == 0 {
+                    c = a + (b - a) * (c.x / 5.0);
+                }
                 d = c + (b - a) * 0.7;
             }
             let [p, q] = closest_points([a, b], [c, d]);
@@ -283,4 +292,37 @@ mod tests {
         }
     }
     // ANCHOR_END: test
+
+    #[test]
+    fn a_ball_through_noisy_points_has_the_mean_square_as_radius() {
+        // Points at the distances 2.9 and 3.1, in opposite directions.
+        let points: Vec<_> = [Vector3::E1, Vector3::E2, Vector3::E3]
+            .into_iter()
+            .flat_map(|e| [2.9, 3.1, -2.9, -3.1].map(|r| e * r))
+            .collect();
+        let ball = Ball::through(&points).expect("not in a plane");
+        assert!(ball.center.length() < 1e-9);
+        let expected = ((2.9_f64.powi(2) + 3.1_f64.powi(2)) / 2.0).sqrt();
+        assert!((ball.radius - expected).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_closest_point_belongs_to_the_triangle() {
+        let mut random = Random::new(113);
+        for _ in 0..1000 {
+            let face = std::array::from_fn(|_| random.vector3());
+            let found = on_triangle(random.vector3(), face);
+            assert!(on_triangle(found, face).deviation(&found) < 1e-9);
+        }
+    }
+
+    #[test]
+    fn the_clearance_does_not_contain_the_radii() {
+        let bar = |z: f64, radius| Capsule {
+            ends: [Vector3::new(-1.0, 0.0, z), Vector3::new(1.0, 0.0, z)],
+            radius,
+        };
+        let gap = bar(0.0, 0.5).clearance(bar(3.0, 0.25));
+        assert!((gap - 2.25).abs() < 1e-12);
+    }
 }

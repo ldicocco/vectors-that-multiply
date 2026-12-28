@@ -109,7 +109,9 @@ H        0.33  -0.33   0.50   0.00   0.00
 
 The same construction works for the bivectors of every algebra. In the plane, all bivectors
 commute, the bracket is zero, and a free wheel keeps its momentum. In $\mathcal{G}(3,0,1)$
-one gets the equation of Chapter 8 for a body that turns and flies.
+the positive product does not see the planes with $\mathbf{e}_0$. With the join of Chapter 8
+in its place, $\lbrace f, g\rbrace(P) = (\nabla f\times\nabla g)\vee P$, one gets the
+equation for a body that turns and flies.
 
 ## What no energy can change
 
@@ -211,8 +213,8 @@ impl RigidBody {
         }
     }
 
-    /// One step under a torque that depends on the attitude: half a kick, free rotation,
-    /// half a kick.
+    /// One step under a torque that depends on the attitude: half a kick, free
+    /// rotation, half a kick.
     pub fn step(self, dt: f64, torque: impl Fn(Rotor3) -> Bivector3) -> Self {
         let half = dt / 2.0;
         let turned = self.kick(torque(self.attitude), half).free_step(dt);
@@ -237,7 +239,7 @@ perpendicular to the axis. Adding a small bivector in a *different* plane does n
 larger. It tilts the plane. The axis moves sideways, at right angles to the direction in
 which it would fall.
 
-This is the same mechanism by which the orbit around a flat planet turned in Chapter 12.
+This is the same mechanism by which the orbit around a flattened planet turned in Chapter 12.
 There, too, a torque tried to tilt a plane, and the plane moved sideways instead.
 
 ## At work: ten thousand turns of a top
@@ -245,7 +247,8 @@ There, too, a torque tried to tilt a plane, and the plane moved sideways instead
 For the comparison, the example also contains a general integrator. It treats the components
 of rotor and momentum as plain numbers, uses the method of Runge and Kutta, and normalizes
 the rotor after each step. Both methods get the same number of evaluations of the torque.
-`ok` means that the error is below $10^{-9}$:
+The column `momentum` is about the part in the horizontal plane, which the weight does not
+change. `ok` means that the error is below $10^{-9}$:
 
 ```text
 largest errors      splitting              Runge-Kutta 4

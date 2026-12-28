@@ -40,7 +40,8 @@ impl Random {
 
     /// A measuring error: normally distributed, with mean 0 and standard deviation 1.
     pub fn normal(&mut self) -> f64 {
-        // The sum of twelve numbers comes close enough, and is the same on every computer.
+        // The sum of twelve numbers comes close enough, and is the same on every
+        // computer.
         (0..12).map(|_| self.between(-0.5, 0.5)).sum()
     }
 

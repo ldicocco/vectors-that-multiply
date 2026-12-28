@@ -12,7 +12,8 @@ use bladeworks::{Approx, Dual, Multivector, Real};
 use std::f64::consts::PI;
 
 // ANCHOR: potential
-/// The sum of `S / 4π|r|` over all sources: the electric potential minus the magnetic one.
+/// The sum of `S / 4π|r|` over all sources: the electric potential minus the magnetic
+/// one.
 fn potential(sources: &[Source], x: Multivector<G3, Dual>) -> Multivector<G3, Dual> {
     sources
         .iter()

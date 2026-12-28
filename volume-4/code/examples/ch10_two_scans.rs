@@ -12,8 +12,8 @@ use bladeworks::space::{Bivector3, Rotor3, Vector3};
 type Step = fn(&[Pair]) -> Option<Motor>;
 
 // ANCHOR: scan
-/// A steel bracket in millimeters: a base with a wall, a pin and a beveled edge. Negative
-/// inside.
+/// A steel bracket in millimeters: a base with a wall, a pin and a beveled edge.
+/// Negative inside.
 fn depth(p: Vector3) -> f64 {
     let block = |low: [f64; 3], high: [f64; 3]| {
         let p: [f64; 3] = p.into();

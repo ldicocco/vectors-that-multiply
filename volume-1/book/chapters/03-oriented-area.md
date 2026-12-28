@@ -132,6 +132,12 @@ macro_rules! linear_space {
             }
         }
 
+        impl std::iter::Sum for $type {
+            fn sum<I: Iterator<Item = Self>>(items: I) -> Self {
+                items.fold(Self::default(), |sum, item| sum + item)
+            }
+        }
+
         impl std::ops::Sub for $type {
             type Output = Self;
 
@@ -174,9 +180,7 @@ macro_rules! linear_space {
 
         impl $crate::Approx for $type {
             fn deviation(&self, other: &Self) -> f64 {
-                [$(self.$field.deviation(&other.$field)),+]
-                    .into_iter()
-                    .fold(0.0, f64::max)
+                $crate::approx::largest([$(self.$field.deviation(&other.$field)),+])
             }
         }
     };
@@ -189,9 +193,11 @@ linear_space!(Even2 { scalar, bivector });
 
 Read `$type:ident { $($field:ident),+ }` as a pattern: a name, then in braces one or more
 names separated by commas. In the body, `$($field: self.$field + rhs.$field),+` repeats once
-for each field. The call `linear_space!(Bivector2 { xy })` produces eight implementations.
-The second call is for a type of the next chapter. Its fields are themselves of different
-types, and the macro does not mind, as long as each field can be added and scaled.
+for each field. The call `linear_space!(Bivector2 { xy })` produces nine implementations. One
+of them is `Sum`, which an iterator needs for its method `sum`, and the last one compares
+results by the largest deviation of a field. The second call is for a type of the next
+chapter. Its fields are themselves of different types, and the macro does not mind, as long
+as each field can be added and scaled.
 
 ## At work: measuring a field
 
@@ -213,18 +219,14 @@ way, are negative and take the excess away. That is what the signs are for.
 ///
 /// Positive when the corners go around counterclockwise.
 pub fn polygon_area(corners: &[Vector2]) -> Bivector2 {
-    let next = corners.iter().cycle().skip(1);
-    corners
-        .iter()
-        .zip(next)
-        .fold(Bivector2::default(), |sum, (&a, &b)| sum + a.wedge(b))
-        / 2.0
+    let sides = corners.iter().zip(corners.iter().cycle().skip(1));
+    sides.map(|(&a, &b)| a.wedge(b)).sum::<Bivector2>() / 2.0
 }
 ```
 
 The iterator `corners.iter().cycle().skip(1)` runs one corner ahead and starts again at the
-beginning, so that the last corner meets the first. `fold` adds the areas up. An empty list
-of corners has area zero, without any special case.
+beginning, so that the last corner meets the first. `sum` adds the areas up. An empty list of
+corners has area zero, without any special case.
 
 The example `code/examples/ch03_land_survey.rs` measures a field with five corners, moves the
 surveyor a kilometer away and measures again:

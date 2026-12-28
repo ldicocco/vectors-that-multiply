@@ -90,9 +90,11 @@ $$
 \frac{\sigma}{\sqrt{I}}
 $$
 
-with the moment of inertia $I$ about this axis, and with a mass of 1 for each star. The
-program `ch10_star_tracker` uses the function `Inertia::of_points` from Volume 2, Chapter 7
-for it. It was written for tennis rackets.
+with the moment of inertia $I$ about this axis, and with a mass of 1 for each star. This
+holds for a principal axis. For any other one, with the components $b_1, b_2, b_3$ along the
+principal axes, it is $\sigma\sqrt{b_1^2/I_1 + b_2^2/I_2 + b_3^2/I_3}$. The program
+`ch10_star_tracker` uses the function `Inertia::of_points` from Volume 2, Chapter 7 for it.
+It was written for tennis rackets.
 
 The camera sees 10° to each side, and each star is measured with an error of 10 seconds of
 arc. This is about the size of a coin seen from 500 meters.
@@ -137,7 +139,7 @@ the moment*. For these pairs, find the best motion. Now the scans are a little c
 together, and the guess gets better. Repeat this until nothing changes. It is known as
 *iterative closest point*, and was published by Paul Besl and Neil McKay in 1992.
 
-![Three rounds of the method: every point of the blue scan looks for its closest partner.](../images/ch10-scans.svg)
+![The method at the start, after 3 rounds and after 30: every point of the blue scan looks for its closest partner.](../images/ch10-scans.svg)
 
 ```rust
 {{#include ../../../bladeworks/src/fit.rs:align}}
@@ -148,10 +150,10 @@ does not see. Points on these sides have no partner, but the method gives them o
 same, and they pull in a wrong direction. So the pairs with the largest distances are left
 out.
 
-In the figure you can see a weakness of the method. After 3 rounds, the blue curve is close to
-the outline, but it is turned. To get into the right position, it has to slide along the
-outline. The pairs of closest points hold it back, because each point would have to move
-away from its partner. This can take hundreds of rounds.
+In the figure you can see a weakness of the method. After 3 rounds, the blue curve is close
+to the outline, but it is turned. To get into the right position, it has to slide along the
+outline. The pairs of closest points hold it back, because each point would have to move away
+from its partner. This can take many rounds, and the method can also get stuck for good.
 
 The remedy is not to ask for the *point*, but for the *surface* at this point. A scanner
 knows the direction in which the surface looks, from the neighbors of each point. The new
@@ -180,9 +182,10 @@ two scans from different sides, and starts with a wrong position:
 - With planes and with 70% of the pairs, the error falls to 0.07 mm, in five rounds or a few
   more. The points themselves have errors of 0.05 mm.
 - With all pairs, the result is wrong by several millimeters. The hidden sides pull.
-- With points as partners, the result is not good either. It is not only slow. There are 1,500
-  points of the model, and between them there is a distance of one or two millimeters. A
-  point seldom has an exact partner.
+- With points as partners, the result is not good either, and more rounds do not help. The
+  method is stuck in a position in which the pairs hold each other back. There are 1,500
+  points of the model, and between them there is a distance of one or two millimeters, so a
+  point seldom has an exact partner. A denser model helps only if the start is good.
 - If the start is wrong by 80°, every method fails, or needs luck. All of them look only at
   what is near.
 
@@ -265,10 +268,11 @@ moment changes by $\mathbf{t} \times \mathbf{d}$. That is linear in $\mathbf{t}$
 Rotations by large angles have long direction vectors, and so they get more weight. This is
 what we want, because their axes are known better.
 
-Konstantinos Daniilidis solved the problem in this way in 1999, with dual quaternions. They
-are the motors of the projective algebra under another name. The older solutions with
-matrices need two steps as well, but their equations do not say what they mean. This is
-one of the best examples for the algebra of lines.
+Homer Chen described the problem with the axes of screws in 1991. Konstantinos Daniilidis
+turned this into a method with dual quaternions in 1999, which finds the rotation and the
+translation in one step. Dual quaternions are the motors of the projective algebra under
+another name. Our method takes two steps, like the older one by Roger Tsai and Reimar Lenz
+(1989), which uses matrices. This is one of the best examples for the algebra of lines.
 
 By the way, there is a check that needs no $X$ at all. The angle of $A$ must be that of $B$,
 and the slides along the axes must agree, too. If they do not, somebody has bumped into the
@@ -294,8 +298,8 @@ only half as large.
 
 So a careful choice of poses is worth more than patience. The picture with the lines says
 why. If the hand turns by a small angle, the axis is uncertain, as the crossing of two lines
-at a small angle is uncertain. Somebody who thinks in matrices will find the same rule. But
-they will probably find it in a table like this one, and not before.
+at a small angle is uncertain. Tsai and Lenz derived the same rule from their formulas. With
+the lines, one can see it.
 
 ## Common confusions
 
@@ -308,8 +312,9 @@ together. A scan of a flat table fits perfectly, wherever you push it.
 **"The mean of the rotation angles is the angle of the mean."** Only if all rotations have
 the same plane.
 
-**"The arm is exact, so the calibration must be exact."** The result can never be better than
-the poses that the camera reports. In Chapter 12, we will use the images themselves instead.
+**"The arm is exact, so the calibration must be exact."** The camera has errors as well, and
+they remain in the result. Many poses make them smaller, but slowly. In Chapter 12, we will
+use the images themselves instead.
 
 ## Summary
 
@@ -342,7 +347,8 @@ the poses that the camera reports. In Chapter 12, we will use the images themsel
    *Hint:* `log`, and Chapter 8.
 
 5. Calibrate with a hand that only turns about the vertical axis and moves along it. Which
-   part of $X$ remains open? *Hint:* shift the camera along the axis. Do the lines change?
+   part of $X$ remains open? *Hint:* shift the camera along the axis, and turn it about the
+   axis. Do the lines change?
 
 6. Show that the angle and the slide of $A$ and $B$ agree. *Hint:* for the scalar part, use
    $\langle XB\widetilde{X}\rangle = \langle B\widetilde{X}X\rangle$. What about the part with

@@ -1,5 +1,5 @@
-//! The figures of Volume 2, Parts II to IV: paths, symmetries, constraints, vibrations and
-//! the space of states.
+//! The figures of Volume 2, Parts II to IV: paths, symmetries, constraints, vibrations
+//! and the space of states.
 
 use std::f64::consts::{FRAC_PI_3, PI, TAU};
 
@@ -53,7 +53,7 @@ pub fn paths() -> Canvas {
     c
 }
 
-/// The plane of an orbit around a flat planet turns about the vertical.
+/// The plane of an orbit around a flattened planet turns about the vertical.
 pub fn node() -> Canvas {
     let mut c = Canvas::new(v(-3.4, -2.5), v(6.8, 5.2), 58.0);
     let camera = Camera::new();
@@ -111,7 +111,8 @@ pub fn rod() -> Canvas {
         c.line(v(0.0, 0.0), place, Color::Neutral);
         let weight = 0.6;
         c.arrow(place, place + v(0.0, -weight), Color::Vector);
-        // From the horizontal, the force is three times the part of the weight along it.
+        // From the horizontal, the force is three times the part of the weight along
+        // it.
         let pull = 3.0 * weight * degrees.to_radians().cos();
         if pull > 0.01 {
             c.arrow(place, place - at(degrees) * pull, Color::Motion);
@@ -173,8 +174,8 @@ pub fn water() -> Canvas {
     c
 }
 
-/// Leapfrog with large steps for a weight on a spring: the states lie on an ellipse, the
-/// exact motion on a circle.
+/// Leapfrog with large steps for a weight on a spring: the states lie on an ellipse,
+/// the exact motion on a circle.
 pub fn shadow() -> Canvas {
     let mut c = Canvas::new(v(-3.0, -2.6), v(6.0, 5.2), 58.0);
     let (radius, h) = (2.2, 1.1);
@@ -207,7 +208,8 @@ pub fn shadow() -> Canvas {
     c
 }
 
-/// The marks of several stars in the slice `x = 0`, for three energies (`ch19_section`).
+/// The marks of several stars in the slice `x = 0`, for three energies
+/// (`ch19_section`).
 pub fn section() -> Canvas {
     let mut c = Canvas::new(v(-1.8, -2.5), v(13.9, 4.8), 50.0);
     let force =

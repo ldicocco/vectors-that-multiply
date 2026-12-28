@@ -8,9 +8,12 @@ use crate::scalar::Scalar;
 // ANCHOR: field
 /// A field on a grid with `D` directions: a list of numbers for each blade that occurs.
 ///
-/// The number for `e1` at a point belongs to the *edge* that leaves the point along `e1`,
-/// the number for `e12` to the *face* between two such edges, and so on. The grid closes
-/// in itself: after the last point of a row comes the first.
+/// The number for `e1` at a point belongs to the *edge* that leaves the point along
+/// `e1`, the number for `e12` to the *face* between two such edges, and so on. The grid
+/// closes in itself: after the last point of a row comes the first.
+///
+/// A blade whose numbers are all zero may be stored or not, and `==` sees the
+/// difference.
 #[derive(Clone, Debug, PartialEq)]
 pub struct GridField<T, const D: usize> {
     size: [usize; D],
@@ -34,12 +37,20 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
     }
 
     /// The number for a blade at a point.
+    ///
+    /// # Panics
+    ///
+    /// If the point lies outside of the grid.
     pub fn at(&self, blade: Blade, point: [usize; D]) -> T {
         let index = self.index(point);
         self.parts.get(&blade).map_or(T::ZERO, |part| part[index])
     }
 
     /// The same, to be changed.
+    ///
+    /// # Panics
+    ///
+    /// If the point lies outside of the grid.
     pub fn at_mut(&mut self, blade: Blade, point: [usize; D]) -> &mut T {
         let index = self.index(point);
         &mut self.part_mut(blade)[index]
@@ -48,6 +59,10 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
     /// The place of a point in the lists. The first direction varies fastest.
     fn index(&self, point: [usize; D]) -> usize {
         let pairs = point.into_iter().zip(self.size);
+        assert!(
+            pairs.clone().all(|(x, size)| x < size),
+            "outside of the grid"
+        );
         pairs.rev().fold(0, |index, (x, size)| index * size + x)
     }
 
@@ -105,6 +120,10 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
     }
 
     /// Adds another field times a factor.
+    ///
+    /// # Panics
+    ///
+    /// If the grids have different sizes.
     pub fn add_scaled(&mut self, rhs: &Self, factor: T) {
         assert_eq!(self.size, rhs.size, "both fields need the same grid");
         for (&blade, part) in &rhs.parts {
@@ -115,7 +134,12 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
     }
 
     /// Multiplies every number by the one at the same place in another field.
+    ///
+    /// # Panics
+    ///
+    /// If the grids have different sizes.
     pub fn times(&self, rhs: &Self) -> Self {
+        assert_eq!(self.size, rhs.size, "both fields need the same grid");
         let parts = self.parts.iter().filter_map(|(blade, part)| {
             let factors = rhs.parts.get(blade)?;
             let products = part.iter().zip(factors).map(|(&x, &y)| x * y);
@@ -128,7 +152,12 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
     }
 
     /// The sum of the products of all numbers that belong together.
+    ///
+    /// # Panics
+    ///
+    /// If the grids have different sizes.
     pub fn dot(&self, rhs: &Self) -> T {
+        assert_eq!(self.size, rhs.size, "both fields need the same grid");
         let pairs = self
             .parts
             .iter()
@@ -204,8 +233,8 @@ impl<T: Scalar, const D: usize> GridField<T, D> {
 impl<const D: usize> GridField<f64, D> {
     /// Moves the part of one grade on by the time `dt`, with `∂F/∂t = -∇F`.
     ///
-    /// The other grades stay as they are. Take turns with two neighboring grades, and each
-    /// one always sees the newest values of the other.
+    /// The other grades stay as they are. Take turns with two neighboring grades, and
+    /// each one always sees the newest values of the other.
     pub fn leap(&mut self, grade: u32, dt: f64) {
         let change = self.nabla().grade(grade);
         self.add_scaled(&change, -dt);
@@ -218,19 +247,25 @@ impl<const D: usize> GridField<f64, D> {
     /// Solves `map(x) = right` by the method of conjugate gradients, and says how many
     /// steps it took.
     ///
-    /// The map must be linear and symmetric, and `x · map(x)` must be positive.
+    /// The map must be linear and symmetric, and `x · map(x)` must be positive. `None`
+    /// if the error does not get small enough, for example because there is no
+    /// solution.
     pub fn solve(
         map: impl Fn(&Self) -> Self,
         right: &Self,
         tolerance: f64,
-    ) -> (Self, u32) {
+    ) -> Option<(Self, usize)> {
         let mut x = Self::zero(right.size);
         let mut rest = right.clone();
         let mut direction = right.clone();
         let mut size = rest.dot(&rest);
         let goal = size * tolerance * tolerance;
-        let mut steps = 0;
-        while size > goal {
+        // Without rounding errors, one step for each unknown would always be enough.
+        let limit = 2 * right.numbers().count();
+        for steps in 0..=limit {
+            if size <= goal {
+                return Some((x, steps));
+            }
             let image = map(&direction);
             let step = size / direction.dot(&image);
             x.add_scaled(&direction, step);
@@ -240,9 +275,8 @@ impl<const D: usize> GridField<f64, D> {
             let mut next = rest.clone();
             next.add_scaled(&direction, size / before);
             direction = next;
-            steps += 1;
         }
-        (x, steps)
+        None
     }
 }
 // ANCHOR_END: solve
@@ -373,10 +407,55 @@ mod tests {
         };
         let mut charge = GridField::zero(size);
         *charge.at_mut(Blade::SCALAR, [5, 5]) = 1.0;
-        let (potential, steps) = GridField::solve(map, &charge, 1e-10);
+        let (potential, steps) =
+            GridField::solve(map, &charge, 1e-10).expect("a positive map");
         assert!(steps < 120, "{steps}");
         let mut rest = map(&potential);
         rest.add_scaled(&charge, -1.0);
         assert!(rest.dot(&rest) < 1e-18);
+        // Without the fixed point, a charge would need an end for its field lines.
+        let map = |x: &GridField<f64, 2>| {
+            let mut image = GridField::zero(size);
+            image.add_scaled(&x.nabla().nabla(), -1.0);
+            image
+        };
+        assert!(GridField::solve(map, &charge, 1e-10).is_none());
+    }
+
+    #[test]
+    fn a_wave_moves_in_the_direction_of_its_flow() {
+        // F = f(x) (1 + e1) e2 goes along e1, with the speed 1.
+        let parts = [
+            Blade::vector(1),
+            Blade::vector(0).symmetric_difference(Blade::vector(1)),
+        ];
+        let bump = |x: usize| (-(x as f64 - 15.0).powi(2) / 18.0).exp();
+        let mut field =
+            GridField::from_fn([60, 3], parts, |_, [x, _]: [usize; 2]| bump(x));
+        let place = |field: &GridField<f64, 2>| {
+            let squares =
+                (0..60).map(|x| (x as f64, field.at(parts[0], [x, 0]).powi(2)));
+            let (sum, all) =
+                squares.fold((0.0, 0.0), |(s, a), (x, y)| (s + x * y, a + y));
+            sum / all
+        };
+        let start = place(&field);
+        for _ in 0..40 {
+            field.leap(1, 0.5);
+            field.leap(2, 0.5);
+        }
+        assert!((place(&field) - start - 20.0).abs() < 1.0);
+    }
+
+    #[test]
+    #[should_panic(expected = "outside of the grid")]
+    fn a_point_must_belong_to_the_grid() {
+        field([3, 4], 306).at(Blade::SCALAR, [3, 0]);
+    }
+
+    #[test]
+    #[should_panic(expected = "the same grid")]
+    fn fields_on_different_grids_have_no_product() {
+        field([3, 4], 307).dot(&field([4, 3], 308));
     }
 }

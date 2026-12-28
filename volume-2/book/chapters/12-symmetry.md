@@ -238,10 +238,10 @@ with steps does not have it.
 > approximate action that has the symmetries that you care about. The integrator that
 > follows from it conserves the corresponding quantities, for every size of the step.
 
-## At work: a flat planet
+## At work: a flattened planet
 
-The Earth is not a ball. Its rotation makes it 21 km thicker at the equator than at the
-poles. The bulge pulls at satellites:
+The Earth is not a ball. Its rotation makes its radius 21 km larger at the equator than at
+the poles. The bulge pulls at satellites:
 
 ```rust
 /// The Earth: attraction in km³/s², radius at the equator in km, flatness of its field.
@@ -278,13 +278,14 @@ The first component is constant to eight digits. The size of the rest is almost 
 too, but not quite: it varies by a tenth of a percent. And its *direction* turns by 5
 degrees per day.
 
-![The plane of an orbit around a flat planet keeps its tilt and slowly turns backward about the axis of the planet.](../images/ch12-node.svg)
+![The plane of an orbit around a flattened planet keeps its tilt and slowly turns backward about the axis of the planet.](../images/ch12-node.svg)
 
 The plane of the orbit keeps its tilt and turns about the axis of the Earth, like the axis
 of a top. The torque of the bulge would like to pull the orbit into the plane of the
-equator. Instead, the plane moves sideways. This follows without any calculation from
-$\dot h = \mathbf{x}\wedge\mathbf{f}$ and from the symmetry: the change of $h$ has no part
-in $\mathbf{e} _{12}$.
+equator. Instead, the plane moves sideways. The symmetry explains a part of this without any
+calculation: the change of $h$ has no part in $\mathbf{e} _{12}$. That the size of the rest
+stays almost the same as well, so that the plane keeps its tilt, is a result of the average
+over a revolution.
 
 How fast the plane turns is a small calculation with averages, as for the perihelion in
 Chapter 5. For a circular orbit with the radius $r$ and the inclination $i$, the result is
@@ -311,8 +312,8 @@ with. Look for the symmetries of your problem before you write the tests.
 counterexample. Its symmetry mixes positions and velocities.
 
 **"A symmetric system has symmetric motions."** The Sun attracts equally in all directions,
-and the planets move on ellipses that are anything but round. The symmetry says that a
-rotated motion is again a possible motion. It gives a constant, not a circle.
+and comets move on ellipses that are anything but round. The symmetry says that a rotated
+motion is again a possible motion. It gives a constant, not a circle.
 
 **"The motion of a body is symmetric under turns in its own frame."** Only if its inertia
 is. The two sides of the rotor are not interchangeable.
@@ -339,8 +340,8 @@ violate everything else.
 ## Exercises
 
 1. A particle moves in the potential $V = mgz$. List the translations and rotations that are
-   symmetries, and the conserved quantities.
-   *Hint:* which planes do not contain the vertical direction?
+   symmetries, and the conserved quantities. *Hint:* which plane is perpendicular to the
+   vertical direction?
 
 2. A charge moves on a helix-shaped wire. Neither a translation along the axis nor a
    rotation around it is a symmetry. But a combination is. What is conserved?

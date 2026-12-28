@@ -1,5 +1,6 @@
 // harness: run
-//! What the generator found out about the products, and the four tasks of Chapter 1 again.
+//! What the generator found out about the products, and the four tasks of Chapter 1
+//! again.
 //!
 //! Run with: `cargo run --example ch03_generate`, and for the times with
 //! `cargo run --release --example ch03_generate times`
@@ -10,7 +11,7 @@ use bladeworks::algebra::{Cga3, Pga3};
 use bladeworks::random::Random;
 use bladeworks::rigid::{Line, Meet, Motor, Plane, Point};
 use bladeworks::space::{Rotor3, Vector3};
-use bladeworks::symbolic::{self, POINT, SPHERE, from_layout};
+use bladeworks::symbolic::{self, POINT, Polynomial, SPHERE, from_layout};
 use bladeworks::{Multivector, generated};
 use volume_4::counting::{Counted, count};
 use volume_4::timing;
@@ -32,15 +33,25 @@ fn main() {
     }
 
     // ANCHOR: costs
-    let expanded: usize = symbolic::sandwich(POINT).iter().map(|p| p.len()).sum();
+    // Two for every term, but one for those with the weight x3 of the point, which is
+    // 1.
+    let nothing = Polynomial::default();
+    let expanded = |formula: &Polynomial| {
+        formula.len() + formula.replace(&[('x', 3)], &nothing).len()
+    };
+    let expanded: usize = symbolic::sandwich(POINT)[..3].iter().map(expanded).sum();
     let mut random = Random::new(4);
-    let motor: [Counted; 8] =
-        std::array::from_fn(|_| Counted(random.between(-1.0, 1.0)));
-    let (_, matrix) = count(|| generated::point_matrix(&motor));
-    println!("\nmultiplications to move a point with a motor");
-    println!("all terms written out         {:4}", 2 * expanded);
+    let mut number = || Counted(random.between(-1.0, 1.0));
+    let motor: [Counted; 8] = std::array::from_fn(|_| number());
+    let [x, y, z]: [Counted; 3] = std::array::from_fn(|_| number());
+    let (rows, matrix) = count(|| generated::point_matrix(&motor));
+    // The last row belongs to the weight, which does not change.
+    let [rows @ .., _] = rows;
+    let (_, point) = count(|| rows.map(|[a, b, c, d]| a * x + b * y + c * z + d));
+    println!("\nmultiplications to move a point of weight 1 with a motor");
+    println!("all terms written out         {expanded:4}");
     println!("the matrix                    {:4}", matrix.multiplications);
-    println!("each point after that         {:4}", 9);
+    println!("each point after that         {:4}", point.multiplications);
     // ANCHOR_END: costs
 
     if timing::wanted() {
@@ -111,6 +122,12 @@ fn times() {
         timing::measure(1000, || {
             let motor = black_box(motor);
             finish(points.iter().map(|&p| motor.apply(p)));
+        }),
+    );
+    show(
+        "move a point, typed, a motor for each",
+        timing::measure(1000, || {
+            finish(motors.iter().zip(&points).map(|(&m, &p)| m.apply(p)));
         }),
     );
     show(

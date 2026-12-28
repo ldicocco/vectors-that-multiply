@@ -29,7 +29,8 @@ impl Scene {
                  radius,
              }| {
                 let ball = |t: f64| self.housing.distance(a + (b - a) * t).0;
-                // Between two balls, the distance can be smaller by half of their spacing.
+                // Between two balls, the distance can be smaller by half of their
+                // spacing.
                 let steps = 16;
                 let nearest = (0..=steps)
                     .map(|k| ball(f64::from(k) / f64::from(steps)))
@@ -59,8 +60,8 @@ impl Path {
 }
 
 // ANCHOR: check
-/// Follows a path without missing anything. Returns the number of positions and the narrowest
-/// gap among them, or the time at which the arm touches something.
+/// Follows a path without missing anything. Returns the number of positions and the
+/// narrowest gap among them, or the time at which the arm touches something.
 fn check(scene: &Scene, path: Path) -> Result<(u32, f64), f64> {
     // How far can a point of the arm be from the axis of each joint, in meters?
     let reach = [1.4, 1.3, 0.7, 0.2, 0.2, 0.0];
@@ -130,7 +131,9 @@ fn main() -> Result<(), &'static str> {
         match check(&scene, path) {
             Ok((steps, gap)) => {
                 let gap = gap * 1000.0;
-                println!("{name} path: free, {steps} positions, at least {gap:.0} mm");
+                println!(
+                    "{name} path: free, {steps} positions, smallest gap {gap:.0} mm"
+                );
             }
             Err(time) => println!("{name} path: contact at {time:.3}"),
         }

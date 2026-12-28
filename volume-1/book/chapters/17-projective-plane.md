@@ -228,7 +228,8 @@ and negative on its right, as with the areas in Chapter 3. You can check the fir
 the formula: $(-4 \cdot 0 + 3 \cdot 5 + 4)/5 = 3.8$.
 
 The program also prints the *foot*, the point of the line nearest to the given one. The
-formula is the projection of Chapter 14, unchanged:
+formula is the projection of Chapter 14 with the roles exchanged. A point has a higher grade
+than a line, so here the line is contracted into the point:
 
 ```rust
 /// Methods for the projective algebras, of the plane and of space.
@@ -419,7 +420,8 @@ clockwise from north. Each measurement gives a line of sight, and the chimney is
 cross. A line of sight is the join of the station with a point at infinity:
 
 ```rust
-/// The line of sight from a station. The bearing counts clockwise from north, in degrees.
+/// The line of sight from a station. The bearing counts clockwise from north, in
+/// degrees.
 fn sight(station: [f64; 2], bearing: f64) -> M {
     let (east, north) = bearing.to_radians().sin_cos();
     M::point(station).vee(M::direction([east, north]))
@@ -452,9 +454,9 @@ B and C: (512.17, 317.95), sine of the angle 0.61
 C and A: (512.19, 317.82), sine of the angle 0.93
 ```
 
-The three crossings agree to within ten centimeters. Their norms are the sines of the angles
-between the lines. The lines from B and C cross at the smallest angle, and this crossing is
-the least reliable one. How large is the triangle?
+The three crossings agree to within fifteen centimeters. Their norms are the sines of the
+angles between the lines. The lines from B and C cross at the smallest angle, and this
+crossing is the least reliable one. How large is the triangle?
 
 ```rust
 let [ab, bc, ca] = corners.map(|corner| corner.position().map(M::point));
@@ -482,8 +484,8 @@ a parallelogram, twice that of the triangle. The sum of the three corners, each 
 weight 1, is their center of mass, a reasonable estimate for the chimney. A better one would
 trust sharp crossings more than flat ones, and that is a matter of statistics. The bearings
 are rounded to 0.01°, which is about 10 cm at a distance of 600 m, so the triangle has the
-size we should expect. If it were a hundred times larger, somebody has read a number wrong.
-With two stations, nobody would notice.
+size we should expect. If it were a hundred times larger, somebody would have read a number
+wrong. With two stations, nobody would notice.
 
 **Computer science.** Chapter 3 tested with signs of areas whether two segments cross. It
 did not say *where*, because that needs a division, and divisions leave the whole numbers.

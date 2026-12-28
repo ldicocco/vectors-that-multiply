@@ -19,6 +19,18 @@ impl Approx for f64 {
 }
 // ANCHOR_END: approx
 
+/// The largest of several deviations.
+///
+/// `f64::max` ignores `NaN`. Here it must win, or a wrong result would count as close.
+pub(crate) fn largest(deviations: impl IntoIterator<Item = f64>) -> f64 {
+    deviations.into_iter().fold(
+        0.0,
+        |max: f64, x| {
+            if max.is_nan() || x <= max { max } else { x }
+        },
+    )
+}
+
 impl<T: Approx> Approx for Option<T> {
     fn deviation(&self, other: &Self) -> f64 {
         match (self, other) {
@@ -42,3 +54,28 @@ macro_rules! assert_close {
     }};
 }
 // ANCHOR_END: assert_close
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::plane::{Even2, Vector2};
+    use crate::rigid::Motor;
+    use crate::space::{Rotor3, Vector3};
+    use crate::{Multivector, algebra::G3};
+
+    #[test]
+    fn nothing_is_close_to_what_is_not_a_number() {
+        assert_eq!(largest([1.0, 3.0, 2.0]), 3.0);
+        assert!(largest([1.0, f64::NAN, 2.0]).is_nan());
+        assert!(!f64::NAN.is_close(&f64::NAN));
+        for broken in [Vector2::new(f64::NAN, 1.0), Vector2::new(1.0, f64::NAN)] {
+            assert!(!broken.is_close(&broken));
+        }
+        let broken = Even2::new(1.0, f64::NAN);
+        assert!(!broken.is_close(&broken));
+        let broken = Multivector::<G3>::basis(1) * f64::NAN;
+        assert!(!broken.is_close(&broken));
+        let broken = Motor::from_parts(Rotor3::IDENTITY, Vector3::E1 * f64::NAN);
+        assert!(!broken.is_close(&broken));
+    }
+}

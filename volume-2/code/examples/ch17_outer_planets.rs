@@ -86,21 +86,32 @@ fn half_axis(state: State, planet: usize) -> f64 {
 }
 
 // ANCHOR: methods
-/// The same number of forces per year for each method.
-fn two_thousand_days(method: &str, state: State) -> State {
-    let leapfrog = |state: State, dt| state.leapfrog(dt, attraction);
-    let rate = |state: State| Motion {
+fn leapfrog(state: State, dt: f64) -> State {
+    state.leapfrog(dt, attraction)
+}
+
+fn rate(state: State) -> State {
+    Motion {
         position: state.velocity,
         velocity: attraction(state.position),
-    };
-    match method {
-        "leapfrog" => (0..96).fold(state, |s, _| leapfrog(s, 2_000.0 / 96.0)),
-        "fourth order" => {
-            (0..32).fold(state, |s, _| fourth_order_step(s, 2_000.0 / 32.0, leapfrog))
-        }
-        _ => (0..24).fold(state, |s, _| rk4_step(s, 2_000.0 / 24.0, rate)),
     }
 }
+
+/// A method with its name, and a function that calculates the next 2000 days.
+type Method = (&'static str, fn(State) -> State);
+
+/// Each needs 96 forces for this, if the last one of a leapfrog step is used again.
+const METHODS: [Method; 3] = [
+    ("leapfrog", |state| {
+        (0..96).fold(state, |s, _| leapfrog(s, 2_000.0 / 96.0))
+    }),
+    ("fourth order", |state| {
+        (0..32).fold(state, |s, _| fourth_order_step(s, 2_000.0 / 32.0, leapfrog))
+    }),
+    ("Runge-Kutta 4", |state| {
+        (0..24).fold(state, |s, _| rk4_step(s, 2_000.0 / 24.0, rate))
+    }),
+];
 // ANCHOR_END: methods
 
 fn main() {
@@ -119,12 +130,12 @@ fn main() {
     let years = [100, 1_000, 10_000, 100_000];
     println!("\nlargest relative error of the energy within a number of years");
     println!("method           100    1000   10000   100000    half axis of Jupiter");
-    for method in ["leapfrog", "fourth order", "Runge-Kutta 4"] {
+    for (method, two_thousand_days) in METHODS {
         let (mut state, mut largest, mut done) = (start, 0.0_f64, 0);
         let errors = years.map(|years| {
             let blocks = years * 365 / 2_000;
             for _ in done..blocks {
-                state = two_thousand_days(method, state);
+                state = two_thousand_days(state);
                 largest = largest.max((energy(state) / energy(start) - 1.0).abs());
             }
             done = blocks;

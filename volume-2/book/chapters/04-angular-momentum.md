@@ -43,9 +43,9 @@ every origin.
 The picture shows what the outer product does by itself. Only the part of the force *across*
 the arm contributes. Pushing the door toward its hinge gives a flat parallelogram and no
 torque. The orientation says in which sense the door turns: push from the other side, and
-the sign changes. And if the origin moves along the line of the force, the area remains the
-same, because that is a shear. A force can be shifted along its line without any effect on
-the torque. Chapter 8 makes a new kind of object out of this fact.
+the sign changes. And if the point where the force acts moves along the line of the force,
+the area remains the same, because that is a shear. A force can be shifted along its line
+without any effect on the torque. Chapter 8 makes a new kind of object out of this fact.
 
 ### Kepler's second law
 
@@ -292,19 +292,21 @@ and the skater turns faster. There is almost no torque from the ice, so $L$ is c
 $\mathcal{I}$ is the moment of inertia, then $L = \mathcal{I}\thinspace \Omega$, and a smaller
 $\mathcal{I}$ needs a larger $\Omega$.
 
-The kinetic energy is $\frac12\thinspace \Omega \cdot L$. The rate grows and $L$ does not, so the
-energy *grows*. Where does it come from? In the turning frame of the skater, the centrifugal
-force of Chapter 2 pulls the hands outward, and the arms have to do work against it. The
-example takes a body with two heavy hands, pulls them in by small steps and adds up this
-work:
+The kinetic energy is $\frac12\thinspace \Omega \cdot L$. Here the dot between two bivectors is the
+sum of the products of their components, $\Omega\cdot L = -\langle\Omega L\rangle$. The
+minus sign makes the square of a plane positive. In the library, it is the method `inner`.
+The rate grows and $L$ does not, so the energy *grows*. Where does it come from? In the
+turning frame of the skater, the centrifugal force of Chapter 2 pulls the hands outward, and
+the arms have to do work against it. The example takes a body with two heavy hands, pulls
+them in by small steps and adds up this work:
 
 ```rust
 /// A body that does not change, and two hands of 4 kg each (arms included).
 const TRUNK: f64 = 1.2;
 const HANDS: f64 = 8.0;
 
-/// The rate of turning, when the angular momentum is `momentum` and the hands are at the
-/// distance `reach` from the axis.
+/// The rate of turning, when the angular momentum is `momentum` and the hands are at
+/// the distance `reach` from the axis.
 fn rate(momentum: Bivector3, reach: f64) -> Bivector3 {
     momentum / (TRUNK + HANDS * reach * reach)
 }
@@ -425,9 +427,9 @@ changing without any torque.
    *Hint:* turn the upper body with the arms pulled in, and then back with the arms
    stretched out.
 
-6. A satellite of 100 kg with a moment of inertia of 20 kg m² spins at one turn per second.
-   To stop it, two masses of 1 kg on long cables are let go from its rim. How long must the
-   cables be if the satellite is to stand still at the end, with the masses still attached
-   and moving across the cables?
-   *Hint:* energy and angular momentum have to be in the masses alone. Eliminate their
-   speed.
+6. A satellite with a radius of 0.5 m and a moment of inertia of 20 kg m² (without the two
+   masses) spins at one turn per second. To stop it, two masses of 1 kg on long cables are
+   let go from its rim. How long must the cables be if the satellite is to stand still at
+   the end, with the masses still attached and moving across the cables? *Hint:* energy and
+   angular momentum have to be in the masses alone. Eliminate their speed. At the end, the
+   cables touch the rim along a tangent.

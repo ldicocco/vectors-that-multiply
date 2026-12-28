@@ -10,7 +10,8 @@ use volume_4::net::{
 };
 
 // ANCHOR: truth
-/// The force on a ball in the wind: some drag, and a push to the side if the ball turns.
+/// The force on a ball in the wind: some drag, and a push to the side if the ball
+/// turns.
 fn force(wind: Vector3, spin: Bivector3) -> Vector3 {
     let (speed, rate) = (wind.length(), spin.area());
     let drag = (0.4 + 0.2 * rate / (speed + rate)) * speed;

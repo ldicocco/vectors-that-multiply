@@ -214,9 +214,10 @@ $$
 k^2 = \omega^2 - \left(\frac{\pi}{a}\right)^2
 $$
 
-If this is negative, $k$ is not the number of waves per meter anymore but the rate at which
-the field dies out. The simulation and the formula agree within a few percent. The rest is
-due to the 16 points across the channel and the finite time.
+If this is positive, the length of the wave is $2\pi/k$. If it is negative, there is no
+wave, and the field dies out at the rate $\sqrt{-k^2}$ per meter. The simulation and the
+formula agree within a few percent. The rest is due to the 16 points across the channel and
+the finite time.
 
 You have a proof of this in your kitchen. The waves in a microwave oven have a length of 12
 cm. The holes in the metal sheet of the door are 1 or 2 mm wide. For light, with its
@@ -226,9 +227,10 @@ soup. For the microwaves they are closed.
 ## At work: two slits
 
 **Physics.** Chapter 6 owes you an experiment. A flat wave hits a metal wall with two narrow
-slits, two wavelengths apart. We measure the brightness behind the wall, at a distance of
-100 points from the middle, in several directions. First only one slit is open, then only
-the other, then both:
+slits, two wavelengths apart. (Each slit is narrower than half a wavelength. But the wall is
+only one point thick, and in so short a channel the field has no room to die out.) We
+measure the brightness behind the wall, at a distance of 100 points from the middle, in
+several directions. First only one slit is open, then only the other, then both:
 
 ```text
 {{#include ../../code/output/ch07_slits.txt}}
@@ -244,7 +246,7 @@ points down, and the sum is zero. At $30°$, the difference is a whole wavelengt
 bright again. In between, the brightness is not the sum of the two single ones, because the
 fields are added, and the brightness is the square of the sum.
 
-Remember this experiment. In Part IV, electrons will take the place of light.
+Remember this experiment. In Chapter 19, electrons will take the place of light.
 
 ## What a computer does here
 
@@ -299,7 +301,7 @@ Straight ahead it is four times as bright instead of twice.
   between the points.
 - Metal means no electric field, glass means a slower answer, and an open end needs a layer
   that absorbs gently.
-- A channel that is narrower than half a wavelength lets nothing through.
+- A long channel that is narrower than half a wavelength lets nothing through.
 - Fields are added, and brightness is the square of the sum. So light plus light can be
   darkness.
 

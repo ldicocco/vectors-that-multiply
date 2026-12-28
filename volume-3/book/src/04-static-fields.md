@@ -300,8 +300,9 @@ radius of the rings is 1:
 
 At the distance 1, the field a quarter of a radius away from the center deviates by less
 than half a percent, along the axis and beside it. For all other distances in the table, it
-is several times worse. To find the best distance, the program looks for the point where the
-hill in the middle becomes a valley, by halving an interval thirty times:
+is several times worse. (Half a radius up, the distance 1.2 does better. The distance 1 is
+the best one *near* the center.) To find the best distance, the program looks for the point
+where the hill in the middle becomes a valley, by halving an interval thirty times:
 
 ```rust
 {{#include ../../code/examples/ch04_coil.rs:bend}}
@@ -357,7 +358,7 @@ comes back to it.
 - $F = -\nabla P$ with $P = \phi - \mathbf{A}$. A gradient can be added to $\mathbf{A}$
   without changing the field.
 - Magnetic field lines do not end. That does not mean that they are closed.
-- Two rings at the distance of one radius give the most uniform field.
+- Two rings at the distance of one radius give the most uniform field near the center.
 
 ## Exercises
 

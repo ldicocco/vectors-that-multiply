@@ -73,7 +73,7 @@ The size of the area follows from Pythagoras, applied to the shadows: here it is
 $\sqrt{36 + 9 + 1} = \sqrt{46}$. Two bivectors add by adding their shadows. In space the sum of
 two areas is always the area of some single parallelogram, because two planes through the
 origin always share a line, and that line can be the common side. In four dimensions this
-fails, as Volume 3 will show.
+fails, as Chapter 14 will show.
 
 ## The unit volume, and duality
 

@@ -515,7 +515,8 @@ impl Rotor3 {
     /// The shortest rotation that turns the direction of `from` into that of `to`.
     ///
     /// `None` if a vector is zero, or if they are opposite: then every plane through
-    /// them gives a different shortest rotation.
+    /// them gives a different shortest rotation. If they are nearly opposite, the plane
+    /// is uncertain: an angle `δ` from the half turn, by about `1e-16 / δ`.
     pub fn between(from: Vector3, to: Vector3) -> Option<Self> {
         let (a, b) = (from.normalized()?, to.normalized()?);
         Self::normalize(Even3::ONE + b * a)
@@ -735,5 +736,16 @@ mod tests {
         let (ra, rb) = (a.reflect(n).unwrap(), b.reflect(n).unwrap());
         assert_close!(ra.wedge(rb), a.wedge(b).reflect(n).unwrap());
         assert_close!(ra.cross(rb), -a.cross(b).reflect(n).unwrap());
+    }
+
+    #[test]
+    fn tiny_turns_keep_their_digits() {
+        let turn = Bivector3::E12 * 1e-9;
+        let found = Rotor3::exp(turn).log();
+        assert!((found - turn).area() < 1e-9 * turn.area());
+        assert_close!(Rotor3::exp(turn).rotate(Vector3::E1).y * 1e9, 1.0);
+        // More than half a turn is less than half a turn the other way.
+        let long = Rotor3::exp(Bivector3::E12 * 4.0).log();
+        assert_close!(long, Bivector3::E12 * (4.0 - 2.0 * PI));
     }
 }

@@ -123,7 +123,8 @@ pub fn torque() -> Canvas {
 
 pub fn eccentricity() -> Canvas {
     let mut c = Canvas::new(v(-4.2, -2.6), v(6.4, 5.0), 62.0);
-    // An ellipse with half axis 2.4 and eccentricity 0.6 around the focus at the origin.
+    // An ellipse with half axis 2.4 and eccentricity 0.6 around the focus at the
+    // origin.
     let (a, e) = (2.4, 0.6);
     let at = |angle: f64| {
         let r = a * (1.0 - e * e) / (1.0 + e * angle.cos());

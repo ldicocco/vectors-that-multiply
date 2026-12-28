@@ -15,8 +15,8 @@ fn carry(way: &[Vector3]) -> Option<Rotor3> {
 }
 // ANCHOR_END: carry
 
-/// The angle by which a loop turns a vector that lies in the surface. Seen from outside, a
-/// turn to the left is positive.
+/// The angle by which a loop turns a vector that lies in the surface. Seen from
+/// outside, a turn to the left is positive.
 fn turn(way: &[Vector3]) -> Option<f64> {
     let normal = *way.first()?;
     let arrow = normal.cross(Vector3::new(0.3, 0.5, -0.8)).normalized()?;

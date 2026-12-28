@@ -492,7 +492,7 @@ and only a real satellite could check the assumptions behind it.
 - Angles fail at their poles. Runge–Kutta methods drift in proportion to the time,
   splittings do not.
 - Counted in torques, the splitting wins. Counted in time, the standard method wins for the
-  first ten thousand orbits. Always ask what was counted.
+  quiet release over ten thousand orbits. Always ask what was counted.
 
 ## Exercises
 

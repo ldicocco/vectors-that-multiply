@@ -41,8 +41,8 @@ fields we do the same, and here is the complete method:
 impl<const D: usize> GridField<f64, D> {
     /// Moves the part of one grade on by the time `dt`, with `∂F/∂t = -∇F`.
     ///
-    /// The other grades stay as they are. Take turns with two neighboring grades, and each
-    /// one always sees the newest values of the other.
+    /// The other grades stay as they are. Take turns with two neighboring grades, and
+    /// each one always sees the newest values of the other.
     pub fn leap(&mut self, grade: u32, dt: f64) {
         let change = self.nabla().grade(grade);
         self.add_scaled(&change, -dt);
@@ -280,8 +280,8 @@ in the table is a multiple of the one whose half wavelength is equal to the widt
 ```rust
 /// The electric field in the channel, driven with one frequency for a long time.
 ///
-/// The frequency is given as a multiple of the one whose half wave fits into the channel.
-/// The result is two snapshots, about a quarter of a period apart.
+/// The frequency is given as a multiple of the one whose half wave fits into the
+/// channel. The result is two snapshots, about a quarter of a period apart.
 fn run(frequency: f64) -> Snapshots {
     let width = SIZE[1] as f64;
     let rate = frequency * PI / width;
@@ -299,7 +299,7 @@ fn run(frequency: f64) -> Snapshots {
             field.leap(1, DT);
             field.leap(0, DT);
             // Switched on smoothly, so that only one frequency is left in the end.
-            let strength = (PI / 2.0 * (time / 1000.0).min(1.0)).sin().powi(2);
+            let strength = (PI / 2.0 * (time / 4000.0).min(1.0)).sin().powi(2);
             field.add_scaled(&antenna, strength * (rate * time).sin() * DT);
             field = field.times(&walls);
         }
@@ -307,8 +307,8 @@ fn run(frequency: f64) -> Snapshots {
     };
     let quarter = (PI / 2.0 / rate / DT).round() as u32;
     Snapshots {
-        first: run_until(0..3000),
-        second: run_until(3000..3000 + quarter),
+        first: run_until(0..9000),
+        second: run_until(9000..9000 + quarter),
         turn: rate * f64::from(quarter) * DT,
     }
 }
@@ -317,9 +317,9 @@ fn run(frequency: f64) -> Snapshots {
 ```text
 frequency   after 30 points   60 points   what the formula says
    0.50             0.006       0.000   0.006   0.000
-   0.80             0.031       0.002   0.029   0.001
-   0.95             0.165       0.022   0.159   0.025
-   1.10             0.984       0.982   a wave of the length 70
+   0.80             0.030       0.001   0.029   0.001
+   0.95             0.162       0.026   0.159   0.025
+   1.10             0.981       0.984   a wave of the length 70
    1.30             1.001       1.000   a wave of the length 39
    2.00             1.000       1.000   a wave of the length 18
 ```
@@ -339,9 +339,10 @@ $$
 k^2 = \omega^2 - \left(\frac{\pi}{a}\right)^2
 $$
 
-If this is negative, $k$ is not the number of waves per meter anymore but the rate at which
-the field dies out. The simulation and the formula agree within a few percent. The rest is
-due to the 16 points across the channel and the finite time.
+If this is positive, the length of the wave is $2\pi/k$. If it is negative, there is no
+wave, and the field dies out at the rate $\sqrt{-k^2}$ per meter. The simulation and the
+formula agree within a few percent. The rest is due to the 16 points across the channel and
+the finite time.
 
 You have a proof of this in your kitchen. The waves in a microwave oven have a length of 12
 cm. The holes in the metal sheet of the door are 1 or 2 mm wide. For light, with its
@@ -351,19 +352,20 @@ soup. For the microwaves they are closed.
 ## At work: two slits
 
 **Physics.** Chapter 6 owes you an experiment. A flat wave hits a metal wall with two narrow
-slits, two wavelengths apart. We measure the brightness behind the wall, at a distance of
-100 points from the middle, in several directions. First only one slit is open, then only
-the other, then both:
+slits, two wavelengths apart. (Each slit is narrower than half a wavelength. But the wall is
+only one point thick, and in so short a channel the field has no room to die out.) We
+measure the brightness behind the wall, at a distance of 100 points from the middle, in
+several directions. First only one slit is open, then only the other, then both:
 
 ```text
 direction   one slit   the other   both together
-       0°       1.00        1.00            4.02
-       7°       0.95        1.04            2.17
-    14.5°       0.82        0.98            0.01
-      22°       0.76        1.00            1.76
-      30°       0.52        0.79            2.81
-      40°       0.41        0.70            0.67
-    48.6°       0.29        0.53            0.10
+       0°       1.00        1.00            4.04
+       7°       0.95        1.04            2.18
+    14.5°       0.82        0.98            0.02
+      22°       0.76        0.99            1.53
+      30°       0.52        0.78            2.81
+      40°       0.41        0.68            0.97
+    48.6°       0.29        0.52            0.04
 ```
 
 ![A wave comes from the left and passes through two slits. Behind them, there are three beams. In the dashed directions it is dark.](../images/ch07-slits.svg)
@@ -376,7 +378,7 @@ points down, and the sum is zero. At $30°$, the difference is a whole wavelengt
 bright again. In between, the brightness is not the sum of the two single ones, because the
 fields are added, and the brightness is the square of the sum.
 
-Remember this experiment. In Part IV, electrons will take the place of light.
+Remember this experiment. In Chapter 19, electrons will take the place of light.
 
 ## What a computer does here
 
@@ -431,7 +433,7 @@ Straight ahead it is four times as bright instead of twice.
   between the points.
 - Metal means no electric field, glass means a slower answer, and an open end needs a layer
   that absorbs gently.
-- A channel that is narrower than half a wavelength lets nothing through.
+- A long channel that is narrower than half a wavelength lets nothing through.
 - Fields are added, and brightness is the square of the sum. So light plus light can be
   darkness.
 

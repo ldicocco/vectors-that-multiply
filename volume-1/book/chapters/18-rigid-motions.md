@@ -257,8 +257,8 @@ impl From<Screw> for Versor<Pga3> {
 impl Screw {
     /// The theorem of Chasles: the screw that does the same as a motion.
     ///
-    /// `None` if the motion does not turn, because then it has no particular axis, or if
-    /// it contains a mirror.
+    /// `None` if the motion does not turn, because then it has no particular axis, or
+    /// if it contains a mirror.
     pub fn of(motion: Versor<Pga3>) -> Option<Self> {
         let turn = motion.log()?;
         let angle = turn.norm();
@@ -560,7 +560,8 @@ once when a million points are waiting.
 
 ```rust
 impl Versor<Pga3> {
-    /// The motion as three rows of a matrix: the turned basis vectors and the new origin.
+    /// The motion as three rows of a matrix: the turned basis vectors and the new
+    /// origin.
     pub fn to_matrix(self) -> [[f64; 4]; 3] {
         type M = Multivector<Pga3>;
         let columns = [
@@ -575,7 +576,8 @@ impl Versor<Pga3> {
         [1, 2, 3].map(|row| columns.map(|c| c[Blade::vector(row)] / weight))
     }
 
-    /// The versor that does the same as a matrix, or `None` if it is not a rigid motion.
+    /// The versor that does the same as a matrix, or `None` if it is not a rigid
+    /// motion.
     ///
     /// A matrix that contains a mirror gives an odd versor.
     pub fn from_matrix(rows: [[f64; 4]; 3]) -> Option<Self> {

@@ -157,7 +157,8 @@ fn action(u: &Motion) -> f64 {
 The motion is that of a string that is plucked at three tenths of its length:
 
 ```rust
-/// The motion of a plucked string. `speed` is the speed of the waves, which should be 1.
+/// The motion of a plucked string. `speed` is the speed of the waves, which should be
+/// 1.
 fn plucked(speed: f64) -> Motion {
     let place = |k: usize| k as f64 * DX;
     let start: Vec<f64> = (0..=SPRINGS)

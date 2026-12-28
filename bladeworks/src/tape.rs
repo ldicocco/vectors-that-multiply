@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::fmt;
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub};
+use std::ptr;
 
 use crate::scalar::{Real, Scalar};
 
@@ -27,7 +28,8 @@ pub struct Tape {
     steps: RefCell<Vec<Step>>,
 }
 
-/// From which earlier results a number was calculated, and how fast it changes with them.
+/// From which earlier results a number was calculated, and how fast it changes with
+/// them.
 type Step = [Option<(usize, f64)>; 2];
 
 /// A number that knows its place on a tape. Constants have none.
@@ -70,12 +72,23 @@ impl<'t> Tracked<'t> {
         Self { value, place: None }
     }
 
+    /// The place on the tape, without the tape.
+    fn index(self) -> Option<usize> {
+        self.place.map(|(_, index)| index)
+    }
+
     /// The result of a calculation with `self` and `other`, and its slopes for both.
+    ///
+    /// # Panics
+    ///
+    /// If the two belong to different tapes.
     fn with(self, other: Self, value: f64, [a, b]: [f64; 2]) -> Self {
         let Some((tape, _)) = self.place.or(other.place) else {
             return Self::constant(value);
         };
-        let parent = |x: Self, slope| x.place.map(|(_, place)| (place, slope));
+        let is_shared = other.place.is_none_or(|(second, _)| ptr::eq(tape, second));
+        assert!(is_shared, "both numbers need the same tape");
+        let parent = |x: Self, slope| x.index().map(|place| (place, slope));
         tape.record(value, [parent(self, a), parent(other, b)])
     }
 
@@ -92,10 +105,7 @@ impl Mul for Tracked<'_> {
 
     fn mul(self, rhs: Self) -> Self {
         // Zeros are frequent in multivectors, and they have nothing to tell.
-        if [self, rhs]
-            .iter()
-            .any(|x| x.place.is_none() && x.value == 0.0)
-        {
+        if [self, rhs].contains(&Self::ZERO) {
             return Self::ZERO;
         }
         self.with(rhs, self.value * rhs.value, [rhs.value, self.value])
@@ -109,8 +119,8 @@ impl Mul for Tracked<'_> {
 pub struct Slopes(Vec<f64>);
 
 impl Tracked<'_> {
-    /// Walks back over the tape, and hands the slope of every result on to those from which
-    /// it was calculated.
+    /// Walks back over the tape, and hands the slope of every result on to those from
+    /// which it was calculated.
     pub fn slopes(self) -> Slopes {
         let Some((tape, end)) = self.place else {
             return Slopes(Vec::new());
@@ -130,8 +140,8 @@ impl Tracked<'_> {
 impl Slopes {
     /// The slope for one of the variables.
     pub fn of(&self, variable: Tracked) -> f64 {
-        let place = variable.place.map(|(_, place)| place);
-        place.and_then(|i| self.0.get(i)).copied().unwrap_or(0.0)
+        let slope = variable.index().and_then(|i| self.0.get(i));
+        slope.copied().unwrap_or(0.0)
     }
 }
 // ANCHOR_END: slopes
@@ -142,15 +152,21 @@ impl From<f64> for Tracked<'_> {
     }
 }
 
+/// Equal numbers have the same value *and* the same place on the tape.
+///
+/// A variable that happens to be 0 is not the constant 0. Products of multivectors
+/// leave out everything that is equal to zero, and its slope would be lost.
 impl PartialEq for Tracked<'_> {
     fn eq(&self, other: &Self) -> bool {
-        self.value == other.value
+        self.value == other.value && self.index() == other.index()
     }
 }
 
+/// Compares the values. If they agree but the places do not, there is no order.
 impl PartialOrd for Tracked<'_> {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.value.partial_cmp(&other.value)
+        let order = self.value.partial_cmp(&other.value)?;
+        (order.is_ne() || self == other).then_some(order)
     }
 }
 
@@ -165,10 +181,12 @@ impl Add for Tracked<'_> {
 
     fn add(self, rhs: Self) -> Self {
         // Adding the constant zero changes nothing.
-        match (self.place, rhs.place) {
-            (None, _) if self.value == 0.0 => rhs,
-            (_, None) if rhs.value == 0.0 => self,
-            _ => self.with(rhs, self.value + rhs.value, [1.0, 1.0]),
+        if self == Self::ZERO {
+            rhs
+        } else if rhs == Self::ZERO {
+            self
+        } else {
+            self.with(rhs, self.value + rhs.value, [1.0, 1.0])
         }
     }
 }
@@ -279,5 +297,25 @@ mod tests {
         assert_eq!(tape.len(), 1);
         // The same variable twice.
         assert_eq!((x * x).slopes().of(x), 4.0);
+        assert_eq!((x - Tracked::from(3.0)).value, -1.0);
+    }
+
+    #[test]
+    fn a_variable_that_is_zero_keeps_its_slope() {
+        let tape = Tape::default();
+        let [x, y] = [0.0, 3.0].map(|value| tape.variable(value));
+        let [a, b] = [x, y].map(|z| Multivector::<G3, _>::basis(0) * z);
+        let product = (a * b).scalar();
+        assert_eq!((product.value, product.slopes().of(x)), (0.0, 3.0));
+        // Without any size there is still no inverse.
+        assert!(a.inverse().is_none());
+    }
+
+    #[test]
+    #[should_panic(expected = "the same tape")]
+    fn two_tapes_do_not_mix() {
+        let tapes = [Tape::default(), Tape::default()];
+        let [x, y] = [&tapes[0], &tapes[1]].map(|tape| tape.variable(1.0));
+        let _ = x + y;
     }
 }

@@ -41,8 +41,8 @@ halves $q + pI$, it is short enough to print:
 
 ```rust
 impl Motor {
-    /// The motion `e^(-Θ/2)`: for a unit line `L`, the exponent `(θ - s I) L` turns by the
-    /// angle `θ` and slides by `s`.
+    /// The motion `e^(-Θ/2)`: for a unit line `L`, the exponent `(θ - s I) L` turns by
+    /// the angle `θ` and slides by `s`.
     pub fn exp(screw: Line) -> Self {
         let (a, b) = (screw.direction, screw.moment);
         let angle = a.length();
@@ -82,7 +82,8 @@ impl Motor {
 }
 
 impl Motor {
-    /// A mean of several motions with weights: their sum, scaled back to a motion.
+    /// A mean of several motions, with weights that add up to 1: their sum, scaled back
+    /// to a motion.
     ///
     /// `None` if nothing is left of the sum. Good for motions that are close together.
     pub fn blend(motions: impl IntoIterator<Item = (f64, Self)>) -> Option<Self> {
@@ -115,7 +116,8 @@ impl Factors {
     fn of(angle: f64) -> Self {
         let (sin, cos) = (angle / 2.0).sin_cos();
         if angle < 1e-4 {
-            // The first terms of the power series. The next ones are below 10⁻⁹ of them.
+            // The first terms of the power series. The next ones are below 10⁻⁹ of
+            // them.
             return Self {
                 cos,
                 sine: 0.5 - angle * angle / 48.0,
@@ -148,8 +150,8 @@ depends on the last digit.
 The program `ch08_screw_path` takes two reports of a measuring arm:
 
 ```rust
-// The frame of the arm's flange in two reports, in millimeters. The probe is mounted on
-// it, and its tip is 150 mm away.
+// The frame of the arm's flange in two reports, in millimeters. The probe is
+// mounted on it, and its tip is 150 mm away.
 let turn = |plane, degrees: f64| Rotor3::exp(plane * f64::to_radians(degrees));
 let start = Motor::from_parts(Rotor3::IDENTITY, Vector3::new(400.0, 0.0, 300.0));
 let end = Motor::from_parts(
@@ -168,12 +170,12 @@ axis:  0.144 e1 + 0.172 e2 + 0.975 e3
 ```
 
 Is this what the probe has done? We do not know. Two reports do not tell what happened in
-between. If the probe scanned a flat table, its *tip* moved on a straight line. This is a
+between. If the probe followed a straight edge, its *tip* moved on a straight line. This is a
 different motion with the same ends:
 
 ```rust
-/// The motion in which one point of the body moves on a straight line, while the body turns
-/// at a constant rate. The point is given in the frame of the body.
+/// The motion in which one point of the body moves on a straight line, while the body
+/// turns at a constant rate. The point is given in the frame of the body.
 pub fn straight([from, to]: [Motor; 2], point: Vector3, t: f64) -> Motor {
     let turn = from.rotor().interpolate(to.rotor(), t);
     let place = from.place(point) * (1.0 - t) + to.place(point) * t;
@@ -199,8 +201,8 @@ Which one is better? The straight path depends on the *point* that moves straigh
 somebody else describes the same body by another point, they get another motion:
 
 ```rust
-// Two programs move the same body on "the straight way". One of them knows the flange,
-// the other one the tip.
+// Two programs move the same body on "the straight way". One of them knows the
+// flange, the other one the tip.
 let halfway = |point: Vector3| straight([start, end], point, 0.5).place(tip);
 let apart = halfway(Vector3::default()) - halfway(tip);
 println!(
@@ -268,7 +270,8 @@ back to a motion:
 
 ```rust
 impl Motor {
-    /// A mean of several motions with weights: their sum, scaled back to a motion.
+    /// A mean of several motions, with weights that add up to 1: their sum, scaled back
+    /// to a motion.
     ///
     /// `None` if nothing is left of the sum. Good for motions that are close together.
     pub fn blend(motions: impl IntoIterator<Item = (f64, Self)>) -> Option<Self> {
@@ -336,8 +339,8 @@ The construction uses straight lines, and nothing else. So replace "walk along t
 "walk along the screw":
 
 ```rust
-/// A curve that starts at the first pose, ends at the last one, and is drawn toward those
-/// between them: de Casteljau's construction.
+/// A curve that starts at the first pose, ends at the last one, and is drawn toward
+/// those between them: de Casteljau's construction.
 pub fn bezier<const N: usize>(mut poses: [Motor; N], t: f64) -> Option<Motor> {
     for last in (1..N).rev() {
         for i in 0..last {
@@ -349,14 +352,15 @@ pub fn bezier<const N: usize>(mut poses: [Motor; N], t: f64) -> Option<Motor> {
 
 /// A smooth motion through all poses. Pose `i` is reached at the time `i`.
 ///
-/// `None` for times outside of the track.
+/// `None` for times outside of the track, and if there are fewer than two poses.
 pub fn through(poses: &[Motor], time: f64) -> Option<Motor> {
     let last = poses.len().checked_sub(1)?;
     let start = (time.max(0.0).floor() as usize).min(last.checked_sub(1)?);
     if !(0.0..=last as f64).contains(&time) {
         return None;
     }
-    // The velocity in a pose: half of the screw from its neighbor before to the one after.
+    // The velocity in a pose: half of the screw from its neighbor before to the one
+    // after.
     let velocity = |i: usize| {
         let (before, after) = (i.saturating_sub(1), (i + 1).min(last));
         let step = (poses[after] * poses[before].inverse()).log();
@@ -403,10 +407,11 @@ pub struct Moving {
     pub velocity: Line,
 }
 
-/// A motion near all poses, whose velocity and acceleration have no jumps. The unit of time
-/// is the step between two poses.
+/// A motion near all poses, whose velocity and acceleration have no jumps. The unit of
+/// time is the step between two poses.
 ///
-/// `None` for times before the second or after the last but one of the poses.
+/// `None` for times before the second or after the last but one of the poses, and if
+/// there are fewer than four.
 pub fn spline(poses: &[Motor], time: f64) -> Option<Moving> {
     let last = poses.len().checked_sub(3)?;
     if !(1.0..=last as f64 + 1.0).contains(&time) {
@@ -457,7 +462,8 @@ certain point moves, one needs a formula that you know from mechanics:
 impl Line {
     /// Read as the velocity of a rigid motion: the velocity of a point that takes part.
     ///
-    /// The direction is the angular velocity, and the moment is the velocity of the origin.
+    /// The direction is the angular velocity, and the moment is the velocity of the
+    /// origin.
     pub fn velocity_of(self, point: Vector3) -> Vector3 {
         self.moment + self.direction.cross(point)
     }
@@ -471,8 +477,8 @@ impl Line {
 A camera is carried around a machine, on a circle of 2 meters, and nods a little on the way:
 
 ```rust
-/// The camera is carried around a machine on a circle of 2 m, and it nods a little. The time
-/// is in reports, ten per second.
+/// The camera is carried around a machine on a circle of 2 m, and it nods a little. The
+/// time is in reports, ten per second.
 fn truth(time: f64) -> Motor {
     let axis = Line::through(Vector3::default(), Vector3::E3);
     let nod = Rotor3::exp(Bivector3::E31 * (0.1 * (0.25 * time).sin()));
@@ -528,9 +534,10 @@ there, but one has to extract it by a formula, and lines are not elements that o
 move or intersect.
 
 *Matrices* have a logarithm and an exponential too. Robotics uses them a lot, with 4×4
-matrices for the motions and *twists* for the velocities. A twist has the same six numbers
-as our `Line`. Everything in this chapter can be written that way. The matrix products cost
-more, and the logarithm of a 4×4 matrix has its own case distinctions.
+matrices for the motions and *twists* for the velocities. A twist has the same six numbers as
+our `Line`. Everything in this chapter can be written that way. A product of two 4×4 matrices
+costs more than that of two motors, 64 multiplications against 48 (or 36, if one leaves out
+the last row), and the logarithm of a 4×4 matrix has its own case distinctions.
 
 So the algebra did not give us an ability that the others lack. The gain is that there is a
 single product for poses, velocities, axes and points, and that nothing has to be converted.
@@ -565,7 +572,7 @@ any other point, use `velocity_of`.
    $M_1 = S^2 M_0$ with the motor $S$ of half of the way. Then
    $M_0 + M_1 = (\widetilde{S} + S)\thinspace S M_0$. What kind of element is $S + \widetilde{S}$?
 
-2. Let the plate of the arm move on a straight line instead of the tip. How far does the tip
+2. Let the flange of the arm move on a straight line instead of the tip. How far does the tip
    swing away from its line? *Hint:* the output above has the number for the middle.
 
 3. Is `through` also right if the reports do not come at regular times? Change the function so

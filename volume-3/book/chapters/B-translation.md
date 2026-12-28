@@ -113,6 +113,8 @@ These are the components of the table printed in Jackson's book.
 | $m\thinspace \dot{v}^\mu = q F^{\mu\nu} v _\nu$ | $m\dot{v} = -q\thinspace \iota_v F$ | $m\dot{v} = qF \cdot v$ |
 | $T^{\mu\nu}$ | energy–momentum 3-forms | $T(a) = \frac12 F a \widetilde{F}$ |
 
+In the two rows with the squares of $F$, the entries agree up to constant factors.
+
 ## Linear maps and symmetric tensors
 
 Not every tensor is antisymmetric. A symmetric tensor with two indices, such as the inertia

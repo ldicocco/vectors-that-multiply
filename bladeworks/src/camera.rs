@@ -8,8 +8,8 @@ use crate::space::Vector3;
 // ANCHOR: camera
 /// A camera without a lens: light passes through one point onto a plane.
 ///
-/// In its own frame, the camera is at the origin and looks along `e3`. In the image, `e1`
-/// points to the right and `e2` down.
+/// In its own frame, the camera is at the origin and looks along `e3`. In the image,
+/// `e1` points to the right and `e2` down.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Camera {
     /// The motion from the camera's frame to the world.
@@ -36,7 +36,8 @@ impl Camera {
         self.image_plane().meet(self.center().join(point))
     }
 
-    /// The pixel in which a point appears, or `None` if it is not in front of the camera.
+    /// The pixel in which a point appears, or `None` if it is not in front of the
+    /// camera.
     pub fn project(&self, point: Point) -> Option<Vector2> {
         // The formula cannot tell front from back, because a line has two ends.
         let ahead = self.pose.apply(Plane::new(Vector3::E3, 0.0)).height(point);
@@ -100,6 +101,8 @@ impl Ray {
     }
 
     /// The distance to a plane, or `None` if the ray is parallel to it.
+    ///
+    /// Like all distances of this type, it is negative for what lies behind the origin.
     pub fn to_plane(self, plane: Plane) -> Option<f64> {
         let hit = plane.meet(self.line()).position()?;
         Some(self.distance_of(hit))

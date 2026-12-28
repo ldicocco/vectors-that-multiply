@@ -308,6 +308,6 @@ easier: here, the change of the reference frame and of the reference point.
    *Hint:* on the axis, the velocity $\mathbf{v} + \mathbf{x}\rfloor\Omega$ is zero.
 
 6. Add a second, weaker engine to the probe that pushes sideways at the rear. Can you find a
-   constant thrust that keeps the attitude fixed? What does the probe do then?
-   *Hint:* the two torques must cancel. The sum of the two lines then passes through the
-   center of mass.
+   constant thrust that keeps the direction of the long axis fixed? What does the probe do
+   then? *Hint:* the two torques must cancel. The sum of the two lines then passes through
+   the center of mass.

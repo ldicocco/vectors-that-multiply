@@ -63,16 +63,22 @@ pub fn accelerations<const N: usize>(
 // ANCHOR_END: accelerations
 
 // ANCHOR: solve
-/// Solves `matrix · x = right`, or `None` if there is no single solution.
+/// Solves `matrix · x = right`, or `None` if there is no single solution, up to
+/// rounding errors.
 pub fn solve<const N: usize>(
     mut matrix: [[f64; N]; N],
     mut right: [f64; N],
 ) -> Option<[f64; N]> {
+    let sizes: [f64; N] = std::array::from_fn(|column| {
+        let entries = matrix.iter().map(|row| row[column].abs());
+        entries.fold(0.0, f64::max)
+    });
     for column in 0..N {
         // The largest entry of the column keeps rounding errors small.
         let size = |row: usize| matrix[row][column].abs();
         let best = (column..N).max_by(|&a, &b| size(a).total_cmp(&size(b)))?;
-        if size(best) < 1e-300 {
+        // What is left of a column that depends on the others is a rounding error.
+        if size(best) <= 1e-14 * sizes[column] {
             return None;
         }
         matrix.swap(column, best);
@@ -96,6 +102,7 @@ mod tests {
     use super::*;
     use crate::assert_close;
     use crate::mechanics::rk4_step;
+    use crate::plane::Vector2;
     use crate::random::Random;
 
     /// A planet in polar coordinates: distance and angle.
@@ -181,5 +188,15 @@ mod tests {
         let swapped = solve([[0.0, 1.0], [2.0, 0.0]], [3.0, 4.0]);
         assert_eq!(swapped, Some([2.0, 3.0]));
         assert_eq!(solve([[1.0, 2.0], [2.0, 4.0]], [1.0, 1.0]), None);
+    }
+
+    #[test]
+    fn rounding_does_not_hide_a_dependent_equation() {
+        // The last row is the sum of the others.
+        let matrix = [[0.1, 0.2, 0.3], [0.7, 0.1, 0.4], [0.8, 0.3, 0.7]];
+        assert_eq!(solve(matrix, [1.0, 2.0, 4.0]), None);
+        // Small numbers are no reason to give up.
+        let small = solve([[1e-200, 0.0], [0.0, 2e-200]], [1e-200, 1e-200]);
+        assert_close!(small.map(Vector2::from), Some([1.0, 0.5].into()));
     }
 }

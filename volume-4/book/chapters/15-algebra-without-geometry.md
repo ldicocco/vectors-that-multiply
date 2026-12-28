@@ -48,7 +48,8 @@ impl Mul for PauliString {
     type Output = Self;
 
     fn mul(self, rhs: Self) -> Self {
-        // Each Z of the left factor that has to pass an X of the right one changes the sign.
+        // Each Z of the left factor that has to pass an X of the right one changes the
+        // sign.
         Self {
             x: self.x ^ rhs.x,
             z: self.z ^ rhs.z,
@@ -251,7 +252,8 @@ impl PauliString {
 
     /// What becomes of the string if a controlled X acts on two qubits.
     pub fn after_cx(self, control: u32, target: u32) -> Self {
-        // An X of the control spreads to the target, and a Z of the target to the control.
+        // An X of the control spreads to the target, and a Z of the target to the
+        // control.
         Self {
             x: self.x ^ (self.x >> control & 1) << target,
             z: self.z ^ (self.z >> target & 1) << control,
@@ -478,7 +480,8 @@ fn by_amplitudes(sites: u32, start: u32, steps: u32) -> Vec<f64> {
     let mut state = vec![Even2::from(0.0); 1 << sites];
     state[1 << start] = Even2::ONE;
     let (sin, cos) = (0.5 * STEP).sin_cos();
-    // Each plane is a string, and `e^(-θB/2)` is `cos(θ/2) - sin(θ/2) B` for strings too.
+    // Each plane is a string, and `e^(-θB/2)` is `cos(θ/2) - sin(θ/2) B` for strings
+    // too.
     let planes: Vec<PauliString> = (0..sites - 1)
         .flat_map(|site| [(2 * site, 2 * site + 3), (2 * site + 2, 2 * site + 1)])
         .map(|(a, b)| {
@@ -702,8 +705,9 @@ for such closed islands, in any field.
 **"The four questions tell us the state."** They tell us the error. On the undamaged code, all
 four answers are always the same, whatever the qubit contains.
 
-**"Entanglement makes simulation impossible."** The hundred qubits are as entangled as can be,
-and they fit into 4800 bytes. It gets hard with gates that do not map strings to strings.
+**"Entanglement makes simulation impossible."** Each of the hundred qubits is entangled with the
+others, and they fit into 4800 bytes. It gets hard with gates that do not map strings to
+strings.
 
 **"The $2n$ dimensions are directions of space."** They are places for electrons, two for each
 atom. The chain itself has one dimension, and the algebra does not know it.

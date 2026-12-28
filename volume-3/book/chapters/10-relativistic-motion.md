@@ -77,7 +77,8 @@ pub fn momentum(mass: f64, p: Vector3) -> Spacetime {
 
 /// The mass that belongs to an energy and momentum: the length of the vector.
 ///
-/// `None` if the momentum is larger than the energy.
+/// `None` if the momentum is larger than the energy. If the energy is almost a million
+/// times the mass or more, rounding errors hide the mass, and the result is 0.
 pub fn mass(p: Spacetime) -> Option<f64> {
     match Separation::of(p) {
         Separation::Time(mass) => Some(mass),
@@ -137,9 +138,9 @@ pion at rest: a muon with 109.78 MeV and a neutrino with 29.79 MeV
 ```
 
 The energy is always the same, because the triangle can only be drawn in one way. In the
-decay of a neutron, however, electrons were found with *all possible* energies. Wolfgang
-Pauli concluded in 1930 that there had to be a third particle that nobody had seen. It was
-the neutrino.
+beta decay of radioactive nuclei, however, electrons were found with *all possible*
+energies. Wolfgang Pauli concluded in 1930 that there had to be a third particle that nobody
+had seen. It was the neutrino.
 
 **Light on an electron.** An X-ray hits a resting electron and is scattered. Before that,
 the vectors were $p$ for the electron and $k$ for the light, and afterward $p'$ and $k'$. We
@@ -172,7 +173,7 @@ light with 662 keV on an electron
  180°   184.3 keV
 ```
 
-This is Arthur Compton's experiment of 1923. It convinced the last doubters that light has a
+This is Arthur Compton's experiment of 1923. It convinced most physicists that light has a
 momentum like a particle. The numbers belong to a common radioactive source, cesium-137. In
 every spectrum taken with it there is a bump at 184 keV, from light that was thrown back by
 the walls.

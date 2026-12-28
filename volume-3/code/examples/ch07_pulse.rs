@@ -9,7 +9,8 @@ use std::f64::consts::PI;
 
 type Line = GridField<f64, 1>;
 
-/// The electric field lives on the points, the magnetic field on the edges between them.
+/// The electric field lives on the points, the magnetic field on the edges between
+/// them.
 const E: Blade = Blade::SCALAR;
 const B: Blade = Blade::vector(0);
 

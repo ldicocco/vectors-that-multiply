@@ -165,8 +165,8 @@ impl State {
         0.5 * self.velocity.length_squared() - gravity / self.position.length()
     }
 
-    /// The vector `h v / k - x / r`. It points to the lowest point of the orbit, and its
-    /// length is the eccentricity.
+    /// The vector `h v / k - x / r`. It points to the lowest point of the orbit, and
+    /// its length is the eccentricity.
     pub fn eccentricity(self, gravity: f64) -> Vector3 {
         let turned = (self.area_rate() * self.velocity).vector;
         turned / gravity - self.position / self.position.length()
@@ -308,8 +308,9 @@ The first program jumped, and the second one took 200,000 steps.
 ### Six numbers for an orbit
 
 Catalogs of satellites and comets do not list positions and velocities, since those are out
-of date after a minute. They list six numbers, five of which never change for an undisturbed
-orbit. All of them can be read off from $h$ and $\mathbf{e}$:
+of date after a minute. They list six numbers, and none of them changes for an undisturbed
+orbit. Five can be read off from $h$ and $\mathbf{e}$. The sixth also needs the position at
+one moment:
 
 | Name | Meaning | From our quantities |
 |---|---|---|
@@ -387,7 +388,8 @@ the last step has to end exactly there. Newton's method finds the right length f
 ```rust
 /// The angle between two passages through the point closest to the center, minus 2π.
 ///
-/// The orbit starts at that point. `pull` is the attraction as a function of the distance.
+/// The orbit starts at that point. `pull` is the attraction as a function of the
+/// distance.
 fn advance(start: State, dt: f64, pull: impl Fn(f64) -> f64) -> Option<f64> {
     let change = |state: State| {
         let r = state.position.length();
@@ -405,7 +407,7 @@ fn advance(start: State, dt: f64, pull: impl Fn(f64) -> f64) -> Option<f64> {
         .skip_while(|state| !on_the_way_in(state))
         .take_while(on_the_way_in)
         .last()?;
-    // The rest of the last step, with one correction by Newton's method.
+    // The rest of the last step, with three corrections by Newton's method.
     let there = (0..3).fold(before, |state, _| {
         let Motion { position, velocity } = change(state);
         let slope = position.length_squared() + state.position.dot(velocity);

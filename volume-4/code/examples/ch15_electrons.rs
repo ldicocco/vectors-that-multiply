@@ -45,7 +45,8 @@ fn by_amplitudes(sites: u32, start: u32, steps: u32) -> Vec<f64> {
     let mut state = vec![Even2::from(0.0); 1 << sites];
     state[1 << start] = Even2::ONE;
     let (sin, cos) = (0.5 * STEP).sin_cos();
-    // Each plane is a string, and `e^(-θB/2)` is `cos(θ/2) - sin(θ/2) B` for strings too.
+    // Each plane is a string, and `e^(-θB/2)` is `cos(θ/2) - sin(θ/2) B` for strings
+    // too.
     let planes: Vec<PauliString> = (0..sites - 1)
         .flat_map(|site| [(2 * site, 2 * site + 3), (2 * site + 2, 2 * site + 1)])
         .map(|(a, b)| {

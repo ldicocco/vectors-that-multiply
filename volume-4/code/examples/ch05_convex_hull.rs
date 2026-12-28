@@ -1,5 +1,6 @@
 // harness: run
-//! A fence around survey marks that are nearly in line, with plain and with exact signs.
+//! A fence around survey marks that are nearly in line, with plain and with exact
+//! signs.
 //!
 //! Run with: `cargo run --example ch05_convex_hull`, and for the times with
 //! `cargo run --release --example ch05_convex_hull times`
@@ -62,7 +63,8 @@ fn faults(hull: &[Vector2], marks: &[Vector2]) -> (usize, usize) {
 // ANCHOR_END: check
 
 // ANCHOR: road
-/// Marks along a straight road, rounded to floats: they are in line up to rounding errors.
+/// Marks along a straight road, rounded to floats: they are in line up to rounding
+/// errors.
 fn road(random: &mut Random) -> Vec<Vector2> {
     let (start, direction) = (Vector2::new(0.5, 0.3), Vector2::new(0.7, 0.1));
     let mark = |_| start + direction * random.between(0.0, 1.0);

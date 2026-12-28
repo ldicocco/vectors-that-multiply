@@ -9,7 +9,8 @@ use std::f64::consts::TAU;
 type Triangle = [Vector3; 3];
 
 // ANCHOR: angle
-/// The part of the sky that a triangle covers, seen from a point. The whole sky is `4π`.
+/// The part of the sky that a triangle covers, seen from a point. The whole sky is
+/// `4π`.
 ///
 /// It is positive if the corners turn counterclockwise when seen from outside.
 fn solid_angle(triangle: Triangle, from: Vector3) -> f64 {

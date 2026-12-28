@@ -227,9 +227,9 @@ A longer delay makes the arrow turn the other way.
 
 **Engineering.** For a film in three dimensions, each eye must see a different picture. The
 projector sends both to the same screen, with different polarization, and a filter in front
-of each eye lets only one of them pass. The first systems used linear light, vertical for
-the right eye and horizontal for the left. It works well, until you lean your head on
-somebody's shoulder.
+of each eye lets only one of them pass. The first systems used linear light, with two
+directions at right angles, for example vertical for the right eye and horizontal for the
+left. It works well, until you lean your head on somebody's shoulder.
 
 Circular light has no direction that could be tilted. If you turn the head by $10°$, the
 arrow only reaches each position a little earlier or later. So the modern filters consist of
@@ -408,7 +408,8 @@ the vertical swing pass removes nearly all of it. At $65°$, it lowers the 8.7 p
 half of 1.7 percent, ten times less, while the rest of the world gets darker only by a
 factor of two.
 
-In the other direction, from the water into the air, something else happens:
+In the other direction, from the water into the air, something else happens. These are the
+numbers for the horizontal swing:
 
 ```text
 from the water into the air

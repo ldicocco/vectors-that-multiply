@@ -175,8 +175,8 @@ is zero by symmetry:
 Both sides agree, for the number and for the bivector. The remaining difference is the error
 of the sums, not of the theorem. The pieces are replaced by their middle points, and an
 error of this kind falls by a factor of four when the pieces become half as large. That is
-exactly what the column shows. If it would fall more slowly, or stop falling, we would look
-for a mistake. The number for the square can be calculated by hand, a page of integrals of
+exactly what the column shows. If it fell more slowly, or stopped falling, we would look for
+a mistake. The number for the square can be calculated by hand, a page of integrals of
 polynomials: it is $148/15 = 9.8667$.
 
 For Stokes, the program takes a dome over the unit circle, once flat, once with the height

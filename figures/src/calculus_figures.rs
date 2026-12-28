@@ -15,8 +15,8 @@ use crate::space_figures::{Camera, circle};
 
 pub fn differences() -> Canvas {
     let mut c = Canvas::new(v(-2.0, -1.0), v(12.6, 6.1), 42.0);
-    // Only additions, multiplications and divisions, so that the rounding errors are the
-    // same on every machine.
+    // Only additions, multiplications and divisions, so that the rounding errors are
+    // the same on every machine.
     let f = |x: f64| 1.0 / (1.0 + x * x);
     let exact = -0.16;
     // One unit to the right is a step ten times smaller; one unit up is an error 1000

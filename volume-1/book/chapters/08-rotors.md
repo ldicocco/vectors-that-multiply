@@ -7,9 +7,10 @@ and do the two steps in the other order. The book ends up in a different positio
 In the plane this could not happen. All rotations took place in the same plane, their angles
 simply added, and the order did not matter. In space every rotation brings its own plane
 with it, and combining two of them is a real calculation. It is also a practical one.
-Satellites, cameras, telescopes and robot hands must be turned from one attitude to another,
-and the programs that do it need a representation of rotations that composes well, does not
-break at special angles, and can be repaired when rounding errors pile up.
+Satellites, cameras, telescopes and robot hands must be turned from one **attitude**, the
+way in which a body is oriented in space, to another, and the programs that do it need a
+representation of rotations that composes well, does not break at special angles, and can be
+repaired when rounding errors pile up.
 
 We have that representation already. Two mirrors made a rotor in Chapter 6, and nothing in
 the derivation was restricted to the plane.
@@ -193,7 +194,7 @@ let both = (pitch * yaw).log();
 println!(
     "one turn of {:.0}° in the plane {:.3}",
     both.area().to_degrees(),
-    { both.normalized().expect("a real turn") }
+    both.normalized().expect("a real turn")
 );
 ```
 
@@ -285,7 +286,8 @@ impl Rotor3 {
     /// The shortest rotation that turns the direction of `from` into that of `to`.
     ///
     /// `None` if a vector is zero, or if they are opposite: then every plane through
-    /// them gives a different shortest rotation.
+    /// them gives a different shortest rotation. If they are nearly opposite, the plane
+    /// is uncertain: an angle `δ` from the half turn, by about `1e-16 / δ`.
     pub fn between(from: Vector3, to: Vector3) -> Option<Self> {
         let (a, b) = (from.normalized()?, to.normalized()?);
         Self::normalize(Even3::ONE + b * a)
@@ -306,10 +308,11 @@ to make it in, and a function should not pretend that one of them is the answer.
 A real satellite cannot jump from one attitude to another. It is turned at a steady rate, so
 we need the attitudes in between. Take the rotation that is still missing,
 `target * self⁻¹`, find its bivector, do a fraction $t$ of it. That is the method
-`interpolate` above, and the example uses it for a turn in four equal steps:
+`interpolate` above, and the example uses it for a turn in four equal steps. (Engineers call
+the turn of a satellite a *slew*.)
 
 ```rust
-// Turn the antenna from its present direction to a ground station, in five steps.
+// Turn the antenna from its present direction to a ground station, in four steps.
 let station = Vector3::new(-0.3, 0.8, 0.5);
 let slew = Rotor3::between(antenna, station).expect("not opposite");
 println!("slew by {:.2}°", slew.log().area().to_degrees());

@@ -219,9 +219,8 @@ impl Inertia {
             points
                 .iter()
                 .map(|&(mass, x)| (mass, Multivector::from(x)))
-                .fold(Multivector::zero(), |sum, (mass, x)| {
-                    sum + x * (mass * a.scalar_product(x))
-                })
+                .map(|(mass, x)| x * (mass * a.scalar_product(x)))
+                .sum()
         });
         let found = spread.principal_axes()?;
         let [x, y, z]: [f64; 3] = std::array::from_fn(|i| found.axes[i].1);
@@ -311,8 +310,8 @@ impl RigidBody {
         }
     }
 
-    /// One step under a torque that depends on the attitude: half a kick, free rotation,
-    /// half a kick.
+    /// One step under a torque that depends on the attitude: half a kick, free
+    /// rotation, half a kick.
     pub fn step(self, dt: f64, torque: impl Fn(Rotor3) -> Bivector3) -> Self {
         let half = dt / 2.0;
         let turned = self.kick(torque(self.attitude), half).free_step(dt);
@@ -324,6 +323,7 @@ impl RigidBody {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::approx::Approx;
     use crate::assert_close;
     use crate::random::Random;
     use crate::scalar::{Real, Scalar};
@@ -397,9 +397,10 @@ mod tests {
             let (inertia, axes) = Inertia::of_points(&points).expect("finite");
             let rate = random.vector3().plane();
             // L = Σ x ∧ m v, with v = x ⌋ Ω.
-            let sum = points.iter().fold(Bivector3::default(), |sum, &(mass, x)| {
-                sum + x.wedge(x.contract(rate)) * mass
-            });
+            let parts = points
+                .iter()
+                .map(|&(mass, x)| x.wedge(x.contract(rate)) * mass);
+            let sum: Bivector3 = parts.sum();
             let in_body = axes.inverse().rotate_plane(rate);
             let momentum = axes.rotate_plane(inertia.momentum(in_body));
             assert!(momentum.deviation(&sum) < 1e-8 * sum.area());
@@ -460,6 +461,4 @@ mod tests {
             (start.free_step(dt).momentum - start.free_step(-dt).momentum) / (2.0 * dt);
         assert!(change.deviation(&start.rate().commutator(start.momentum)) < 1e-8);
     }
-
-    use crate::Approx;
 }

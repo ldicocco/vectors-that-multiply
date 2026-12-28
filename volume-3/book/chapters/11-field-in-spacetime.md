@@ -45,8 +45,8 @@ $$
 for any observer $u$, with this observer's $\mathbf{E}$ and $\mathbf{B}$:
 
 ```rust
-/// The electric and the magnetic part of a field for an observer: the areas that contain
-/// the direction `u`, and those that do not.
+/// The electric and the magnetic part of a field for an observer: the areas that
+/// contain the direction `u`, and those that do not.
 pub fn field_parts(field: Spacetime, u: Spacetime) -> [Spacetime; 2] {
     let mirrored = u * field * u;
     [(field - mirrored) * 0.5, (field + mirrored) * 0.5]
@@ -247,7 +247,8 @@ pub fn calm_observer(field: Field) -> Option<Versor<Sta>> {
     let speed = flow.length() / density;
     // The energy flows with this speed. The observer has half of its rapidity.
     let direction = flow.normalized().unwrap_or_default();
-    (speed < 1.0).then(|| Versor::boost(direction * (speed.atanh() / 2.0)))
+    // For light it is 1, up to rounding.
+    (speed < 1.0 - 1e-12).then(|| Versor::boost(direction * (speed.atanh() / 2.0)))
 }
 ```
 
@@ -413,8 +414,9 @@ $$
 This is easy to measure, proportional to the average speed, and it does not depend on
 density, pressure or temperature. Michael Faraday tried to measure the flow of the Thames in
 this way in 1832, with the magnetic field of the Earth and two plates in the river at
-Waterloo Bridge. The voltage was too small for his instruments, but the idea was right.
-Today it is used in waterworks and in heart surgery.
+Waterloo Bridge. His galvanometer moved all the time, but for other reasons: differences in
+the purity and the temperature of the water, and in the plates. He gave up, but the idea was
+right. Today it is used in waterworks and in heart surgery.
 
 The factor $\gamma$ differs from 1 by less than $10^{-17}$ here. It is an application of
 relativity all the same, because of the term $\mathbf{v}\times\mathbf{B}$, which is not

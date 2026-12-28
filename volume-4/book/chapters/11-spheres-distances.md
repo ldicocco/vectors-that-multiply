@@ -43,9 +43,12 @@ tool for this:
 
 ```rust
 impl Ball {
-    /// The ball whose surface passes as close as possible to all the points.
+    /// The ball whose surface passes close to all the points: the sum of the squares of
+    /// `P · S` is the smallest.
     ///
-    /// `None` if there are fewer than four, or if they lie in a plane.
+    /// `None` if there are fewer than four, or if they lie in a plane. If they lie
+    /// nearly in one, up to rounding errors, there may be an answer, but it means
+    /// nothing.
     pub fn through(points: &[Vector3]) -> Option<Self> {
         // The numbers get smaller, and the errors too, if the origin is close.
         let origin = *points.first()?;
@@ -72,10 +75,11 @@ vehicle. Every sphere supplies one equation for $\mathbf{x}$ and for
 $s = \frac12\mathbf{x}^2$. The code is the same, with exchanged roles:
 
 ```rust
-/// The point whose distances from the centers are the radii, as well as possible, for the
-/// sum of the squared errors of `X · S`.
+/// The point whose distances from the centers are the radii, as well as possible, for
+/// the sum of the squared errors of `X · S`.
 ///
-/// `None` if the centers lie in a plane.
+/// `None` if the centers lie in a plane. As for [`Ball::through`], rounding errors can
+/// hide that.
 pub fn first_guess(beacons: &[Ball]) -> Option<Vector3> {
     let origin = beacons.first()?.center;
     let mut equations = LeastSquares::new(4);
@@ -182,23 +186,25 @@ error in cm            guess   level  height   predicted: level  height
 
 There is a lot in this small table.
 
-- The first guess is several times worse than the final result, for the reasons above.
+- The first guess is worse than the final result, by a factor of 1.3 to 2.2 in total, for the
+  reasons above.
 - If all the beacons hang at the same height, there is no guess at all. The equations cannot
   distinguish a different height of the vehicle from a different $s$. This is the mirror
   image that we met in Volume 1. The vehicle may be as far *above* the beacons as it is
   below. `locate` starts on the floor and finds the right one.
 - Eight beacons at the same height are the best in the table. It is good for the height of the
   vehicle that all of them are well above it.
-- Four beacons in one corner are ten times worse than four on the walls. From far away, they
-  all look in the same direction, and errors across the line of sight remain invisible.
+- Four beacons in one corner are six times worse than four on the walls, if you want to know
+  the place on the floor. From far away, they all look in the same direction, and errors
+  across the line of sight remain invisible.
 
 The two columns on the right have been calculated without any measurement. They come from the
 matrix of the linear equations, which knows how strongly each unknown is held:
 
 ```rust
 impl LeastSquares {
-    /// How uncertain the unknowns are: their variances, if the value of every equation has
-    /// an independent error with the variance 1.
+    /// How uncertain the unknowns are: their variances, if the value of every equation
+    /// has an independent error with the variance 1.
     pub fn variances(&self) -> Option<Vec<f64>> {
         // The diagonal of the inverse of `AᵀA = L Lᵀ`: the squared columns of `L⁻¹`.
         let lower = self.lower(0.0)?;
@@ -231,13 +237,13 @@ $$
 $$
 
 It is the same trick again. There are five unknowns, $\mathbf{x}$, $b$ and the bracket. If you
-have read Volume 3, you recognize $\mathbf{x}^2 - b^2$. It is the square of a vector in
-*spacetime*. A receiver that does not know the time looks for an *event*, and the signals of
-the satellites run along light cones. The signs are different, and nothing else is.
+have read Volume 3, you recognize $\mathbf{x}^2 - b^2$. It is the square of a vector in *spacetime*,
+up to the sign. A receiver that does not know the time looks for an *event*, and the signals
+of the satellites run along light cones. The signs are different, and nothing else is.
 
 ```rust
-/// The place of a receiver whose clock is wrong, and its error, times the speed of light.
-/// Every satellite has a place, and a distance that contains this error.
+/// The place of a receiver whose clock is wrong, and its error, times the speed of
+/// light. Every satellite has a place, and a distance that contains this error.
 fn receiver(satellites: &[(Vector3, f64)]) -> Option<(Vector3, f64)> {
     let mut equations = LeastSquares::new(5);
     for &(c, distance) in satellites {
@@ -316,21 +322,20 @@ impl Ball {
 
 (Apple M4 Pro, Rust 1.101, median and spread.)
 
-The comparison is unfair to the algebra, and we know why from Chapter 3. Generated code
-makes the product of the three spheres in 4.4 ns. Taking the pair apart has to be added. So
-there would be no big difference in the end. But notice what the function above does *not*
-have to be: it is not generated, it has no layout that must be explained, and every line has
-a meaning that can be drawn. For this task, the vectors are the better
-choice.
+The comparison is unfair to the algebra, and we know why from Chapter 3. Generated code makes
+the product of the three spheres in 3.9 ns. Taking the pair apart has to be added, and we have
+not measured how much that is. But notice what the function above does *not* have to be: it is
+not generated, it has no layout that must be explained, and every line has a meaning that can
+be drawn. For this task, the vectors are the better choice.
 
 And there is the accuracy. In Volume 1 we saw how the conformal model loses digits far away
 from the origin, because $\frac12\mathbf{x}^2$ is large and has to cancel. The functions
 `through` and `first_guess` have the same disease. For this reason, both move the origin to the
 first point before they begin. That is all one has to do, but one has to do it.
 
-My advice is this. Use the conformal model to *think* about problems with spheres. It shows
-that points, spheres and planes are the same thing, and that equations with squares are
-linear if one looks at them correctly. Then write the program with vectors. The exception are
+Our advice is this. Use the conformal model to *think* about problems with spheres. It shows
+that points, spheres and planes are the same thing, and that equations with squares are linear
+if one looks at them correctly. Then write the program with vectors. The exceptions are
 programs in which spheres, circles, planes and lines are mixed at will, such as a system for
 construction drawings. There, one formula for all cases is worth its price.
 
@@ -348,9 +353,10 @@ segment. The gap between two capsules is the distance of the two segments, minus
 
 What does geometric algebra know about the distance of two lines? In Chapter 6 we had the
 product $L_1 \vee L_2$. For unit lines it is the distance, times the sine of the angle. And
-the shortest way between them lies on the line $L_1 \times L_2$, the commutator product, which
-crosses both at a right angle. That is elegant, and it is for infinite lines. A segment has
-two *ends*, and no algebra of lines knows about them. The program needs an `if`:
+the shortest way between them lies on the axis of $L_1 \times L_2$, the commutator product.
+(In general this is a screw, and its axis crosses both lines at a right angle.) That is
+elegant, and it is for infinite lines. A segment has two *ends*, and no algebra of lines knows
+about them. The program needs an `if`:
 
 ```rust
 /// The points of two segments that are closest to each other.
@@ -362,19 +368,20 @@ pub fn closest_points(first: [Vector3; 2], second: [Vector3; 2]) -> [Vector3; 2]
     // On the infinite lines, the shortest way is perpendicular to both.
     let s = (c - a).cross(v).dot(normal) / square;
     let t = (c - a).cross(u).dot(normal) / square;
-    if (0.0..=1.0).contains(&s) && (0.0..=1.0).contains(&t) {
-        return [a + u * s, c + v * t];
-    }
-    // Otherwise, one of the four ends is involved.
-    [
+    let is_inside = [s, t].iter().all(|x| (0.0..=1.0).contains(x));
+    // If it ends outside of a segment, one of the four ends is involved. For parallel
+    // lines, `s` and `t` mean nothing, so the ends always take part.
+    let at_ends = [
         [a, on_segment(a, second)],
         [b, on_segment(b, second)],
         [on_segment(c, first), c],
         [on_segment(d, first), d],
-    ]
-    .into_iter()
-    .min_by(|[a, b], [c, d]| (*a - *b).length().total_cmp(&(*c - *d).length()))
-    .unwrap_or([a, c])
+    ];
+    at_ends
+        .into_iter()
+        .chain(is_inside.then(|| [a + u * s, c + v * t]))
+        .min_by(|[a, b], [c, d]| (*a - *b).length().total_cmp(&(*c - *d).length()))
+        .unwrap_or([a, c])
 }
 
 /// The point of a segment that is closest to a given one.
@@ -386,9 +393,10 @@ pub fn on_segment(point: Vector3, [a, b]: [Vector3; 2]) -> Vector3 {
 ```
 
 If the shortest way between the infinite lines begins and ends within the segments, this is
-the answer. Otherwise at least one end is involved, and there are only four of them. For
-parallel segments, `square` is zero, and `s` and `t` are not numbers. Then no comparison
-succeeds, and the ends decide. This is correct.
+the answer. Otherwise at least one end is involved, and there are only four of them. The
+function could return at once in the first case, but this would be a mistake. For parallel
+segments, `s` and `t` are the quotients of two rounding errors, and may be anything. So the
+way between the lines is only a fifth candidate, and the shortest of all wins.
 
 The conformal model does not help here either. A pair of points is an element of it, but a
 pair of points is not a segment.
@@ -419,7 +427,8 @@ group of triangles has a ball around it, and nothing in it can be closer than th
 
 ```rust
 impl Cluster {
-    /// The distance to the closest triangle, and how many groups and triangles were asked.
+    /// The distance to the closest triangle, and how many groups and triangles were
+    /// asked.
     pub fn distance(&self, at: Vector3) -> (f64, usize) {
         self.closer_than(at, f64::INFINITY)
     }
@@ -483,8 +492,8 @@ the arm needs for 146 mm. Until then, *there cannot be a contact*. So jump to th
 measure again:
 
 ```rust
-/// Follows a path without missing anything. Returns the number of positions and the narrowest
-/// gap among them, or the time at which the arm touches something.
+/// Follows a path without missing anything. Returns the number of positions and the
+/// narrowest gap among them, or the time at which the arm touches something.
 fn check(scene: &Scene, path: Path) -> Result<(u32, f64), f64> {
     // How far can a point of the arm be from the axis of each joint, in meters?
     let reach = [1.4, 1.3, 0.7, 0.2, 0.2, 0.0];
@@ -514,12 +523,14 @@ contributes at most its rate, times the largest distance that a point can have f
 
 ```text
 first path: contact at 0.512
-second path: free, 61 positions, at least 112 mm
+second path: free, 61 positions, smallest gap 112 mm
 ```
 
-After 61 positions we know more than after a thousand at regular intervals. In open space the
-steps are large, and close to an obstacle they get small. For the first path, they get
-smaller and smaller before the contact. The function ends when the gap is below a millimeter.
+After 61 positions we know more than after a thousand at regular intervals: the arm does not
+touch anything. (The 112 mm are the smallest of the 61 gaps. In between, it may be a little
+narrower.) In open space the steps are large, and close to an obstacle they get small. For the
+first path, they get smaller and smaller before the contact. The function ends when the gap is
+below a millimeter.
 
 This is known as *conservative advancement*. One word in it is important. If a limit is not
 known exactly, it has to be estimated on the *safe* side. The speed is rather too high, and
@@ -549,15 +560,15 @@ there is none. Hulls are for the quick "no", and what remains needs an exact tes
 - The variances follow from the layout, before anything is measured.
 - With a wrong clock, a receiver looks for an event in spacetime. This is linear as well, with
   five unknowns.
-- For the final program, vectors are as fast as generated conformal code, and easier to read.
+- For the final program, vectors are fast, and easier to read than generated conformal code.
 - Capsules and trees of balls give the clearance of bodies. A gap and a maximal speed prove
   that there is no collision between two moments.
 
 ## Exercises
 
-1. Fit a *circle* to points in space: first a plane through them, then a circle in it.
-   *Hint:* for the plane, look at the smallest principal axis of `Inertia::of_points`, or at
-   its largest moment. In the plane, `Ball::through` needs one unknown less.
+1. Fit a *circle* to points in space: first a plane through them, then a circle in it. *Hint:*
+   subtract the center of the points. The normal of the plane is the axis with the largest
+   moment of `Inertia::of_points`. In the plane, `Ball::through` needs one unknown less.
 
 2. Show that $X \cdot S \approx r\varepsilon$ if the point is outside of the sphere by a small
    $\varepsilon$, up to the sign. *Hint:* $\frac12(r^2 - d^2)$ with $d = r + \varepsilon$.
@@ -569,10 +580,13 @@ there is none. Hulls are for the quick "no", and what remains needs an exact tes
 4. Which is the best place for a fifth beacon, if four hang in the corners of the hall?
    *Hint:* write a loop over the candidates, and use `variances`.
 
-5. For two unit lines, check with random numbers that $L_1 \vee L_2$ is the distance times
-   the sine of the angle, and that $L_1 \times L_2$ crosses both. *Hint:* `vee`,
+5. For two unit lines, check with random numbers that $L_1 \vee L_2$ is the distance times the
+   sine of the angle, and that the axis of $L_1 \times L_2$ crosses both. *Hint:* `vee`,
    `commutator`, and `closest_points` with very long segments.
 
-6. The function `check` takes a constant for the speed. Improve it: near the end of the path
+6. The function `check` proves that nothing is touched. Change it so that it proves that the
+   arm never comes closer than 50 mm. *Hint:* until when can the gap not have shrunk to 50 mm?
+
+7. The function `check` takes a constant for the speed. Improve it: near the end of the path
    the arm is slow. *Hint:* the limit has to hold for the whole step, not only at its
    beginning. How much may the rates grow in the meantime?

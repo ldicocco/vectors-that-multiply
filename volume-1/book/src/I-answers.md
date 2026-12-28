@@ -189,11 +189,12 @@ sign from sorting is $-1$, and an odd number of negative squares cancels it.
 
 **1.** 9 for two vectors, $32 \cdot 32 = 1024$ for two general elements of `Cga3`.
 
-**3.** Three tests fail: `counting_agrees_with_sorting`, `unit_blades_square_as_expected`,
-and `the_engine_agrees_with_the_hand_written_types`. The laws still hold. The changed
-function counts each shared factor as an additional swap, so every square gets the opposite
-sign. The result is a consistent geometric algebra with a different signature. Laws can show
-that a product is *a* geometric product, but not that it is the one you meant.
+**3.** Many tests fail. The most telling ones are `counting_agrees_with_sorting`,
+`unit_blades_square_as_expected`, and `the_engine_agrees_with_the_hand_written_types`. But
+`laws_hold_in_every_algebra` still passes. The changed function counts each shared factor as
+an additional swap, so every square gets the opposite sign. The result is a consistent
+geometric algebra with a different signature. Laws can show that a product is *a* geometric
+product, but not that it is the one you meant.
 
 **5.** The traveling clock shows $4 + 4 = 8$ seconds, the other one 10.
 $\mathbf{u} + \mathbf{v} = 10\gamma_0$ is *longer* than the sum of the two parts, in
@@ -338,8 +339,10 @@ is exact.
 **5.** The image lies outside at the distance $r^2/a$, with the charge $-q\,r/a$, which is
 larger than $q$. The charge is pulled toward the nearest point of the wall.
 
-**6.** For points on a line, `radius_squared` and `center` return `None`, because a line is
-a circle through infinity.
+**6.** A line is a circle through infinity, so points on a line have no center and an
+infinite radius. `center` returns `None`. `radius_squared` returns `None` for whole numbers.
+But with measured numbers, the weight is only almost zero, and the result is absurdly large,
+such as $10^{28}$. A program should treat a very large radius as a straight line.
 
 ## Chapter 20
 
@@ -383,7 +386,8 @@ between them, and there it is zero.
 ## Chapter 22
 
 **2.** Two 3×4 matrices need 36 multiplications and 27 additions. Two motors need 48
-multiplications and 40 additions, if the 16 products with $\mathbf{e}_0^2$ are left out.
+multiplications, if the 16 products with $\mathbf{e}_0^2$ are left out. The counter also
+shows 48 additions, but eight of them only add something to zero, so 40 would be enough.
 
 **3.** No, it is symmetric only up to signs. In `G3` the sign changes for two different
 basis vectors, for two different planes, and for a vector with a plane that contains it. The
@@ -407,7 +411,7 @@ is $\frac12 ab\,(E - e\sin E)$, and it grows evenly from 0 to $\pi ab$.
 **3.** 36 of the 92.4 minutes.
 
 **4.** 14 km for a target directly below. At 420 s the strip is 51 km wide across the line
-of sight, but on the ground it is about 300 km long in the direction in which the camera
+of sight, but on the ground it is about 320 km long in the direction in which the camera
 looks, because the line of sight is so flat.
 
 **5.** In the frame of the camera, the delta is at $(434.8, 0, 0)$ km at 600 s. The second

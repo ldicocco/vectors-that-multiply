@@ -1,8 +1,8 @@
 //! Many equations with few unknowns, solved as well as possible (Volume 4, Chapter 9).
 
 // ANCHOR: squares
-/// Linear equations `a₀x₀ + a₁x₁ + … = b` for the same unknowns, usually more than can be
-/// fulfilled. The solution makes the sum of the squared errors as small as possible.
+/// Linear equations `a₀x₀ + a₁x₁ + … = b` for the same unknowns, usually more than can
+/// be fulfilled. The solution makes the sum of the squared errors as small as possible.
 #[derive(Clone, Debug, PartialEq)]
 pub struct LeastSquares {
     /// `AᵀA`, row by row. Only this much of the equations is needed.
@@ -94,8 +94,8 @@ fn dot(a: &[f64], b: &[f64]) -> f64 {
 
 // ANCHOR: variances
 impl LeastSquares {
-    /// How uncertain the unknowns are: their variances, if the value of every equation has
-    /// an independent error with the variance 1.
+    /// How uncertain the unknowns are: their variances, if the value of every equation
+    /// has an independent error with the variance 1.
     pub fn variances(&self) -> Option<Vec<f64>> {
         // The diagonal of the inverse of `AᵀA = L Lᵀ`: the squared columns of `L⁻¹`.
         let lower = self.lower(0.0)?;
@@ -117,13 +117,14 @@ impl LeastSquares {
         self.squares
     }
 
-    /// How the sum of the squared errors changes with each unknown, if all of them are zero.
+    /// How the sum of the squared errors changes with each unknown, if all of them are
+    /// zero.
     pub fn slopes(&self) -> Vec<f64> {
         self.right.iter().map(|value| -2.0 * value).collect()
     }
 
-    /// The same equations, with a preference for small solutions: every unknown is held as
-    /// if the equations had determined it better by a certain `share`.
+    /// The same equations, with a preference for small solutions: every unknown is held
+    /// as if the equations had determined it better by a certain `share`.
     pub fn held(&self, share: f64) -> Self {
         let mut held = self.clone();
         for (i, row) in held.matrix.iter_mut().enumerate() {
@@ -206,5 +207,17 @@ mod tests {
         assert_eq!(equations.solve(0.0), None);
         let found = equations.solve(1e-9).expect("damped");
         assert!((found[0] - 1.0).abs() < 1e-6 && (found[1] - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn slopes_belong_to_the_sum_of_the_squares() {
+        let mut equations = LeastSquares::new(1);
+        equations.add(&[(0, 2.0)], 3.0);
+        assert_eq!(equations.squares(), 9.0);
+        // (2x - 3)² has the slope -12 at x = 0.
+        assert_eq!(equations.slopes(), [-12.0]);
+        // Held by a share of 1, the unknown goes half of its way.
+        let held = equations.held(1.0).solve(0.0).expect("determined");
+        assert_close!(held[0], 0.75);
     }
 }

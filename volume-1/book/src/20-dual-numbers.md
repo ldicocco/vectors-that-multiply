@@ -76,7 +76,7 @@ g(a + a'\varepsilon) = g(a) + g'(a)\,a'\,\varepsilon
 $$
 
 Each function of the pocket calculator therefore needs one line that knows its derivative.
-For the whole library, these are the only derivatives that anybody has worked out on paper:
+For all of this volume, these are the only derivatives that anybody has worked out on paper:
 
 ```rust
 {{#include ../../../bladeworks/src/dual.rs:chain}}
@@ -176,9 +176,9 @@ function with the derivative. Not here:
 
 The ball sinks to a little more than its middle. Close to a root, Newton's method doubles
 the number of correct digits with each step, so a handful of steps is enough. It has no such
-guarantee far away from the root. The tangent may lead anywhere, and therefore the function
-gives up after 50 steps and returns an `Option`. We will need it in Chapter 23, where it
-tells us the position of a satellite.
+guarantee far away from the root. The tangent may lead anywhere, or nowhere if it is level.
+Therefore the function gives up after 50 steps and returns an `Option`. We will need it in
+Chapter 23, where it tells us the position of a satellite.
 
 ## Derivatives of derivatives
 

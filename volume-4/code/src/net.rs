@@ -42,7 +42,8 @@ pub trait Network {
     ) -> [T; 3];
 }
 
-/// A step from -1 to 1 without corners. Unlike `tanh`, it is the same on every computer.
+/// A step from -1 to 1 without corners. Unlike `tanh`, it is the same on every
+/// computer.
 pub fn squash<T: Real>(x: T) -> T {
     x / (T::ONE + x * x).sqrt()
 }
@@ -63,7 +64,7 @@ pub fn linear<T: Real>(
             let by_grade: [T; 4] = std::array::from_fn(|_| next(weights));
             input.map(|blade, x| x * by_grade[blade.grade() as usize])
         });
-        weighted.fold(M::zero(), |sum, x| sum + x)
+        weighted.sum()
     };
     (0..outputs).map(|_| sum()).collect()
 }
@@ -145,8 +146,8 @@ impl Network for Plain {
 // ANCHOR_END: plain
 
 // ANCHOR: invariant
-/// An ordinary network that only sees numbers that no rotation changes. It decides how much
-/// of three vectors is in the force.
+/// An ordinary network that only sees numbers that no rotation changes. It decides how
+/// much of three vectors is in the force.
 pub struct Invariant {
     pub width: usize,
 }
@@ -179,11 +180,13 @@ pub fn count(network: &impl Network) -> usize {
     count
 }
 
-/// How many operations a network needs for one force, without those with zero.
+/// How many operations a network needs for one force, if no coordinate of the wind and
+/// of the spin is zero.
 pub fn operations(network: &impl Network) -> usize {
     let tape = Tape::default();
     let mut weights = iter::repeat_with(|| tape.variable(1.0));
-    network.force(&mut weights, Vector3::E1, Bivector3::E12 + Bivector3::E23);
+    let (wind, spin) = (Vector3::new(1.0, 2.0, 3.0), Bivector3::new(0.7, 0.2, 0.4));
+    network.force(&mut weights, wind, spin);
     tape.len() - count(network)
 }
 
@@ -204,8 +207,8 @@ pub fn error(network: &impl Network, weights: &[f64], samples: &[Sample]) -> f64
 // ANCHOR: train
 /// Improves random weights in many small steps downhill.
 ///
-/// If `turning` is set, the network never sees the same sample twice: before every step, each
-/// of them is turned by a random rotation.
+/// If `turning` is set, the network never sees the same sample twice: before every
+/// step, each of them is turned by a random rotation.
 pub fn train(
     network: &impl Network,
     samples: &[Sample],
@@ -215,15 +218,17 @@ pub fn train(
 ) -> Vec<f64> {
     let count = count(network);
     let mut weights: Vec<f64> = (0..count).map(|_| 0.4 * random.normal()).collect();
-    // The method *Adam*: every weight has its own rate, from the size of its recent slopes.
+    // The method *Adam*: every weight has its own rate, from the size of its recent
+    // slopes.
     let (mut mean, mut square) = (vec![0.0; count], vec![0.0; count]);
     let (mut old_mean, mut old_square) = (1.0, 1.0);
     for step in 0..steps {
         let mut slopes = vec![0.0; count];
         for sample in samples {
-            let sample = match turning {
-                true => sample.turned(any_rotor(random)),
-                false => *sample,
+            let sample = if turning {
+                sample.turned(any_rotor(random))
+            } else {
+                *sample
             };
             let tape = Tape::default();
             let tracked: Vec<_> = weights.iter().map(|&w| tape.variable(w)).collect();

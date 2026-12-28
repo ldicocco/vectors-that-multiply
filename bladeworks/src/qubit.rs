@@ -1,6 +1,7 @@
 //! Qubits, their gates, and registers of several of them (Volume 4, Chapter 14).
 //!
-//! The state of one qubit is an [`Even3`], as in Volume 3, Chapter 13. "Up along `e3`" is 0.
+//! The state of one qubit is an [`Even3`], as in Volume 3, Chapter 13. "Up along `e3`"
+//! is 0.
 
 use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, FRAC_PI_8, PI};
 use std::ops::Mul;
@@ -13,8 +14,8 @@ use crate::spinor::{column, from_column, spin};
 // ANCHOR: gate
 /// A gate for one qubit: a rotation of the sphere, and a phase.
 ///
-/// The phase of a single qubit cannot be observed. It becomes important if the gate depends
-/// on another qubit.
+/// The phase of a single qubit cannot be observed. It becomes important if the gate
+/// depends on another qubit.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Gate {
     /// The rotation.
@@ -97,8 +98,8 @@ impl Mul for Gate {
 // ANCHOR: angles
 impl Gate {
     /// The angles `a`, `b`, `c` for which the gate is a turn by `a` about `e3`, then a
-    /// quarter turn about `e1`, then `b`, then another quarter turn, and then `c`, up to the
-    /// phase.
+    /// quarter turn about `e1`, then `b`, then another quarter turn, and then `c`, up
+    /// to the phase.
     pub fn angles(self) -> [f64; 3] {
         let [up, down] = column(self.turn.into());
         // Where the north pole goes says how much has to be done in the middle.
@@ -142,7 +143,17 @@ impl Register {
     }
 
     /// Applies a gate to one qubit, wherever all the qubits in `controls` are 1.
+    ///
+    /// # Panics
+    ///
+    /// If one of the qubits does not exist, or if the gate controls itself.
     pub fn apply(&mut self, gate: Gate, controls: &[u32], qubit: u32) {
+        let exists = |&qubit: &u32| qubit < self.amplitudes.len().ilog2();
+        assert!(
+            exists(&qubit) && controls.iter().all(exists),
+            "no such qubit"
+        );
+        assert!(!controls.contains(&qubit), "a qubit cannot control itself");
         let mask = controls
             .iter()
             .fold(0, |mask, &control| mask | 1 << control);
@@ -159,10 +170,10 @@ impl Register {
 
 // ANCHOR: arrow
 impl Register {
-    /// The arrow of one qubit. It has the length 1 only if the qubit has a state of its own.
+    /// The arrow of one qubit. It has the length 1 only if the qubit has a state of its
+    /// own.
     pub fn arrow(&self, qubit: u32) -> Vector3 {
-        let arrows = self.states(qubit).map(|(_, state)| spin(state));
-        arrows.fold(Vector3::default(), |sum, arrow| sum + arrow)
+        self.states(qubit).map(|(_, state)| spin(state)).sum()
     }
 
     /// Asks one qubit whether it is 0 or 1. Afterward, it is what it has answered.
@@ -171,9 +182,10 @@ impl Register {
         let answer = random.between(0.0, 1.0) < chance;
         let share = if answer { chance } else { 1.0 - chance };
         for (i, amplitude) in self.amplitudes.iter_mut().enumerate() {
-            *amplitude = match (i >> qubit & 1 == 1) == answer {
-                true => *amplitude / share.sqrt(),
-                false => Even2::from(0.0),
+            *amplitude = if (i >> qubit & 1 == 1) == answer {
+                *amplitude / share.sqrt()
+            } else {
+                Even2::from(0.0)
             };
         }
         answer
@@ -281,5 +293,17 @@ mod tests {
             ones += u32::from(first);
         }
         assert!((450..550).contains(&ones));
+    }
+
+    #[test]
+    #[should_panic(expected = "cannot control itself")]
+    fn a_gate_needs_other_qubits_as_controls() {
+        Register::new(2).apply(Gate::x(), &[0, 1], 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "no such qubit")]
+    fn a_gate_needs_an_existing_qubit() {
+        Register::new(2).apply(Gate::x(), &[], 2);
     }
 }

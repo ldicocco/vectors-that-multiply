@@ -40,9 +40,8 @@ fn rate(state: State) -> State {
 fn conserved(state: State) -> (Vector3, Bivector3, f64) {
     let (Many(x), Many(v)) = (state.position, state.velocity);
     let bodies = || MASSES.into_iter().zip(x).zip(v);
-    let momentum = bodies().fold(Vector3::default(), |p, ((m, _), v)| p + v * m);
-    let turning =
-        bodies().fold(Bivector3::default(), |l, ((m, x), v)| l + x.wedge(v * m));
+    let momentum = bodies().map(|((m, _), v)| v * m).sum();
+    let turning = bodies().map(|((m, x), v)| x.wedge(v * m)).sum();
     let kinetic: f64 = bodies()
         .map(|((m, _), v)| m * v.length_squared() / 2.0)
         .sum();

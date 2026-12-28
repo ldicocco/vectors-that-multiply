@@ -25,7 +25,7 @@ impl<A: Algebra, const D: usize> PhaseSpace<A, D> {
     pub fn new(frame: [Multivector<A>; D]) -> Option<Self> {
         let (positions, momenta) = frame.split_at(D / 2);
         let pairs = positions.iter().zip(momenta);
-        let planes = pairs.fold(Multivector::zero(), |sum, (&a, &b)| sum + a.wedge(b));
+        let planes = pairs.map(|(&a, &b)| a.wedge(b)).sum();
         let reciprocal = reciprocal_frame(frame)?;
         (D % 2 == 0).then_some(Self {
             frame,
@@ -42,7 +42,7 @@ impl<A: Algebra, const D: usize> PhaseSpace<A, D> {
     /// The state with these coordinates.
     pub fn state(&self, coordinates: [f64; D]) -> Multivector<A> {
         let terms = self.frame.into_iter().zip(coordinates);
-        terms.fold(Multivector::zero(), |sum, (axis, x)| sum + axis * x)
+        terms.map(|(axis, x)| axis * x).sum()
     }
 
     /// The coordinates of a state.
@@ -62,7 +62,7 @@ impl<A: Algebra, const D: usize> PhaseSpace<A, D> {
     ) -> Multivector<A> {
         let slopes = partials(f, self.coordinates(at));
         let terms = self.reciprocal.into_iter().zip(slopes);
-        terms.fold(Multivector::zero(), |sum, (axis, x)| sum + axis * x)
+        terms.map(|(axis, x)| axis * x).sum()
     }
 
     /// Hamilton's equations: `ẋ = -∇H ⌋ J`.

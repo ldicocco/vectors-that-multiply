@@ -177,6 +177,14 @@ fn times() {
         sum
     };
     // ANCHOR_END: steps
+    // Both must find the same. A test of the library compares `compose` with the
+    // engine.
+    let differences = motors.iter().zip(motors.iter().rev()).flat_map(|(x, y)| {
+        let results = all_pairs(x, y).into_iter().zip(listed(x, y));
+        results.map(|(a, b)| (a - b).abs())
+    });
+    let largest = differences.fold(0.0, f64::max);
+    eprintln!("\nlargest difference between the two loops: {largest:.0e}");
     let short: Vec<[f64; 8]> = inputs
         .motors
         .iter()

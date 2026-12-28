@@ -12,7 +12,8 @@ type State = Motion<Vector2>;
 // ANCHOR: advance
 /// The angle between two passages through the point closest to the center, minus 2π.
 ///
-/// The orbit starts at that point. `pull` is the attraction as a function of the distance.
+/// The orbit starts at that point. `pull` is the attraction as a function of the
+/// distance.
 fn advance(start: State, dt: f64, pull: impl Fn(f64) -> f64) -> Option<f64> {
     let change = |state: State| {
         let r = state.position.length();
@@ -30,7 +31,7 @@ fn advance(start: State, dt: f64, pull: impl Fn(f64) -> f64) -> Option<f64> {
         .skip_while(|state| !on_the_way_in(state))
         .take_while(on_the_way_in)
         .last()?;
-    // The rest of the last step, with one correction by Newton's method.
+    // The rest of the last step, with three corrections by Newton's method.
     let there = (0..3).fold(before, |state, _| {
         let Motion { position, velocity } = change(state);
         let slope = position.length_squared() + state.position.dot(velocity);

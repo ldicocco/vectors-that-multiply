@@ -14,7 +14,8 @@ const NOISE: f64 = 10.0 / ARC;
 const ARC: f64 = 3600.0 * 180.0 / std::f64::consts::PI;
 
 // ANCHOR: sky
-/// Directions in the frame of the camera, which looks along `e3` and sees 10° to each side.
+/// Directions in the frame of the camera, which looks along `e3` and sees 10° to each
+/// side.
 fn stars(random: &mut Random, count: usize) -> Vec<Vector3> {
     let half = f64::to_radians(10.0).tan();
     let mut star = || {
@@ -83,10 +84,7 @@ fn main() -> Result<(), &'static str> {
         let mut mean = start;
         for _ in 0..200 {
             let rest = |r: &Rotor3| (*r * mean.inverse()).log();
-            let sum = rotors
-                .iter()
-                .map(rest)
-                .fold(Bivector3::default(), |a, b| a + b);
+            let sum: Bivector3 = rotors.iter().map(rest).sum();
             mean = Rotor3::exp(sum / rotors.len() as f64) * mean;
         }
         let apart = (mean * start.inverse()).log().area().to_degrees();

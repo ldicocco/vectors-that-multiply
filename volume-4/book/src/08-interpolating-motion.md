@@ -69,7 +69,7 @@ The motion between them is a turn by about 100°, and the screw looks like this:
 ```
 
 Is this what the probe has done? We do not know. Two reports do not tell what happened in
-between. If the probe scanned a flat table, its *tip* moved on a straight line. This is a
+between. If the probe followed a straight edge, its *tip* moved on a straight line. This is a
 different motion with the same ends:
 
 ```rust
@@ -266,9 +266,10 @@ there, but one has to extract it by a formula, and lines are not elements that o
 move or intersect.
 
 *Matrices* have a logarithm and an exponential too. Robotics uses them a lot, with 4×4
-matrices for the motions and *twists* for the velocities. A twist has the same six numbers
-as our `Line`. Everything in this chapter can be written that way. The matrix products cost
-more, and the logarithm of a 4×4 matrix has its own case distinctions.
+matrices for the motions and *twists* for the velocities. A twist has the same six numbers as
+our `Line`. Everything in this chapter can be written that way. A product of two 4×4 matrices
+costs more than that of two motors, 64 multiplications against 48 (or 36, if one leaves out
+the last row), and the logarithm of a 4×4 matrix has its own case distinctions.
 
 So the algebra did not give us an ability that the others lack. The gain is that there is a
 single product for poses, velocities, axes and points, and that nothing has to be converted.
@@ -303,7 +304,7 @@ any other point, use `velocity_of`.
    $M_1 = S^2 M_0$ with the motor $S$ of half of the way. Then
    $M_0 + M_1 = (\widetilde{S} + S)\,S M_0$. What kind of element is $S + \widetilde{S}$?
 
-2. Let the plate of the arm move on a straight line instead of the tip. How far does the tip
+2. Let the flange of the arm move on a straight line instead of the tip. How far does the tip
    swing away from its line? *Hint:* the output above has the number for the middle.
 
 3. Is `through` also right if the reports do not come at regular times? Change the function so

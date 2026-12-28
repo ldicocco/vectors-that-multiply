@@ -223,9 +223,7 @@ let fields: Vec<_> = (0..2000)
 ```rust
 /// The size of the average spin in the plane of `e1` and `e2`, which an antenna hears.
 fn signal(states: &[Even3]) -> f64 {
-    let sum = states
-        .iter()
-        .fold(Vector3::default(), |sum, &state| sum + spin(state));
+    let sum: Vector3 = states.iter().map(|&state| spin(state)).sum();
     sum.x.hypot(sum.y) / states.len() as f64
 }
 ```
@@ -362,8 +360,9 @@ that makes a quantum computer more than a set of tops is in them.
 
 The algebra can follow. One needs a copy of the algebra of space for each particle, and a
 rule that identifies their phases. Volume 4, Chapter 14 shows how this looks and what it
-costs. For many particles, matrices and tensors are the more practical tool, and all
-programs that simulate quantum computers use them.
+costs. For many particles, matrices and tensors are the more practical tool, and most
+programs that simulate quantum computers use them. (Volume 4, Chapter 15 shows an
+exception.)
 
 ## At work: a scanner and a clock
 

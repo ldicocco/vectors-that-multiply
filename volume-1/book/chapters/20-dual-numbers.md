@@ -143,7 +143,7 @@ g(a + a'\varepsilon) = g(a) + g'(a)\thinspace a'\thinspace \varepsilon
 $$
 
 Each function of the pocket calculator therefore needs one line that knows its derivative.
-For the whole library, these are the only derivatives that anybody has worked out on paper:
+For all of this volume, these are the only derivatives that anybody has worked out on paper:
 
 ```rust
 impl<T: Real> Dual<T> {
@@ -309,14 +309,21 @@ function with the derivative. Not here:
 ```rust
 /// A root of `f` near `start`, by Newton's method.
 ///
-/// `None` if the steps do not settle within 50 rounds.
+/// `None` if the steps do not settle within 50 rounds, or if a tangent is level and
+/// never comes down to zero.
 pub fn find_root(f: impl Fn(Dual) -> Dual, start: f64) -> Option<f64> {
     let mut x = start;
     for _ in 0..50 {
         let y = f(Dual::variable(x));
+        if y.value == 0.0 {
+            return Some(x);
+        }
         // Follow the tangent down to zero.
         let step = y.value / y.slope;
         x -= step;
+        if !x.is_finite() {
+            return None;
+        }
         // Each step squares the error, so after a tiny one there is nothing left to do.
         if step.abs() <= 1e-9 * x.abs().max(1.0) {
             return Some(x);
@@ -339,9 +346,9 @@ depth 1.134138
 
 The ball sinks to a little more than its middle. Close to a root, Newton's method doubles
 the number of correct digits with each step, so a handful of steps is enough. It has no such
-guarantee far away from the root. The tangent may lead anywhere, and therefore the function
-gives up after 50 steps and returns an `Option`. We will need it in Chapter 23, where it
-tells us the position of a satellite.
+guarantee far away from the root. The tangent may lead anywhere, or nowhere if it is level.
+Therefore the function gives up after 50 steps and returns an `Option`. We will need it in
+Chapter 23, where it tells us the position of a satellite.
 
 ## Derivatives of derivatives
 

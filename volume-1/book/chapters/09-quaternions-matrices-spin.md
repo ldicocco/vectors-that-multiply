@@ -313,8 +313,8 @@ about. A picture of something spinning about itself gives wrong numbers for its 
 speed.
 
 **"Do matrices also have the sign?"** Rotation matrices of size 3×3 do not: $R$ and $-R$
-give the same one. The 2×2 matrices of Pauli do. The matrix of a rotor is one of them, and a
-full turn is minus the unit matrix.
+give the same one. The 2×2 matrices that are built from Pauli's do. A rotor and its negative
+have different matrices, and a full turn is minus the unit matrix.
 
 ## Summary
 
@@ -349,8 +349,7 @@ full turn is minus the unit matrix.
    $\mathbf{e} _{12} = I\mathbf{e}_3$.
 
 5. Count the multiplications in `Rotor3::rotate` as it is written, with all the products of
-   `space.rs`. Then find a way to rotate a vector with fewer.
-   *Hint:* with $R = s + C$, the formula
-   $\mathbf{x}' = \mathbf{x} + 2s\thinspace \mathbf{t} + 2\thinspace (\text{another product with } \mathbf{t})$
-   needs $\mathbf{t}$ only once, where $\mathbf{t}$ is a contraction. Test it against
-   `rotate`.
+   `space.rs`. Then find a way to rotate a vector with fewer. *Hint:* with $R = s + C$, the
+   formula
+   $\mathbf{x}' = \mathbf{x} + 2s\thinspace \mathbf{t} - 2\thinspace (\text{another contraction with } \mathbf{t})$
+   needs $\mathbf{t} = -\mathbf{x}\rfloor C$ only once. Test it against `rotate`.

@@ -7,8 +7,8 @@ turned. Two reflections have made a rotation.
 This observation carries the rest of the course. Reflections are the simplest motions there
 are, and in geometric algebra they have the simplest formula. Everything else is built from
 them: rotations in the plane in this chapter, rotations in space in Chapter 8, and in Chapters
-16 to 18 every rigid motion. In Volume 3 even the change of viewpoint of a fast traveler is a
-pair of mirrors.
+16 to 18 every rigid motion. Even the change of viewpoint of a fast traveler, a subject of
+Volume 3, can be written as a pair of mirrors.
 
 **In this chapter you will learn:**
 
@@ -171,7 +171,8 @@ impl From<Rotor2> for Even2 {
 the module `plane`. Outside, the only ways to get a rotor are the constructors, and each
 delivers length 1. `new` takes the cosine and sine of one angle. `from_mirrors` normalizes both
 vectors first. The product of two rotors has length 1 because lengths multiply. A function that
-receives a `Rotor2` therefore never needs to check it.
+receives a `Rotor2` therefore never needs to check it. (This holds for ordinary numbers. `NaN`
+and vectors so long that their square overflows get through.)
 
 A newtype costs nothing at run time, since it is stored exactly like the `Even2` inside. The
 conversion `From<Rotor2> for Even2` is public because it is safe: every rotor is an even

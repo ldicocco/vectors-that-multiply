@@ -134,7 +134,7 @@ electrons, accelerated by a few hundred volts, makes the gas glow, and one sees 
 Its diameter can be measured with a ruler.
 
 The program sends one electron through the field of the coils, calculated piece by piece as
-in Chapter 4:
+in Chapter 4. Each of the 130 turns of wire carries a current of 1 ampere:
 
 ```rust
 {{#include ../../code/examples/ch12_pusher.rs:tube}}
@@ -187,17 +187,18 @@ force toward the center, and compares three methods, with twenty steps for a tur
 
 The method of Runge and Kutta is the most accurate one at the start. But its error grows
 with every turn, and always in the same direction. After a thousand turns, more than a
-percent of the energy is lost, and after a million turns the result would be useless. The
+percent of the energy is lost. This counts the rest energy as well. Of the energy of the
+motion, it is seven percent. And after a million turns the result would be useless. The
 other two have an error that oscillates and does not grow. A turn cannot change the length
 of the momentum, whatever the step is, and a symmetric step treats past and future in the
 same way.
 
 Note the last line. The rotor step uses the exact exponential of the *whole* field, and one
 might expect it to be the best. In this test, it is not as good as the splitting of Boris.
-In a uniform field, it is exact. But here the main error comes from the field, which changes
-on the way and is only evaluated in the middle. It does not help to turn exactly by a rate
-that is slightly wrong. If you simulate a plasma, take Boris, as everybody does. If you need
-the frame of the particle, for its spin, take the rotor.
+In a uniform field, its velocity is exact. But here the main error comes from the field,
+which changes on the way and is only evaluated in the middle. It does not help to turn
+exactly by a rate that is slightly wrong. If you simulate a plasma, take Boris, as everybody
+does. If you need the frame of the particle, for its spin, take the rotor.
 
 ## At work: prisoners of the Earth
 
@@ -237,7 +238,7 @@ Near the poles, one can see such charges as an aurora.
 **It drifts** around the Earth, once in two minutes. On the side away from the Earth the
 field is weaker and the circle wider, so the ends do not meet. Protons drift to the west and
 electrons to the east. Together they form a current around the Earth, which weakens the
-magnetic field at the ground during magnetic storms by up to one percent.
+magnetic field at the ground during strong magnetic storms by one or two percent.
 
 The program needs about a thousand steps for each second and no theory of drifts. In
 practice, one often follows only the center of the circle, with equations for its motion,

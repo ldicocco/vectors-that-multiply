@@ -115,8 +115,9 @@ impl<A: Algebra> Mul for Versor<A> {
 
 `Versor<A>` follows `Rotor3` from Chapter 8. It is a newtype with a private field, so nobody
 can make a versor from a multivector that is not one. The only ways in are a mirror, an
-exponential, a suitable linear map, and products of these. The vectors are scaled to unit
-size, so $V\widetilde{V}$ is $1$ or $-1$, and the inverse is the reverse with that sign.
+exponential, a `Rotor3`, a suitable linear map, and products of these. The vectors are
+scaled to unit size, so $V\widetilde{V}$ is $1$ or $-1$, and the inverse is the reverse with
+that sign.
 
 `apply` decides about the involution. The even and the odd products of the algebra never
 mix, so it is enough to look whether the even part of $V$ is exactly zero. After that, you
@@ -277,9 +278,9 @@ Look at the lines one by one:
 - The last one is the fourth with two digits exchanged, 0.46 instead of 0.64. The result of
   the mirrors does not agree with the matrix, and the function returns `None`.
 
-The comparison uses the strict tolerance of `is_close`. For a matrix that was rounded to
-three decimals, you would choose a larger one, as for the meet in Chapter 14, because only
-you know where the numbers come from.
+The comparison uses the strict tolerance of `is_close`, so a matrix that was rounded to
+three decimals is refused. For such data, the function would need the tolerance as a
+parameter, like the meet in Chapter 14, because only you know where the numbers come from.
 
 ### Names for the groups
 

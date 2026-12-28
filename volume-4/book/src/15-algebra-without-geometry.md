@@ -352,8 +352,9 @@ for such closed islands, in any field.
 **"The four questions tell us the state."** They tell us the error. On the undamaged code, all
 four answers are always the same, whatever the qubit contains.
 
-**"Entanglement makes simulation impossible."** The hundred qubits are as entangled as can be,
-and they fit into 4800 bytes. It gets hard with gates that do not map strings to strings.
+**"Entanglement makes simulation impossible."** Each of the hundred qubits is entangled with the
+others, and they fit into 4800 bytes. It gets hard with gates that do not map strings to
+strings.
 
 **"The $2n$ dimensions are directions of space."** They are places for electrons, two for each
 atom. The chain itself has one dimension, and the algebra does not know it.

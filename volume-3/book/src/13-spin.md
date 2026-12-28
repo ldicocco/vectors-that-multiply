@@ -289,9 +289,10 @@ on has forgotten its bit:
 
 A quarter of the bits is wrong, half for the wrong axis times half for the coin toss. To
 find out, the two compare a few hundred bits in public. If they all agree, nobody has
-listened, and the remaining bits are secret. The security does not depend on a hard
-calculation but on the third line of the table with the magnets. In practice, one uses
-polarized light in glass fibers instead of spins. It has the same algebra.
+listened to more than a small part, and the remaining bits are secret, or nearly so. (Real
+protocols estimate this part and shorten the key accordingly.) The security does not depend
+on a hard calculation but on the fourth line of the table with the magnets. In practice, one
+uses polarized light in glass fibers instead of spins. It has the same algebra.
 
 ## Common confusions
 

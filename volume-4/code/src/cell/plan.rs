@@ -15,8 +15,8 @@ use crate::workshop::{arm, hull_at};
 pub const START: [f64; 6] = [0.0, 0.2, 0.3, 0.0, 1.0, 0.0];
 
 // ANCHOR: look
-/// The pose of a camera that looks at a place from 35 centimeters above, tilted by an angle
-/// toward one of the directions around it.
+/// The pose of a camera that looks at a place from 35 centimeters above, tilted by an
+/// angle toward one of the directions around it.
 pub fn look_at(target: Vector3, tilt: f64, around: f64) -> Motor {
     let downward = Rotor3::exp(Bivector3::E31 * PI);
     let tilted = Bivector3::E23 * around.cos() + Bivector3::E31 * around.sin();
@@ -124,7 +124,11 @@ pub fn clearance(angles: [f64; 6]) -> f64 {
 /// A way from one position to another, drawn toward a third one.
 pub type Way = [[f64; 6]; 3];
 
-/// The narrowest gap on a way, or `None` if the arm comes too close to something.
+/// The arm never comes closer to anything than this, in meters.
+const MARGIN: f64 = 0.02;
+
+/// The narrowest gap that was measured on a way, or `None` if the arm may come closer
+/// to something than the margin.
 fn narrowest(way: Way) -> Option<f64> {
     // How far can a point of the arm be from the axis of each joint?
     let reach = [1.4, 1.3, 0.7, 0.2, 0.2, 0.0];
@@ -141,12 +145,13 @@ fn narrowest(way: Way) -> Option<f64> {
         let gap = clearance(array::from_fn(|i| {
             mix(mix(from[i], middle[i]), mix(middle[i], to[i]))
         }));
-        if gap < 0.02 {
+        // Without the millimeter, the steps would become shorter and shorter.
+        if gap < MARGIN + 0.001 {
             return None;
         }
         narrowest = narrowest.min(gap);
-        // Nothing can cross the gap before this moment.
-        time += gap / speed.max(1e-9);
+        // Before this moment, the gap cannot shrink to the margin.
+        time += (gap - MARGIN) / speed.max(1e-9);
     }
     Some(narrowest)
 }

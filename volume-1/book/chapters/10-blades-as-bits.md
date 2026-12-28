@@ -58,7 +58,12 @@ impl Blade {
     }
 
     /// The basis vector with this index, counted from 0.
+    ///
+    /// # Panics
+    ///
+    /// If the index is not below 32.
     pub const fn vector(index: u32) -> Self {
+        assert!(index < u32::BITS, "a blade has at most 32 factors");
         Self(1 << index)
     }
 
@@ -136,7 +141,7 @@ impl Blade {
         Self(self.0 & rhs.0)
     }
 
-    /// The factors left when the shared ones have cancelled in pairs.
+    /// The factors left when the shared ones have canceled in pairs.
     pub const fn symmetric_difference(self, rhs: Self) -> Self {
         Self(self.0 ^ rhs.0)
     }
@@ -208,8 +213,8 @@ Rust has the operator traits `BitAnd` and `BitXor`, and for a set of flags they 
 natural choice. The library uses the names `common` and `symmetric_difference` instead. The
 second is also the name of the method on `HashSet`. The reason is the sign `^`. Many
 programs for geometric algebra use it for the outer product, and Chapter 4 explained why
-this course does not. A line `a ^ b` that meant neither of the two things a reader expects
-would be a trap.
+this course does not. A line `a ^ b` that is XOR to one reader and the outer product to
+another would be a trap.
 
 ## Trusting the count
 

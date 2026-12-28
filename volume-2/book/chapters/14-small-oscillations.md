@@ -16,7 +16,7 @@ not complete without it.
 - what normal modes are, and why they are independent of each other;
 - how to find them by turning in coordinate planes;
 - how energy wanders between coupled systems;
-- how to compute the colors of infrared light that a molecule absorbs.
+- how to compute the frequencies with which a molecule vibrates.
 
 ## Near a position of rest
 
@@ -227,7 +227,7 @@ it.
 
 ## At work: molecules in infrared light
 
-Molecules vibrate, and light of the same frequency makes them vibrate more. That is how
+Molecules vibrate, and light of the same frequency can make them vibrate more. That is how
 greenhouse gases absorb the infrared light of the Earth. The frequencies are measured with
 high precision, in the unit of *waves per centimeter*: how many wavelengths of the light fit
 into a centimeter.
@@ -274,6 +274,10 @@ carbon atom moves against both oxygen atoms. The prediction is 2552, and the mea
 is 2349, so the model is 9% off. (The measured values here are from the tables of
 Shimanouchi, 1972.)
 
+Infrared light does not excite the vibration in the second line, because the charges move
+symmetrically. Its frequency is measured with scattered light. Carbon dioxide absorbs with
+the third pattern, and with a bending that our model on a line leaves out.
+
 For two springs this is not bad, and still it is an error that no better calculation will
 remove, because it lies in the model. When one bond gets longer, the electrons rearrange,
 and the other bond becomes a little stiffer or softer. The two springs know of each other. A
@@ -284,7 +288,8 @@ plane by six coordinates. There are two equal springs for the bonds, and one mor
 angle:
 
 ```rust
-/// Three atoms in a plane: springs for the two bonds, and one for the angle between them.
+/// Three atoms in a plane: springs for the two bonds, and one for the angle between
+/// them.
 ///
 /// The coordinates are those of the oxygen atom and of both hydrogen atoms.
 fn water<T: Real>([bond, bend]: [f64; 2], x: [T; 6]) -> T {

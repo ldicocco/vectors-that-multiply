@@ -50,7 +50,8 @@ the trait gets the operator:
 {{#include ../../../bladeworks/src/plane.rs:linear}}
 ```
 
-Three details are worth noticing.
+(The file also has `Div<f64>` and `AddAssign`, written in the same way.) Three details are
+worth noticing.
 
 **The type of the result is part of the trait.** Each implementation declares its `Output`.
 Here it is always `Self`, but nothing says that it must be. In Chapter 4, the output of

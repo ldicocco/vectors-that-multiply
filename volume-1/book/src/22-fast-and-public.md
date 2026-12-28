@@ -90,7 +90,7 @@ multiplies squares. It does so each time two multivectors meet, and the answer n
 changes. There are at most $32 \cdot 32$ of them in our algebras. That is a table, and the
 compiler could fill it in.
 
-Chapter 12 showed one difficulty. An array whose length depends on the algebra,
+Chapter 11 showed one difficulty. An array whose length depends on the algebra,
 `[...; 1 << A::BASIS.len()]`, is not possible with a type parameter on stable Rust. There is
 a simple way around it: make the table as large as the largest algebra needs. The unused
 rows cost a kilobyte of memory for each algebra, and nothing else.
@@ -246,9 +246,9 @@ of this kind is not always obvious:
   `Screw { axis, angle, slide }`. The attribute `#[non_exhaustive]` reserves the right to do
   so. In exchange, others can no longer build the struct directly. For `Screw` the three
   fields are complete, so it does without.
-- To require a new trait breaks programs in unexpected places. `Dual` once had no type
-  parameter. It now is `Dual<T = f64>`, and because of the default, old programs still
-  compile.
+- To add a type parameter breaks every program that names the type, unless the parameter has
+  a default. `Dual` once had none. It now is `Dual<T = f64>`, and because of the default,
+  old programs still compile.
 
 The smallest compiler version that the library accepts is a promise too. It is the
 `rust-version` in `Cargo.toml`, and it is true only because a job on the server compiles the
@@ -259,12 +259,12 @@ new function of the standard library sooner or later without noticing.
 
 Two features are missing that users of a geometry library will ask for.
 
-One is **`f32`**. Graphics cards and many files use the smaller numbers. The engine only
-needs `Scalar`, which would be easy to implement. But `Real` requires `From<f64>`, so that
-constants can be written in formulas, and Rust has no such conversion for `f32`, because it
-can lose digits. We would need another way to write constants, and tests with another
-tolerance than $10^{-9}$. This is a change of a public trait, and one reason why the version
-number begins with 0.
+One is full support for **`f32`**. Graphics cards and many files use the smaller numbers.
+The products only need `Scalar`, and the library implements it for `f32`. Volume 4, Chapter
+4 uses it. But `Real` requires `From<f64>`, so that constants can be written in formulas,
+and Rust has no such conversion for `f32`, because it can lose digits. We would need another
+way to write constants, and tests with another tolerance than $10^{-9}$. This is a change of
+a public trait, and one reason why the version number begins with 0.
 
 The other one is **serialization**, writing values to files, usually with the crate `serde`.
 That would be a dependency. In Cargo it can be optional, a *feature* that users switch on.
@@ -359,8 +359,8 @@ a `black_box` is missing.
    generic over `Scalar`.
 
 3. The table contains the values 1, $-1$ and 0. Is it symmetric? Which entries of the table
-   for `G3` change their sign if you exchange row and column?
-   *Hint:* Chapter 13 has a rule for $ab$ and $ba$.
+   for `G3` change their sign if you exchange row and column? *Hint:* Exercise 3 of Chapter
+   10 has a rule for $ab$ and $ba$.
 
 4. Write a doc test for `Rotor3::between` that shows what happens for opposite directions.
    Is it a good example for the documentation?

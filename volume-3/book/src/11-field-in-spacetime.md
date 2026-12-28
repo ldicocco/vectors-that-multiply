@@ -336,8 +336,9 @@ $$
 This is easy to measure, proportional to the average speed, and it does not depend on
 density, pressure or temperature. Michael Faraday tried to measure the flow of the Thames in
 this way in 1832, with the magnetic field of the Earth and two plates in the river at
-Waterloo Bridge. The voltage was too small for his instruments, but the idea was right.
-Today it is used in waterworks and in heart surgery.
+Waterloo Bridge. His galvanometer moved all the time, but for other reasons: differences in
+the purity and the temperature of the water, and in the plates. He gave up, but the idea was
+right. Today it is used in waterworks and in heart surgery.
 
 The factor $\gamma$ differs from 1 by less than $10^{-17}$ here. It is an application of
 relativity all the same, because of the term $\mathbf{v}\times\mathbf{B}$, which is not

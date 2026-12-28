@@ -2,8 +2,8 @@
 
 Volume 1 builds a geometric algebra library and, on the way, a way of thinking: write the
 geometry down as one product, and let the product do the work. The library it builds is
-written to be read. It multiplies multivectors with a double loop over all coefficients,
-and it counts the swaps for every pair of blades, every time.
+written to be read. It multiplies multivectors with a double loop over all coefficients, and
+it looks up a sign for every pair of blades, every time.
 
 This volume asks what happens when the same ideas have to earn their living in a program.
 Can the double loop be made to disappear, so that rotating a point costs no more than it
@@ -13,10 +13,10 @@ optimization, to machine learning and to the simulation of quantum computers, an
 only a change of notation?
 
 Those questions have different answers, and the volume tries to give each one plainly.
-Geometric algebra is a fine language for rigid motions, lines and planes. In other places
-it is one good notation among several, and in some it is the slower or the less familiar
-one. Every chapter compares its solution with the ordinary one, by a measurement or by
-counting operations, and says who wins.
+Geometric algebra is a fine language for rigid motions, lines and planes. In other places it
+is one good notation among several, and in some it is the slower or the less familiar one.
+Every chapter compares its solution with the ordinary one, where possible by a measurement or
+by counting operations, and says who wins.
 
 ## Who this volume is for
 

@@ -12,4 +12,4 @@ time   narrowest gap in mm: first path   second path
 1.000                              308           308
 
 first path: contact at 0.512
-second path: free, 61 positions, at least 112 mm
+second path: free, 61 positions, smallest gap 112 mm

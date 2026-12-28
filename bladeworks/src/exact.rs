@@ -1,11 +1,11 @@
 //! Signs that are always right (Volume 4, Chapter 5).
 //!
-//! Whether a path turns left or right, or whether a point lies inside a circle, is the sign
-//! of an outer product. The types here compute the same formula with an error bound, or
-//! without any error.
+//! Whether a path turns left or right, or whether a point lies inside a circle, is the
+//! sign of an outer product. The types here compute the same formula with an error
+//! bound, or without any error.
 //!
 //! The arithmetic is exact as long as no intermediate result overflows or underflows:
-//! coordinates should be zero, or between about 1e-50 and 1e50 in size.
+//! coordinates should be zero, or between about 1e-48 and 1e50 in size.
 
 use std::cmp::Ordering;
 use std::fmt;
@@ -38,7 +38,7 @@ pub fn two_product(a: f64, b: f64) -> (f64, f64) {
 
 // ANCHOR: expansion
 /// A number as an exact sum of floats that do not overlap, with the smallest first.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default)]
 pub struct Expansion {
     parts: Vec<f64>,
 }
@@ -116,6 +116,13 @@ impl Coefficient for Expansion {
     }
 }
 // ANCHOR_END: expansion
+
+/// Compares the numbers. The same number can be a sum of different parts.
+impl PartialEq for Expansion {
+    fn eq(&self, other: &Self) -> bool {
+        (self.clone() + -other.clone()).is_zero()
+    }
+}
 
 // ANCHOR: bounded
 /// A float that knows how wrong it can be: the true value differs by at most `error`.
@@ -269,8 +276,8 @@ fn outer<A: Algebra, T: Coefficient + From<f64>, const N: usize>(
     coefficient.unwrap_or_else(|| T::from(0.0))
 }
 
-/// On which side of the plane through `a`, `b` and `c` does `d` lie? Positive if `d` sees
-/// them in counterclockwise order.
+/// On which side of the plane through `a`, `b` and `c` does `d` lie? Positive if `d`
+/// sees them in counterclockwise order.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Side(pub [Vector3; 4]);
 
@@ -288,8 +295,8 @@ impl Question for Side {
     }
 }
 
-/// Is `d` inside the circle through `a`, `b` and `c`? Positive if it is, for three points in
-/// counterclockwise order.
+/// Is `d` inside the circle through `a`, `b` and `c`? Positive if it is, for three
+/// points in counterclockwise order.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct InCircle(pub [Vector2; 4]);
 
@@ -306,8 +313,8 @@ impl Question for InCircle {
     }
 }
 
-/// Is `e` inside the sphere through the other points? Positive if it is, for four points
-/// for which [`Side`] is positive.
+/// Is `e` inside the sphere through the other points? Positive if it is, for four
+/// points for which [`Side`] is positive.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct InSphere(pub [Vector3; 5]);
 
@@ -472,5 +479,19 @@ mod tests {
             assert_ne!((bound + distance).sign(), Ordering::Less);
         }
         assert_eq!(Bounded::from(2.0).to_string(), "2 ± 0.0e0");
+    }
+
+    #[test]
+    fn equal_numbers_can_have_different_parts() {
+        let one = |parts: &[f64]| {
+            let numbers = parts.iter().map(|&part| Expansion::from(part));
+            numbers.fold(Expansion::default(), Expansion::add)
+        };
+        assert_eq!(one(&[1.0, 1e-20, -1e-20]), Expansion::from(1.0));
+        assert_ne!(one(&[1.0, 1e-20]), Expansion::from(1.0));
+        let split = Expansion {
+            parts: vec![1.0, 2.0],
+        };
+        assert_eq!(split, Expansion::from(3.0));
     }
 }

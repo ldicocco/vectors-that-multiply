@@ -24,12 +24,12 @@ fn main() {
     println!(
         "one turn of {:.0}° in the plane {:.3}",
         both.area().to_degrees(),
-        { both.normalized().expect("a real turn") }
+        both.normalized().expect("a real turn")
     );
     // ANCHOR_END: order
 
     // ANCHOR: slew
-    // Turn the antenna from its present direction to a ground station, in five steps.
+    // Turn the antenna from its present direction to a ground station, in four steps.
     let station = Vector3::new(-0.3, 0.8, 0.5);
     let slew = Rotor3::between(antenna, station).expect("not opposite");
     println!("slew by {:.2}°", slew.log().area().to_degrees());

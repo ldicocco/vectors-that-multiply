@@ -174,7 +174,8 @@ and negative on its right, as with the areas in Chapter 3. You can check the fir
 the formula: $(-4 \cdot 0 + 3 \cdot 5 + 4)/5 = 3.8$.
 
 The program also prints the *foot*, the point of the line nearest to the given one. The
-formula is the projection of Chapter 14, unchanged:
+formula is the projection of Chapter 14 with the roles exchanged. A point has a higher grade
+than a line, so here the line is contracted into the point:
 
 ```rust
 {{#include ../../../bladeworks/src/pga2.rs:projective}}
@@ -323,9 +324,9 @@ the other two, and the three lines form a small triangle, the *triangle of error
 {{#include ../../code/output/ch17_survey.txt:1:3}}
 ```
 
-The three crossings agree to within ten centimeters. Their norms are the sines of the angles
-between the lines. The lines from B and C cross at the smallest angle, and this crossing is
-the least reliable one. How large is the triangle?
+The three crossings agree to within fifteen centimeters. Their norms are the sines of the
+angles between the lines. The lines from B and C cross at the smallest angle, and this
+crossing is the least reliable one. How large is the triangle?
 
 ```rust
 {{#include ../../code/examples/ch17_survey.rs:triangle}}
@@ -340,8 +341,8 @@ a parallelogram, twice that of the triangle. The sum of the three corners, each 
 weight 1, is their center of mass, a reasonable estimate for the chimney. A better one would
 trust sharp crossings more than flat ones, and that is a matter of statistics. The bearings
 are rounded to 0.01°, which is about 10 cm at a distance of 600 m, so the triangle has the
-size we should expect. If it were a hundred times larger, somebody has read a number wrong.
-With two stations, nobody would notice.
+size we should expect. If it were a hundred times larger, somebody would have read a number
+wrong. With two stations, nobody would notice.
 
 **Computer science.** Chapter 3 tested with signs of areas whether two segments cross. It
 did not say *where*, because that needs a division, and divisions leave the whole numbers.

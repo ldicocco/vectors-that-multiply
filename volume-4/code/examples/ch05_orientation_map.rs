@@ -9,8 +9,8 @@ use bladeworks::exact::{Question, Turn};
 use bladeworks::plane::Vector2;
 
 // ANCHOR: grid
-/// Two points of the line `y = x`, and a point next to it: `i` and `j` count the smallest
-/// steps that floats between ½ and 1 can make.
+/// Two points of the line `y = x`, and a point next to it: `i` and `j` count the
+/// smallest steps that floats between ½ and 1 can make.
 fn points(i: u32, j: u32) -> [Vector2; 3] {
     let step = f64::EPSILON / 2.0;
     let near = |i: u32| 0.5 + f64::from(i) * step;

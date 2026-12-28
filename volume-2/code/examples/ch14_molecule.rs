@@ -34,7 +34,8 @@ fn dioxide<T: Real>(stiffness: f64, [a, b, c]: [T; 3]) -> T {
 // ANCHOR_END: dioxide
 
 // ANCHOR: water
-/// Three atoms in a plane: springs for the two bonds, and one for the angle between them.
+/// Three atoms in a plane: springs for the two bonds, and one for the angle between
+/// them.
 ///
 /// The coordinates are those of the oxygen atom and of both hydrogen atoms.
 fn water<T: Real>([bond, bend]: [f64; 2], x: [T; 6]) -> T {

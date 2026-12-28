@@ -225,7 +225,9 @@ the Earth from the Sun:
 (The numbers differ slightly from those in tables, since the planets disturb each other and
 the Sun moves as well.) Now three methods, each with 96 evaluations of the forces in 2000
 days. For leapfrog this means a step of three weeks, for the fourth-order method two months,
-and for Runge–Kutta twelve weeks:
+and for Runge–Kutta twelve weeks. (Leapfrog can use the force at the end of a step again at
+the beginning of the next one, so we count one per step. Our function calculates it twice,
+for simplicity.)
 
 ```rust
 {{#include ../../code/examples/ch17_outer_planets.rs:methods}}

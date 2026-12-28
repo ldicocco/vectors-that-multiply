@@ -12,7 +12,8 @@ use bladeworks::mechanics::{Many, Motion, rk4_step};
 struct DoublePendulum;
 
 impl Lagrangian<2> for DoublePendulum {
-    /// `a` and `b` are the angles of the rods from the vertical, `u` and `v` their rates.
+    /// `a` and `b` are the angles of the rods from the vertical, `u` and `v` their
+    /// rates.
     fn value<T: Real>(&self, [a, b]: [T; 2], [u, v]: [T; 2]) -> T {
         let half = T::from(0.5);
         let kinetic = u * u + half * v * v + u * v * (a - b).cos();

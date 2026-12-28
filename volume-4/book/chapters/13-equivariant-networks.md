@@ -50,7 +50,8 @@ It is easy to leave this circle. `ch13_symmetry` checks nine operations, with ra
 rotations and mirrors:
 
 ```rust
-/// Does it make no difference whether the motion comes before the operation or after it?
+/// Does it make no difference whether the motion comes before the operation or after
+/// it?
 fn agrees(operation: Operation, motion: Versor<G3>, [x, y]: [M; 2]) -> bool {
     let first = operation(motion.apply(x), motion.apply(y));
     let last = motion.apply(operation(x, y));
@@ -121,7 +122,7 @@ pub fn linear<T: Real>(
             let by_grade: [T; 4] = std::array::from_fn(|_| next(weights));
             input.map(|blade, x| x * by_grade[blade.grade() as usize])
         });
-        weighted.fold(M::zero(), |sum, x| sum + x)
+        weighted.sum()
     };
     (0..outputs).map(|_| sum()).collect()
 }
@@ -193,8 +194,8 @@ been used several times, as $x$ here, the parts add up. At the end, you have the
 pub struct Slopes(Vec<f64>);
 
 impl Tracked<'_> {
-    /// Walks back over the tape, and hands the slope of every result on to those from which
-    /// it was calculated.
+    /// Walks back over the tape, and hands the slope of every result on to those from
+    /// which it was calculated.
     pub fn slopes(self) -> Slopes {
         let Some((tape, end)) = self.place else {
             return Slopes(Vec::new());
@@ -214,8 +215,8 @@ impl Tracked<'_> {
 impl Slopes {
     /// The slope for one of the variables.
     pub fn of(&self, variable: Tracked) -> f64 {
-        let place = variable.place.map(|(_, place)| place);
-        place.and_then(|i| self.0.get(i)).copied().unwrap_or(0.0)
+        let slope = variable.index().and_then(|i| self.0.get(i));
+        slope.copied().unwrap_or(0.0)
     }
 }
 ```
@@ -231,10 +232,7 @@ impl Mul for Tracked<'_> {
 
     fn mul(self, rhs: Self) -> Self {
         // Zeros are frequent in multivectors, and they have nothing to tell.
-        if [self, rhs]
-            .iter()
-            .any(|x| x.place.is_none() && x.value == 0.0)
-        {
+        if [self, rhs].contains(&Self::ZERO) {
             return Self::ZERO;
         }
         self.with(rhs, self.value * rhs.value, [rhs.value, self.value])
@@ -243,7 +241,9 @@ impl Mul for Tracked<'_> {
 ```
 
 The second line saves a lot of work. Most coefficients of a multivector are zero, and a zero
-that is a constant need not be recorded. The test compares both ways to the slopes:
+that is a constant need not be recorded. A *variable* that is zero at the moment is something
+else, since its slope counts. For this reason, two tracked numbers are equal only if they also
+have the same place on the tape. The test compares both ways to the slopes:
 
 ```rust
 /// Something with all operations, for any type of numbers.
@@ -288,7 +288,8 @@ The tunnel has a peculiarity. **The wind always blows in the same direction.** Y
 its speed and the spin of the ball, and nothing else:
 
 ```rust
-/// The force on a ball in the wind: some drag, and a push to the side if the ball turns.
+/// The force on a ball in the wind: some drag, and a push to the side if the ball
+/// turns.
 fn force(wind: Vector3, spin: Bivector3) -> Vector3 {
     let (speed, rate) = (wind.length(), spin.area());
     let drag = (0.4 + 0.2 * rate / (speed + rate)) * speed;
@@ -359,8 +360,8 @@ that no rotation changes: the squares of the wind and of the spin, and how much 
 blows along the axis. It returns how much of three given vectors is in the force:
 
 ```rust
-/// An ordinary network that only sees numbers that no rotation changes. It decides how much
-/// of three vectors is in the force.
+/// An ordinary network that only sees numbers that no rotation changes. It decides how
+/// much of three vectors is in the force.
 pub struct Invariant {
     pub width: usize,
 }
@@ -390,8 +391,8 @@ All of them are trained in the same way, with 600 steps downhill:
 ```rust
 /// Improves random weights in many small steps downhill.
 ///
-/// If `turning` is set, the network never sees the same sample twice: before every step, each
-/// of them is turned by a random rotation.
+/// If `turning` is set, the network never sees the same sample twice: before every
+/// step, each of them is turned by a random rotation.
 pub fn train(
     network: &impl Network,
     samples: &[Sample],
@@ -401,15 +402,17 @@ pub fn train(
 ) -> Vec<f64> {
     let count = count(network);
     let mut weights: Vec<f64> = (0..count).map(|_| 0.4 * random.normal()).collect();
-    // The method *Adam*: every weight has its own rate, from the size of its recent slopes.
+    // The method *Adam*: every weight has its own rate, from the size of its recent
+    // slopes.
     let (mut mean, mut square) = (vec![0.0; count], vec![0.0; count]);
     let (mut old_mean, mut old_square) = (1.0, 1.0);
     for step in 0..steps {
         let mut slopes = vec![0.0; count];
         for sample in samples {
-            let sample = match turning {
-                true => sample.turned(any_rotor(random)),
-                false => *sample,
+            let sample = if turning {
+                sample.turned(any_rotor(random))
+            } else {
+                *sample
             };
             let tape = Tape::default();
             let tracked: Vec<_> = weights.iter().map(|&w| tape.variable(w)).collect();
@@ -482,10 +485,10 @@ row(
 
 ```text
 error of the force           weights operations    tunnel  anywhere
-coordinates                      435        832       7.5%     115.1%
-coordinates, turned samples      435        832      20.6%      21.0%
-numbers that do not turn         183        405       4.1%       4.1%
-multivectors                     372       1028       2.4%       2.4%
+coordinates                      435        928       7.5%     115.1%
+coordinates, turned samples      435        928      20.6%      21.0%
+numbers that do not turn         183        415       4.1%       4.1%
+multivectors                     372       1858       2.4%       2.4%
 ```
 
 The third column has the errors for new measurements in the tunnel, and the last one those
@@ -502,22 +505,22 @@ for measurements in any other direction.
   they are right in all of them. Not almost, but to the last digit that is shown.
 
 One should be suspicious of such tables, since they depend on many settings. With other random
-numbers, the errors change by a factor of up to two, but the order stays the same. With a
-network three times as large and seven times as many steps, the coordinates with turned samples
-reach an error of 7%. So with enough computing time, one *can* learn the symmetry. The
-network with multivectors is at 1.5% then.
+numbers, the errors change by a factor of up to two, but the order nearly always stays the
+same. With a network three times as large and seven times as many steps, the coordinates with
+turned samples reach an error of about 7%. So with enough computing time, one *can* learn the
+symmetry. The network with multivectors is at about 2% then.
 
-The price is in the column `operations`. The multivectors need more of them for each force
-than the coordinates, although they have fewer weights. For modern graphics cards the
+The price is in the column `operations`. The multivectors need twice as many of them for each
+force as the coordinates, although they have fewer weights. For modern graphics cards the
 difference is even larger, because they are built for large matrices, and not for a product
 with a table of signs.
 
-And the second network deserves attention. It is the smallest and the fastest, and it is almost
-as good as the one with multivectors. For *this* problem, with two inputs, it was easy to say
-which numbers matter. This is the approach of many successful models for molecules. They use
-distances and angles. With many vectors and planes, and with quantities that have to be
-passed from atom to atom, the list gets long, and it becomes attractive to let products find
-it.
+And the second network deserves attention. It is the smallest and the fastest, and its error
+is less than twice that of the one with multivectors. For *this* problem, with two inputs, it
+was easy to say which numbers matter. This is the approach of many successful models for
+molecules. They use distances and angles. With many vectors and planes, and with quantities
+that have to be passed from atom to atom, the list gets long, and it becomes attractive to let
+products find it.
 
 ## What has been published
 
@@ -529,8 +532,8 @@ them:
   as a field of multivectors. They were tested on fluids, weather and Maxwell's equations.
 - David Ruhe, Johannes Brandstetter and Patrick Forré, *Clifford Group Equivariant Neural
   Networks* (2023). Networks for any dimension and any metric, made of the operations of this
-  chapter. The tests are a system of bodies that attract each other, a problem of particle
-  physics with the symmetry of *spacetime*, and a geometric problem in five dimensions.
+  chapter. The tests are a system of charged particles, a problem of particle physics with the
+  symmetry of *spacetime*, and a geometric problem in five dimensions.
 - Johann Brehmer, Pim de Haan, Sönke Behrends and Taco Cohen, *Geometric Algebra Transformer*
   (2023). A transformer whose tokens are multivectors of the projective algebra. So it can
   handle points, planes and motions, and shifts as well as rotations. It was tested on
@@ -591,7 +594,7 @@ but it becomes infinite for elements such as $1 + \mathbf{e}_1$. Scaling is safe
    Then add it as an input. *Hint:* in the test data, gravity must not be turned.
 
 3. How do the errors change with 20 measurements, and with 1,000? *Hint:* change the number in
-   `runs`. Which network profits most from more data?
+   the function `main`. Which network profits most from more data?
 
 4. Write a network for the energy of three bodies, with their mutual distances as input.
    Compute the forces as the slopes of the energy for the *positions*. *Hint:* the positions

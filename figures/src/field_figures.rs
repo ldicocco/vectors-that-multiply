@@ -263,8 +263,9 @@ pub fn cable() -> Canvas {
     };
     let mut right = GridField::zero(size);
     right.add_scaled(&rest(&potential), -1.0);
-    let (free, _) = GridField::solve(rest, &right, 1e-9);
-    potential.add_scaled(&free, 1.0);
+    if let Some((free, _)) = GridField::solve(rest, &right, 1e-9) {
+        potential.add_scaled(&free, 1.0);
+    }
     let square = |r: f64| [v(-r, -r), v(r, -r), v(r, r), v(-r, r)];
     c.area(square(32.0), Color::Faint);
     c.area(square(16.0), Color::Neutral);
@@ -611,7 +612,7 @@ pub fn slits() -> Canvas {
     let walls = |blade, [i, j]: [usize; 2]| {
         let to_edge = i.min(189 - i).min(j).min(239 - j) as f64;
         let depth = (1.0 - to_edge / 30.0).max(0.0);
-        let open = (106..110).contains(&j) || (131..135).contains(&j);
+        let open = (106..110).contains(&j) || (130..134).contains(&j);
         if blade == Blade::SCALAR && i == wall && !open {
             0.0
         } else {
@@ -630,7 +631,7 @@ pub fn slits() -> Canvas {
             .map(|piece| piece.map(place));
         c.pieces(pieces, color);
     }
-    for (from, to) in [(68.0, 105.5), (109.5, 130.5), (134.5, 172.0)] {
+    for (from, to) in [(68.0, 105.5), (109.5, 129.5), (133.5, 172.0)] {
         c.line(place(v(50.0, from)), place(v(50.0, to)), Color::Neutral);
     }
     let center = place(v(50.0, middle as f64));

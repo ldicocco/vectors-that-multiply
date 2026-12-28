@@ -102,9 +102,11 @@ them for us:
 
 Read `$type:ident { $($field:ident),+ }` as a pattern: a name, then in braces one or more
 names separated by commas. In the body, `$($field: self.$field + rhs.$field),+` repeats once
-for each field. The call `linear_space!(Bivector2 { xy })` produces eight implementations.
-The second call is for a type of the next chapter. Its fields are themselves of different
-types, and the macro does not mind, as long as each field can be added and scaled.
+for each field. The call `linear_space!(Bivector2 { xy })` produces nine implementations. One
+of them is `Sum`, which an iterator needs for its method `sum`, and the last one compares
+results by the largest deviation of a field. The second call is for a type of the next
+chapter. Its fields are themselves of different types, and the macro does not mind, as long
+as each field can be added and scaled.
 
 ## At work: measuring a field
 
@@ -127,8 +129,8 @@ way, are negative and take the excess away. That is what the signs are for.
 ```
 
 The iterator `corners.iter().cycle().skip(1)` runs one corner ahead and starts again at the
-beginning, so that the last corner meets the first. `fold` adds the areas up. An empty list
-of corners has area zero, without any special case.
+beginning, so that the last corner meets the first. `sum` adds the areas up. An empty list of
+corners has area zero, without any special case.
 
 The example `code/examples/ch03_land_survey.rs` measures a field with five corners, moves the
 surveyor a kilometer away and measures again:

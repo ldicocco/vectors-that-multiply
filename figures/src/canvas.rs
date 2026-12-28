@@ -1,7 +1,8 @@
 //! A small SVG writer for geometric figures.
 //!
-//! Positions are vectors of the plane, in the figure's own units, with `e2` pointing up.
-//! Numbers are rounded to two decimals, so that the files are the same on every machine.
+//! Positions are vectors of the plane, in the figure's own units, with `e2` pointing
+//! up. Numbers are rounded to two decimals, so that the files are the same on every
+//! machine.
 
 use std::fmt::{self, Write};
 

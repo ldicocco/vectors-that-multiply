@@ -210,7 +210,7 @@ pub fn laplacian<A: Nondegenerate>(
     (0..)
         .take(A::BASIS.len())
         .map(Multivector::<A>::basis)
-        .fold(Multivector::zero(), |sum, e| {
+        .map(|e| {
             // The value and the slope both have the slope `e`.
             let start = at.terms().zip(e.terms()).map(|((blade, x), (_, slope))| {
                 let value = Dual { value: x, slope };
@@ -220,8 +220,9 @@ pub fn laplacian<A: Nondegenerate>(
             let value = field(start.collect());
             let second = value.terms().map(|(blade, x)| (blade, x.slope.slope));
             let second: Multivector<A> = second.collect();
-            sum + second * (e * e).scalar()
+            second * (e * e).scalar()
         })
+        .sum()
 }
 ```
 

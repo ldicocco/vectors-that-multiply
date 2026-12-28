@@ -92,16 +92,16 @@ impl Cable {
 // ANCHOR: conjugate
 impl Cable {
     /// The same equation, solved by conjugate gradients.
-    fn solve(&self, tolerance: f64) -> (Field, u32) {
+    fn solve(&self, tolerance: f64) -> Option<(Field, usize)> {
         let mut potential = self.start();
         let map = |free: &Field| {
             let mut result = Field::zero(free.size());
             result.add_scaled(&self.error(free), -1.0);
             result
         };
-        let (free, steps) = Field::solve(map, &self.error(&potential), tolerance);
+        let (free, steps) = Field::solve(map, &self.error(&potential), tolerance)?;
         potential.add_scaled(&free, 1.0);
-        (potential, steps)
+        Some((potential, steps))
     }
 }
 // ANCHOR_END: conjugate
@@ -118,7 +118,8 @@ fn charge(potential: &Field) -> f64 {
 }
 // ANCHOR_END: charge
 
-fn main() {
+fn main() -> Result<(), &'static str> {
+    let failed = "the solver did not reach its goal";
     // ANCHOR: race
     println!("points     relaxation   conjugate gradients");
     for points in [16, 32, 64, 128] {
@@ -126,7 +127,8 @@ fn main() {
             points,
             metal: square,
         };
-        let ((a, slow), (b, fast)) = (cable.relax(1e-6), cable.solve(1e-6));
+        let (a, slow) = cable.relax(1e-6);
+        let (b, fast) = cable.solve(1e-6).ok_or(failed)?;
         assert!((charge(&a) - charge(&b)).abs() < 1e-3);
         println!("{points:4}²   {slow:7} steps   {fast:13} steps");
     }
@@ -135,10 +137,12 @@ fn main() {
     // ANCHOR: capacity
     println!("\n           square    round    (formula)   impedance of the square");
     for points in [16, 32, 64, 128, 256] {
-        let [square, round] = [square, round].map(|metal| {
-            let (potential, _) = Cable { points, metal }.solve(1e-9);
-            charge(&potential)
-        });
+        let [Some(square), Some(round)] = [square, round].map(|metal| {
+            let (potential, _) = Cable { points, metal }.solve(1e-9)?;
+            Some(charge(&potential))
+        }) else {
+            return Err(failed);
+        };
         let exact = TAU / 2f64.ln();
         let impedance = 376.73 / square;
         println!(
@@ -146,4 +150,5 @@ fn main() {
         );
     }
     // ANCHOR_END: capacity
+    Ok(())
 }

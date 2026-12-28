@@ -1,5 +1,5 @@
-//! The same equations as in [`Cell`], written with matrices and cross products, as in most
-//! textbooks. The program `ch16_two_versions` compares the two.
+//! The same equations as in [`Cell`], written with matrices and cross products, as in
+//! most textbooks. The program `ch16_two_versions` compares the two.
 
 use std::array;
 use std::ops::Mul;
@@ -48,7 +48,8 @@ impl Matrix {
         Self([Vector3::E1, Vector3::E2, Vector3::E3].map(turned))
     }
 
-    /// The product of the transposed matrix, which is the inverse of a turn, and a vector.
+    /// The product of the transposed matrix, which is the inverse of a turn, and a
+    /// vector.
     pub fn back(self, v: Vector3) -> Vector3 {
         let [x, y, z] = self.0.map(|column| column.dot(v));
         Vector3::new(x, y, z)
@@ -224,7 +225,8 @@ impl Guess for MatrixCell<'_> {
         let angles = self.angles.iter().zip(step[ANGLES..].as_chunks().0);
         let holes = self.holes.iter().zip(step[first + 6..].as_chunks().0);
         Self {
-            // The camera moves along the axes of the hand, and the others along the table's.
+            // The camera moves along the axes of the hand, and the others along the
+            // table's.
             hand_from_camera: self.hand_from_camera.after(vector(0), vector(3)),
             table_from_board: self
                 .table_from_board

@@ -23,8 +23,8 @@ const BASIS: [[f64; 4]; 4] = [
 /// The rotation that brings the first vector of each pair as close as possible to the
 /// second one: the sum of the squared distances is the smallest.
 ///
-/// Longer vectors have more weight. `None` if the pairs leave the rotation open, because
-/// all vectors are parallel, or almost.
+/// Longer vectors have more weight. `None` if the pairs leave the rotation open,
+/// because all vectors are parallel, or almost.
 pub fn best_rotor(pairs: &[[Vector3; 2]]) -> Option<Rotor3> {
     let basis = BASIS.map(even);
     // The sum of ⟨y A x B̃⟩, for basis elements A and B.
@@ -43,13 +43,14 @@ pub fn best_rotor(pairs: &[[Vector3; 2]]) -> Option<Rotor3> {
 // ANCHOR_END: rotor
 
 // ANCHOR: motor
-/// The mean of several points.
+/// The mean of several points. Without any points, its coordinates are not numbers.
 pub fn center(points: impl ExactSizeIterator<Item = Vector3>) -> Vector3 {
     let count = points.len() as f64;
-    points.fold(Vector3::default(), |sum, point| sum + point) / count
+    points.sum::<Vector3>() / count
 }
 
-/// The motion that brings the first point of each pair as close as possible to the second.
+/// The motion that brings the first point of each pair as close as possible to the
+/// second.
 ///
 /// `None` if the pairs leave it open, because all points lie on a line.
 pub fn best_motor(pairs: &[[Vector3; 2]]) -> Option<Motor> {
@@ -103,8 +104,8 @@ pub fn toward_points(pairs: &[Pair]) -> Option<Motor> {
 // ANCHOR_END: align
 
 // ANCHOR: planes
-/// The small motion that brings every point as close as possible to the *surface* at its
-/// partner. It is free to slide along the surface.
+/// The small motion that brings every point as close as possible to the *surface* at
+/// its partner. It is free to slide along the surface.
 pub fn toward_planes(pairs: &[Pair]) -> Option<Motor> {
     let mut equations = LeastSquares::new(6);
     for &(point, Sample { place, normal }) in pairs {
@@ -123,8 +124,10 @@ pub fn toward_planes(pairs: &[Pair]) -> Option<Motor> {
 // ANCHOR_END: planes
 
 // ANCHOR: mean
-/// The rotation in the middle of several others: the sum of the squared distances of the
-/// rotors is the smallest, and `R` and `-R` count as the same.
+/// The rotation in the middle of several others: the sum of the squared distances of
+/// their *matrices* is the smallest, so `R` and `-R` count as the same.
+///
+/// `None` if there is no single one, as for two rotations that are half a turn apart.
 pub fn mean_rotor(rotors: &[Rotor3]) -> Option<Rotor3> {
     let mut form = [[0.0; 4]; 4];
     for &rotor in rotors {
@@ -136,16 +139,20 @@ pub fn mean_rotor(rotors: &[Rotor3]) -> Option<Rotor3> {
             }
         }
     }
-    let [.., (_, best)] = principal_directions(form);
+    let [.., (second, _), (largest, best)] = principal_directions(form);
+    if largest - second <= 1e-12 * largest {
+        return None;
+    }
     Rotor3::normalize(even(best))
 }
 // ANCHOR_END: mean
 
 // ANCHOR: lines
-/// The motion that brings the first line of each pair as close as possible to the second.
+/// The motion that brings the first line of each pair as close as possible to the
+/// second.
 ///
-/// It works for sums of lines too, such as the logarithms of motions. `None` if the pairs
-/// leave the motion open, because all lines are parallel.
+/// It works for sums of lines too, such as the logarithms of motions. `None` if the
+/// pairs leave the motion open, because all lines are parallel.
 pub fn best_motor_for_lines(pairs: &[[Line; 2]]) -> Option<Motor> {
     let directions: Vec<_> =
         pairs.iter().map(|pair| pair.map(|l| l.direction)).collect();
@@ -163,8 +170,8 @@ pub fn best_motor_for_lines(pairs: &[[Line; 2]]) -> Option<Motor> {
     Some(Motor::from_parts(rotor, shift.into()))
 }
 
-/// The pose `X` of a camera on a hand, from several poses of the hand, and of a board that
-/// the camera saw at the same moments.
+/// The pose `X` of a camera on a hand, from several poses of the hand, and of a board
+/// that the camera saw at the same moments.
 ///
 /// `None` if the hand never turned, or always about parallel axes.
 pub fn hand_from_camera(views: &[[Motor; 2]]) -> Option<Motor> {
@@ -312,5 +319,16 @@ mod tests {
         let turned = around(1.0 + std::f64::consts::TAU);
         let mean = mean_rotor(&[around(0.2), turned]).expect("not opposite");
         assert!(mean.deviation(&around(0.6)) < 1e-12);
+    }
+
+    #[test]
+    fn there_is_no_mean_without_a_middle() {
+        assert_eq!(mean_rotor(&[]), None);
+        // Two ways lead from one to the other, and both are half a turn.
+        let around = |angle| Rotor3::exp(Bivector3::E12 * angle);
+        assert_eq!(
+            mean_rotor(&[around(0.3), around(0.3 + std::f64::consts::PI)]),
+            None
+        );
     }
 }

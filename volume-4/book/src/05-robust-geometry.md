@@ -45,7 +45,7 @@ some places, the answer is not only undecided but the opposite of the truth.
 ![The answers of plain floats next to a line that is given by three different pairs of points. Blue: left. Red: right. White: on the line. The true border is the dashed diagonal.](../images/ch05-orientation.svg)
 
 The size of the errors is no scandal. A point is misjudged only if its distance from the
-line is below $10^{-15}$. The trouble is that the answers *contradict each other*. For three
+line is below $10^{-14}$. The trouble is that the answers *contradict each other*. For three
 points in line, one call may say "left" for $(a, b, c)$ and another one "left" for
 $(c, b, a)$. No arrangement of three points in the plane has this property. An algorithm
 that was proved correct for points knows nothing about such a situation.
@@ -118,9 +118,9 @@ Arithmetic and Fast Robust Geometric Predicates* (1997). His version is faster t
 avoids the lists, and uses the first approximation instead of starting again.
 
 The method works as long as no number becomes too large or too small for a float. For
-coordinates between about $10^{-50}$ and $10^{50}$ in size, or zero, there is no danger.
-And note what "exact" means here. The *input* is taken at face value. If the points were
-rounded before, the answer is right for the rounded points.
+coordinates between about $10^{-48}$ and $10^{50}$ in size, or zero, there is no danger. And
+note what "exact" means here. The *input* is taken at face value. If the points were rounded
+before, the answer is right for the rounded points.
 
 ## First quick, then exact
 
@@ -274,8 +274,9 @@ structure of something. For positions, lengths and angles, ordinary floats are r
    are `from_b` and `from_a`? *Hint:* $1 + 10^{-30}$ is rounded to 1.
 
 2. Find three points for which `plain` answers "left" for $(a, b, c)$ and also for
-   $(c, b, a)$. *Hint:* search among the points of `ch05_orientation_map`. Nearly one in a
-   hundred of them does it. Can this happen with `Turn`?
+   $(c, b, a)$. *Hint:* search the grid of 256 by 256 points in `ch05_orientation_map`.
+   About one in 230 of them does it. The small map in the text has none. Can this happen
+   with `Turn`?
 
 3. Sort the marks of the road along the *direction* of the road instead of by $x$. Is the
    comparison of two marks still exact? *Hint:* the inner product with the direction is

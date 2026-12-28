@@ -86,12 +86,14 @@ pub fn ring(i: f64, center: Vector3, [a, b]: [Vector3; 2], pieces: u32) -> Vec<S
 
 // ANCHOR: line
 /// The points of a field line, from `start` on, at equal distances.
+///
+/// The iterator never ends. Where the field is zero, it repeats the point.
 pub fn field_line(
     field: impl Fn(Vector3) -> Vector3,
     start: Vector3,
     step: f64,
 ) -> impl Iterator<Item = Vector3> {
-    // The line ends where the field is zero and has no direction.
+    // Where the field is zero, it has no direction, and the line goes nowhere.
     let direction = move |x| field(x).normalized().unwrap_or_default();
     successors(Some(start), move |&x| Some(rk4_step(x, step, &direction)))
 }

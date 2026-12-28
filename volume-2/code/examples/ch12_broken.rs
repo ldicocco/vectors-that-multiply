@@ -1,5 +1,6 @@
 // harness: run
-//! A slightly flat planet: only one component of the angular momentum is conserved.
+//! A slightly flattened planet: only one component of the angular momentum is
+//! conserved.
 //!
 //! Run with: `cargo run --example ch12_broken`
 
