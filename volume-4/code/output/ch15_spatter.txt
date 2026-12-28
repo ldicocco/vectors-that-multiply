@@ -1,0 +1,13 @@
+the range of the caliper, compared with 9984 bits of each concept:
+  range      49.7% different
+  accuracy   50.3% different
+  owner      49.7% different
+  150 mm     25.5% different
+  0.02 mm    50.1% different
+  workshop   50.8% different
+
+pairs in the table   wrong answers with 1024 bits   with 4096 bits
+                 5                          0.0%             0.0%
+                15                          0.0%             0.0%
+                31                          4.6%             0.0%
+                61                         28.3%             0.0%

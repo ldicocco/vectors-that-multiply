@@ -1,0 +1,15 @@
+errors in seconds of arc   across the view    about the line of sight
+   2 stars, measured          7.0     10.1               82.9
+           predicted         7.1     10.0               80.8
+   4 stars, measured          5.2      5.3               34.8
+           predicted         5.1      5.1               33.8
+  12 stars, measured          3.1      3.0               21.0
+           predicted         3.0      2.9               20.7
+  40 stars, measured          1.6      1.6               11.4
+           predicted         1.6      1.6               11.6
+
+spread of 20 rotations   between the two means
+                    1°                  0.000°
+                   10°                  0.024°
+                   40°                  4.670°
+                   80°                 12.359°

@@ -81,9 +81,8 @@ geometric algebra.
 subspaces, rigid motions, spheres and derivatives.
 
 > [!NOTE]
-> This volume is complete in its first edition. The chapters of Volume 4, which is not
-> written yet, are *sketches*: their opening, their sections with the key formulas, and their
-> open questions. The first line of a sketch says that it is one.
+> All four volumes are complete in their first edition. Corrections are welcome: the page of
+> the repository says how to send them.
 
 Read Parts I and II in order. If you are impatient to see the engine, you can read
 Chapters 10 to 13 right after Chapter 7. Volume 2 needs Parts I to III, and later chapters

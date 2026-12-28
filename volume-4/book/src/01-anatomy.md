@@ -1,74 +1,284 @@
 # Anatomy of a Geometric Algebra Library
 
-> [!NOTE]
-> **Sketch.** This chapter is planned, not written. *Builds on:* Volume 1, Chapters 10 to
-> 13 and 22; Appendix B. *Library:* `multivector`. *Programs:* `ch01_baseline` (headless).
-
 The engine of Volume 1 fits on a page. For every pair of nonzero coefficients it finds the
-resulting blade with an exclusive or, counts swaps to get the sign, and adds the product in
-the right place. That is all a geometric product is, and nobody would ship it. The product
-of two motors, which a robot controller computes thousands of times per second, visits
-sixteen by sixteen slots to find the few that matter.
+resulting blade with an exclusive or, looks up the sign, and adds the product in the right
+place. That is all a geometric product is, and it was the right design for learning. But a
+robot controller composes motors thousands of times per second. For each product of two of
+them, the engine visits sixteen by sixteen places to find the 48 that matter:
+
+![All pairs of blades of `Pga3`, ordered by grade. A product of two motors needs 48 of 256.](../images/ch01-pairs.svg)
 
 Every geometric algebra library is an answer to the question of what to do about that. Some
-precompute the signs, some store only the coefficients that can be nonzero, some generate
-code, some translate everything into matrices. The answers differ in speed, but also in
-compile time, in the errors that the compiler can catch, and in how much of the algebra a
-user can still reach. This chapter lays the designs side by side and measures the starting
-point, so that the rest of the part can say what each step gained.
+precompute the signs, some store only what can be different from zero, some generate code,
+and some translate everything into matrices. The answers differ in speed. They also differ
+in the mistakes that the compiler can catch, and in how much of the algebra a user can still
+reach. This chapter lays the designs side by side and measures the starting point, so that
+the rest of Part I can say what each step has gained.
 
 **In this chapter you will learn:**
 
 - the four usual ways to represent a multivector: dense, sparse, typed and as a matrix;
-- where the time goes in a product, and which part of it is avoidable;
-- how to compare two libraries without fooling yourself;
-- the baseline of `bladeworks`, which the next three chapters try to beat.
-
-## Counting before measuring
-
-A dense product in an algebra with $n$ basis vectors has $4^n$ pairs of blades: 64 for space,
-256 for `Pga3`, 1024 for `Cga3`. In `Pga3` a quarter of them vanish, because both blades
-contain $\mathbf{e}_0$ and $\mathbf{e}_0^2 = 0$, which leaves 192. Counting multiplications
-is a first estimate, not a prediction: memory, branches and the compiler matter as much.
+- what each of them costs for the same product;
+- where the time in a product goes, and which part of it can be avoided;
+- how to compare two designs without fooling yourself;
+- the baseline of `bladeworks`, which the next chapters try to beat.
 
 ## Four representations
 
-- *Dense:* an array of $2^n$ numbers, as in Volume 1. Simple, and mostly zeros in practice.
-- *Sparse:* a list of (blade, coefficient) pairs. Good for high dimensions and symbolic work,
-  bad for small ones, since every product allocates or sorts.
-- *Typed:* one type for each useful combination of grades. No stored zeros; many product
-  implementations. Chapters 2 and 3.
-- *Matrices:* a representation of the algebra, like the Pauli matrices of Volume 1,
-  Chapter 9. Reuses fast linear algebra, but hides the grades and stores redundant numbers.
+Take one product, for example that of two rotors of space. What has to be in memory before
+it can be computed?
 
-A table will compare them by memory for a motor, products per pair and what the compiler can
-check.
+**Dense.** The type `Multivector<A>` of Volume 1 stores a coefficient for every blade of the
+algebra, $2^n$ of them, whether it is zero or not. One type holds everything: vectors,
+rotors, motors, spheres, and sums that nobody has a name for. Its product is one loop for
+all algebras. In exchange, most of what it stores is usually zero. A motor fills 8 of 16
+places in `Pga3`, and a sphere 5 of 32 in `Cga3`.
+
+**Sparse.** One can store a list of terms instead, each with its blade and its coefficient.
+The library now has such a type, and we need it soon for something else:
+
+```rust
+{{#include ../../../bladeworks/src/sparse.rs:sparse}}
+```
+
+The product is the one you know: all pairs of terms, the sign from the table, and equal
+blades added up. The list is a `BTreeMap`, so the terms are always in the same order. There
+is one difference in the requirements. The dense type copies its numbers freely and asks for
+`Scalar`, which includes `Copy`. The sparse one asks for less:
+
+```rust
+{{#include ../../../bladeworks/src/sparse.rs:coefficient}}
+```
+
+So its coefficients may own memory. In Chapter 3 they will be polynomials, and in Chapter 5
+exact sums of floats. For ordinary numbers in small algebras it is a bad deal. Every product
+allocates memory for its result, and that alone takes longer than the whole arithmetic.
+Sparse multivectors are at their best where dense ones are impossible: an algebra with 30
+basis vectors has $2^{30}$ blades, more than a billion, and each dense element would take
+8 gigabytes.
+
+**Typed.** The types `Vector3`, `Bivector3` and `Rotor3` of Volume 1, Part II have fields
+for the coefficients that can be different from zero, and no others. *Which grades are
+there* is part of the type, and is decided before the program runs. The price is the number
+of types and of products between them. Each has to be written, by a person (Chapter 2) or by
+a program (Chapter 3).
+
+**Matrices.** Volume 1, Chapter 9 found three matrices that multiply like
+$\mathbf{e}_1$, $\mathbf{e}_2$ and $\mathbf{e}_3$, the matrices of Pauli. With them, every
+multivector of space is a 2×2 matrix of complex numbers, and the geometric product is the
+product of matrices:
+
+```rust
+{{#include ../../code/examples/ch01_four_ways.rs:matrix}}
+```
+
+There is such a matrix representation for each of our algebras. It lets you use the fast
+matrix libraries that exist already. But look at the entries. The scalar part and the
+$\mathbf{e}_3$ part are mixed into the same number, and to read off a grade you have to take
+the matrix apart again.
+
+## The same product, four times
+
+The program `ch01_four_ways` multiplies the same elements in all four ways and checks that
+the results agree. The numbers are of the type `Counted`, which you know from Volume 1,
+Chapter 22: it counts how often it is multiplied. The first pair of columns is for two
+elements with all eight coefficients, the second for two rotors:
+
+```text
+{{#include ../../code/output/ch01_four_ways.txt}}
+```
+
+For arbitrary elements, the matrices win with half of the multiplications. That is no error.
+Multiplying complex numbers in a table is a cleverer way to compute the same 64 products of
+coefficients, just as there are clever ways to multiply large matrices. For large algebras
+the advantage grows. A library that must multiply *arbitrary* elements of a 10-dimensional
+algebra should use matrices, or one of the fast methods that correspond to them.
+
+For rotors the picture turns around. The matrix does not know that half of the coefficients
+are zero. It cannot see it either, because every entry of the matrix of a rotor is
+different from zero. The other three need 16 multiplications: the dense product because it
+tests for zero, the sparse one because the zeros are not in its list, and the typed one
+because nobody ever wrote the superfluous products down.
+
+And in practice, we nearly always multiply elements of a known kind. In this volume,
+no task ever starts from a multivector in which all grades are present. For the design of a
+library, this is the most important observation, and the next two chapters start from it.
+
+| | Memory for a motor | Any element? | Grades visible? | What the compiler checks |
+|---|---|---|---|---|
+| dense | 128 bytes | yes | yes, at run time | the algebra |
+| sparse | a list, on the heap | yes | yes, at run time | the algebra |
+| typed | 64 bytes | no | yes, in the type | the algebra and the grades |
+| matrix | 256 bytes | yes | no | the size of the matrix |
+
+(The matrix in the last row is a 4×4 matrix of complex numbers with 16 bytes each. There are
+smaller representations for motors, but not one that shows the grades.)
 
 ## Where the time goes
 
-Take the engine apart: iterating over blades, testing for zero, counting swaps, looking up
-squares, adding. Replace the sign computation by a constant table indexed by two bit
-patterns, and then make the loop bounds visible to the compiler. Each change is measured on
-its own.
+Two motors need 48 multiplications. A modern processor core can start several of them in
+each cycle, and has more than three billion cycles per second. So the arithmetic alone
+should take only a few nanoseconds. The engine takes about eighty. What does it do in the
+rest of the time?
+
+To find out, we take the product apart and remove one task after the other. Here are two
+simpler versions of the product of two motors, stored densely as 16 numbers:
+
+```rust
+{{#include ../../code/examples/ch01_baseline.rs:steps}}
+```
+
+The first one, `all_pairs`, multiplies all 256 pairs and never asks whether a number is
+zero. The table contains the signs as floats, with 0 where the product vanishes. The second,
+`listed`, runs through a list of the 48 pairs that count, prepared before the measurement:
+
+```rust
+{{#include ../../code/examples/ch01_baseline.rs:list}}
+```
+
+A third version has no loop at all. The 48 products are written out in the source. It stems
+from Chapter 3, where a program writes it.
+
+| Product of two motors | Median | Fastest to slowest |
+|---|---|---|
+| the engine: test for zero, look up the sign | 78 ns | 69 to 84 |
+| all 256 pairs, no test | 96 ns | 94 to 117 |
+| the list of 48 pairs | 37 ns | 34 to 52 |
+| 48 products, written out | 5.8 ns | 5.1 to 6.9 |
+
+(Apple M4 Pro, Rust 1.101, release build. How these numbers are made is described in
+Appendix B.)
+
+Look at the last two rows. They do the same 48 multiplications and the same additions, and
+one takes six times as long as the other. The difference is *finding* the numbers. The
+list has to be read from memory, the three places in it have to be checked against the
+length of the arrays, and, worst of all, the compiler does not know that two neighboring
+entries of the list write to different places. So it must do one after the other. When the
+products are written out, all places are known. The compiler puts the numbers into
+registers, and lets the processor compute several of them at the same time.
+
+This confirms what Volume 1 suspected: *the multiplications are not the problem*. A better
+loop is not going to help much either. The gain comes from having no loop.
 
 ## A fair comparison
 
-The same input, the same result to rounding, the same number type; the time for a whole task
-(transform a thousand points) instead of a single product; the compile time and the size of
-the program reported next to the speed. Appendix B has the method, Appendix A the libraries.
+It is easy to win a comparison if you are allowed to set it up. These are the rules for the
+rest of this volume:
 
-## At work: a baseline
+- **The same task.** Two programs are compared by what a user wants, such as "move a
+  thousand points", not by an operation that only one of them has.
+- **The same result.** Before the times, the results are compared, and the largest
+  difference is part of the output.
+- **The same numbers.** Single precision against single precision.
+- **Counts and times.** Counts are the same on every machine and are checked in the tests of
+  the book. Times are measured on one machine, which is named, and are not checked. The
+  programs print them only if you start them with the word `times`.
+- **Overlap is a tie.** Every time comes with the fastest and the slowest of 21 samples. If
+  the ranges of two programs overlap, neither has won.
 
-`ch01_baseline` runs four tasks with the engine as Volume 1 left it: composing motors,
-transforming points, intersecting planes and one conformal task. The same tasks return at
-the end of Chapters 2, 3 and 4.
+There is a sixth rule that no program can check. The author of a comparison knows one side
+better than the other. In this volume that side is geometric algebra, and the ordinary
+solutions with vectors and matrices deserve the more suspicious look whenever they lose.
 
-## Open questions
+## At work: the baseline
 
-- The program prints timings, so its output cannot be compared with a snapshot. Print
-  operation counts in the checked output and keep timings in a separate table with the
-  machine named?
-- Which outside library, if any, joins the comparison? It must be maintained and easy to
-  build (Appendix A).
-- Volume 1, Chapter 22 has already replaced the swap counting by a constant table (module
-  `table`) and measured the gain. Start from there, with its numbers as the baseline.
+Four tasks will come back at the end of the next chapters. They are written once, for any
+type of numbers, so that the same code can be counted and timed:
+
+```rust
+{{#include ../../code/examples/ch01_baseline.rs:tasks}}
+```
+
+The first three use `Pga3`: compose two motors, move a point with $M P \widetilde{M}$, and
+find the point in which a line meets a plane. The last one is conformal: three spheres meet
+in two points, and the outer product of three vectors of `Cga3` finds them, as a surveyor
+does with three distances. Two details matter for measuring. Every task works on a thousand
+different inputs, since a single one would be cached in every possible way. And every result
+goes through `black_box`, or the compiler would notice that nobody reads it, and leave out
+the work.
+
+```text
+{{#include ../../code/output/ch01_baseline.txt:1:5}}
+```
+
+The middle column counts the pairs that the engine visits and the right one those that it
+multiplies. For the spheres, 50 multiplications hide among 2048 candidates. The times:
+
+| For one item | Median | Fastest to slowest |
+|---|---|---|
+| compose two motors | 78 ns | 69 to 84 |
+| move a point | 163 ns | 141 to 189 |
+| meet a line in a plane | 46 ns | 35 to 54 |
+| meet three spheres | 251 ns | 242 to 288 |
+
+The times follow the middle column more than the right one. Meeting a line in a plane needs
+only 12 multiplications, a quarter of what the motors need, but more than half of their
+time.
+
+Is this slow? It depends on what you do. A program that finds the position of a satellite
+once per second can compute with this engine for the rest of its life. All programs of
+Volumes 1 to 3 did, and their longest runs take seconds. A laser scanner that delivers a
+million points per second would need a sixth of a second for each second of data, only to
+move the points once. That is a processor core at work for something that should cost
+nearly nothing.
+
+So speed is not a virtue in itself. It decides which tasks a tool can be used for. The
+engine stays, for another reason too: it is so simple that one can trust it, and it will be
+the judge for all the faster code to come.
+
+## Common confusions
+
+**"Sparse is efficient because zeros cost nothing."** Zeros cost little in an array of 16
+numbers. Lists cost a lot: memory has to be allocated, and the processor cannot guess where
+the next term is. Sparse structures pay off when nearly everything is zero *and* the size is
+large.
+
+**"Matrices are faster since the hardware is made for them."** The hardware is made for long
+rows of independent numbers. Whether they are entries of a matrix or coefficients of a motor
+is unknown to it. Chapter 4 makes use of this.
+
+**"The engine with a table is the end of the line for general code."** A loop over all pairs
+is. General *source* code is not: it can be specialized for each type before the program
+runs, by the compiler or by a generator.
+
+## Summary
+
+- A multivector can be stored densely, as a list of terms, in a type for its grades, or as a
+  matrix. Dense storage is simple, lists serve large algebras and unusual coefficients,
+  types know their grades, and matrices are best for arbitrary elements.
+- For two rotors, the matrix needs 32 multiplications and the others 16. For arbitrary
+  elements of the same algebra it is 32 against 64.
+- In a small product most of the time goes into finding the numbers, not into multiplying
+  them. Two motors take 78 ns in the engine and 6 ns if the 48 products are written out.
+- A comparison names the task, checks the results, counts, gives the spread of the times,
+  and names the machine.
+- The slow engine remains as the reference for tests.
+
+## Exercises
+
+1. How many numbers does a dense multivector of `Cga3` store, and how many of them are used
+   by a sphere, a circle, a pair of points and a motor? *Hint:* the grades are 1, 2, 3, and
+   0, 2, 4 together. The numbers of blades are those in Pascal's triangle.
+
+2. Count the additions in `ch01_four_ways` as well. Who needs the fewest for two rotors?
+   *Hint:* `count` already returns them. Not every addition is necessary: the first one adds
+   to zero.
+
+3. `all_pairs` is slower than the engine, although it does nothing but arithmetic. Estimate
+   how many operations it does, and compare with the 48 that are needed. *Hint:* each of the
+   256 pairs has two multiplications and one addition.
+
+4. Write the product of two sparse multivectors so that it collects all terms in a `Vec`,
+   sorts them by blade and adds neighbors. Is it faster than the `BTreeMap` for small
+   algebras? *Hint:* `sort_unstable_by_key` and `chunk_by`. Measure with
+   `volume_4::timing::measure`.
+
+5. In an algebra with 30 basis vectors that square to 1, multiply
+   $1 + \mathbf{e}_1\mathbf{e}_{30}$ by itself with `Sparse`. What do you expect? What would
+   the dense type need? *Hint:* the macro `algebra!` accepts such an algebra, and
+   `Blade::from_bits(1 | 1 << 29)` is the plane. For more than five basis vectors, the signs
+   come from the counting of Volume 1, Chapter 10 instead of the table.
+
+6. Take a library from Appendix A that you can build, and find out which of the four
+   representations it uses. *Hint:* look at the definition of its type for a rotor or a
+   motor, and at what is stored in it.

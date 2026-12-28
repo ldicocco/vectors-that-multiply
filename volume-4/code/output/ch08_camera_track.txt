@@ -1,0 +1,12 @@
+exact reports       error in mm   largest acceleration in m/s²
+the motion itself          0.00              2.1
+screw by screw             1.24             37.2
+through all poses          0.04              2.1
+spline                     2.26              2.1
+
+noisy reports       error in mm   largest acceleration in m/s²
+the motion itself          0.00              2.1
+screw by screw             4.48             59.3
+through all poses          4.85              6.3
+spline                     4.19              3.3
+

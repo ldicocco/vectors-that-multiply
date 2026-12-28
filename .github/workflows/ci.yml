@@ -31,16 +31,18 @@ jobs:
       - run: rustup show active-toolchain || rustup toolchain install
       - name: Formatting
         run: |
-          for package in bladeworks figures viewer volume-1/code volume-2/code volume-3/code; do
+          for package in bladeworks figures viewer volume-{1,2,3,4}/code volume-4/gpu; do
             (cd "$package" && cargo fmt --check)
           done
       - name: Lints
         run: |
-          for package in bladeworks figures volume-1/code volume-2/code volume-3/code; do
+          for package in bladeworks figures volume-{1,2,3,4}/code; do
             (cd "$package" && cargo clippy --all-targets)
           done
       - run: cargo test
         working-directory: bladeworks
+      - run: cargo test
+        working-directory: volume-4/code
       - run: cargo doc --no-deps
         working-directory: bladeworks
 

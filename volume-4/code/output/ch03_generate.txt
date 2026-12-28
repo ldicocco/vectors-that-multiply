@@ -1,0 +1,18 @@
+x' for any motor:   12 terms
+x' for length 1:    11 terms
+-2 a0 a2 x2 + 2 a0 a3 x1 + 2 a0 a5 x3 + 2 a1 a2 x1 + 2 a1 a3 x2 - 2 a1 a4 x3 - 2 a2 a2 x0 - 2 a2 a7 x3 - 2 a3 a3 x0 + 2 a3 a6 x3 + x0
+
+function              terms
+compose_rotors           16
+compose                  48
+meet_planes              12
+meet_plane_line          12
+join_points              12
+join_line_point          12
+meet_spheres             20
+meet_circle_sphere       30
+
+multiplications to move a point with a motor
+all terms written out           80
+the matrix                      21
+each point after that            9

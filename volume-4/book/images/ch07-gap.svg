@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="235" viewBox="0 0 530 235" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polygon points="125.00,91.26 170.52,113.08 70.72,115.46" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="125.00,91.26 207.41,147.90 170.52,113.08" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="125.00,91.26 70.72,115.46 45.93,151.76" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="125.00,91.26 130.41,171.80 207.41,147.90" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="125.00,91.26 45.93,151.76 130.41,171.80" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="125.00" cy="91.26" r="3" fill="#475569"/>
+<polygon points="400.00,115.00 500.00,115.00 450.00,28.40" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="400.00,115.00 450.00,28.40 350.00,28.40" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="400.00,115.00 350.00,28.40 300.00,115.00" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="400.00,115.00 300.00,115.00 350.00,201.60" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="400.00,115.00 350.00,201.60 450.00,201.60" fill="#15803d" fill-opacity="0.16" stroke="#15803d" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="400.00" cy="115.00" r="3" fill="#475569"/>
+<polyline points="422.50,153.97 423.33,153.48 424.15,152.97 424.95,152.45 425.75,151.90 426.53,151.35 427.30,150.77 428.06,150.18 428.81,149.57 429.54,148.94 430.26,148.30 430.97,147.65 431.66,146.98 432.34,146.29 433.00,145.59 433.65,144.88 434.28,144.15 434.89,143.41 435.49,142.66 436.08,141.90 436.65,141.12 437.20,140.33 437.73,139.53 438.25,138.71 438.74,137.89 439.23,137.05 439.69,136.21 440.13,135.36 440.56,134.49 440.97,133.62 441.36,132.74 441.73,131.85 442.08,130.95 442.41,130.05 442.72,129.14 443.01,128.22 443.29,127.30 443.54,126.37 443.77,125.43 443.99,124.50 444.18,123.55 444.35,122.60 444.51,121.65 444.64,120.70 444.75,119.74 444.84,118.78 444.91,117.82 444.96,116.86 444.99,115.90" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="444.99,115.90 440.13,125.43 447.68,126.25" fill="#c2410c"/>
+<text x="462.35" y="155.50" text-anchor="middle" fill="#c2410c">missing</text>
+</svg>

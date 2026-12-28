@@ -1,0 +1,13 @@
+            missing angle / area       length of the Laplacian
+corner        mesh     formula           mesh     formula
+outside      0.529       0.529          1.798       1.799
+on top       0.000       0.000          1.430       1.429
+inside      -1.097      -1.099          0.661       0.659
+the missing angles cancel: true
+
+step   error of the corners   surface    volume
+   0                0.01156    56.837    19.285
+   5                0.00788    55.668    19.209
+  10                0.00638    55.231    19.131
+  15                0.00614    54.994    19.053
+  20                0.00667    54.822    18.974

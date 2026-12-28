@@ -1,12 +1,12 @@
 # Volume 4 · Geometric Computing — Outline
 
 **Reader.** Volume 1. Volumes 2 and 3 are not needed; Chapter 12 points to Volume 2 and
-Chapter 14 to Volume 3. More Rust is assumed than in Volume 1: procedural macros, `std::simd`
-or its stable substitutes, a little `wgpu`, all introduced where used.
+Chapter 14 to Volume 3. More Rust is assumed than in Volume 1: generic traits, loops that the
+compiler vectorizes, a little `wgpu`, all introduced where used.
 
-**Library.** `bladeworks` gets specialized types and a code generator. This volume may use
-third-party crates; each chapter that does has a crate of its own. **Status.** All chapters
-are sketches. No game examples: inspection, metrology, robotics, molecules, mapping.
+**Library.** `bladeworks` gets specialized types and a code generator. Only the
+programs for the graphics card (Chapter 4) need third-party crates; they are in `volume-4/gpu/`. **Status.** Complete in the
+first edition. No game examples: inspection, metrology, robotics, molecules, mapping.
 
 ## Part I — Engines
 
@@ -14,8 +14,8 @@ are sketches. No game examples: inspection, metrology, robotics, molecules, mapp
    generated code, matrices; how to compare; measured baselines of `bladeworks`.
 2. **A Type for Every Grade.** Planes, lines, points and motors of `Pga3` as types of their
    own; which operator implementations to write; compile-time shapes on stable Rust.
-3. **Generating Code.** From blade tables to Rust source: a build script, a procedural macro,
-   symbolic simplification; reading the generated assembly.
+3. **Generating Code.** From products as formulas to Rust source: a polynomial type, a generated
+   file with a test that keeps it up to date, sandwiches as matrices.
 4. **Data Layout, SIMD and the GPU.** Structure of arrays; sandwich products on many points;
    the same kernel in WGSL.
 5. **Robust Geometry.** Signs that must be right: orientation tests, error bounds, expansion
@@ -32,22 +32,23 @@ are sketches. No game examples: inspection, metrology, robotics, molecules, mapp
 9. **Robot Arms.** Forward kinematics as a product of exponentials; the Jacobian as a list of
    lines; inverse kinematics; dynamics (recursive Newton–Euler).
 10. **Finding a Pose.** Rotation from vector pairs (Wahba's problem); point clouds; averaging
-    rotations; calibration of a camera on a robot.
+    rotations; calibration of a camera on a robot. Library: `fit`.
 11. **Spheres, Distances and Collisions.** `Cga3` at work: spheres, circles, tangency,
-    trilateration; bounding volumes; when conformal algebra is worth its 32 coefficients.
+    trilateration; capsules; when conformal algebra is worth its 32 coefficients. Library:
+    `round`.
 
 ## Part III — Learning and Information
 
-12. **Optimizing over Motions.** Gradients on rotors and motors; Gauss–Newton; bundle
-    adjustment in small.
-13. **Networks That Respect Geometry.** Equivariance; geometric algebra layers and
-    transformers; a tiny equivariant network trained in Rust.
+12. **Optimizing over Motions.** Gradients on rotors and motors; Gauss–Newton; an attitude
+    filter; bundle adjustment in small. Library: `adjust`.
+13. **Networks That Respect Geometry.** Equivariance; layers made of geometric products; reverse
+    mode; a small network trained in Rust (`volume-4/code/src/net.rs`). Library: `tape`.
 14. **Qubits.** One qubit as a rotor, several as a tensor product of algebras; gates; an honest
-    comparison with state vectors.
+    comparison with state vectors. Library: `qubit`.
 15. **Algebra without Geometry.** Bits, signs and anticommutation: stabilizer codes, fermions
-    (Jordan–Wigner), hyperdimensional computing.
-16. **Capstone: An Inspection Cell.** A robot arm, a camera and a CAD model: calibrate, plan,
-    measure, visualize.
+    (Jordan–Wigner), hyperdimensional computing. Library: `strings`.
+16. **Capstone: An Inspection Cell.** A robot arm, a camera and a part: calibrate, plan,
+    measure, decide; the central part once more with matrices (`volume-4/code/src/cell/`).
 
 ## Appendices
 

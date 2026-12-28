@@ -1,0 +1,5 @@
+steps until the error is below 1e-6      best rate   mean   most
+coefficients, scaled to 1                    0.016   42.5    108
+coefficients, with a penalty                 0.016   43.0    109
+small turns                                  0.069   41.2    104
+small turns, Gauss-Newton                        -    6.3      9

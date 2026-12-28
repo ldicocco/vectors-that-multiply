@@ -1,0 +1,10 @@
+goes along with                 rotations   mirrors
+geometric product               yes         yes
+outer product                   yes         yes
+reverse                         yes         yes
+a weight for each grade         yes         yes
+scaled by its scalar part       yes         yes
+times the volume I              yes         no
+a weight for each coefficient   no          no
+squash each coefficient         no          no
+add a fixed vector              no          no

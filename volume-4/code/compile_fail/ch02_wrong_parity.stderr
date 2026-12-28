@@ -1,0 +1,8 @@
+error[E0308]: mismatched types
+  --> compile_fail/ch02_wrong_parity.rs:40:23
+   |
+40 |     let sum = a * b + c;
+   |                       ^ expected `Graded<Even, G3>`, found `Graded<Odd, G3>`
+   |
+   = note: expected struct `Graded<Even, _>`
+              found struct `Graded<Odd, _>`

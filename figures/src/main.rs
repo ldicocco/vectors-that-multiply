@@ -7,12 +7,15 @@ mod action_figures;
 mod affine_figures;
 mod calculus_figures;
 mod canvas;
+mod computing_figures;
 mod field_figures;
+mod fitting_figures;
 mod geometry_figures;
 mod mechanics_figures;
 mod newton_figures;
 mod plane_figures;
 mod quantum_figures;
+mod shape_figures;
 mod space_figures;
 mod spacetime_figures;
 
@@ -130,6 +133,26 @@ const FIGURES: &[Figure] = &[
     (3, "ch19-sphere", action_field_figures::sphere),
     (3, "ch20-trap", spacetime_figures::trap),
     (3, "ch20-beat", spacetime_figures::beat),
+    (4, "ch01-pairs", computing_figures::pairs),
+    (4, "ch04-layouts", computing_figures::layouts),
+    (4, "ch05-orientation", computing_figures::orientation),
+    (4, "ch06-pinhole", computing_figures::pinhole),
+    (4, "ch07-gap", shape_figures::gap),
+    (4, "ch08-paths", shape_figures::paths),
+    (4, "ch08-tracks", shape_figures::tracks),
+    (4, "ch09-arm", shape_figures::arm),
+    (4, "ch10-stars", fitting_figures::stars),
+    (4, "ch10-scans", fitting_figures::scans),
+    (4, "ch11-beacons", fitting_figures::beacons),
+    (4, "ch11-capsules", fitting_figures::capsules),
+    (4, "ch12-steps", fitting_figures::steps),
+    (4, "ch12-pattern", fitting_figures::pattern),
+    (4, "ch14-walk", fitting_figures::walk),
+    (4, "ch14-teleport", fitting_figures::teleport),
+    (4, "ch15-answers", fitting_figures::answers),
+    (4, "ch15-chain", fitting_figures::chain),
+    (4, "ch16-cell", fitting_figures::cell),
+    (4, "ch16-verdicts", fitting_figures::verdicts),
 ];
 
 fn main() -> io::Result<()> {

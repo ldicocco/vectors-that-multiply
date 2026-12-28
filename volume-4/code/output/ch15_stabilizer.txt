@@ -1,0 +1,28 @@
+error   changed answers
+XIIII   0001
+YIIII   1011
+ZIIII   1010
+IXIII   1000
+IYIII   1101
+IZIII   0101
+IIXII   1100
+IIYII   1110
+IIZII   0010
+IIIXI   0110
+IIIYI   1111
+IIIZI   1001
+IIIIX   0011
+IIIIY   0111
+IIIIZ   0100
+different patterns: 16 of 16
+
+error of a qubit   error of five, after repair
+            20%                   24.91%
+            10%                    7.93%
+             3%                    0.84%
+             1%                    0.09%
+
+100 qubits in 4800 bytes
+run 1: 0 of them say 1
+run 2: 100 of them say 1
+run 3: 0 of them say 1

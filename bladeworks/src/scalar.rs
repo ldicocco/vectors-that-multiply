@@ -36,6 +36,14 @@ impl Scalar for i64 {
 }
 // ANCHOR_END: scalar
 
+// ANCHOR: single
+/// Single precision, for graphics cards and large point clouds (Volume 4, Chapter 4).
+impl Scalar for f32 {
+    const ZERO: Self = 0.0;
+    const ONE: Self = 1.0;
+}
+// ANCHOR_END: single
+
 // ANCHOR: real
 /// Scalars with division and the functions of a pocket calculator.
 ///

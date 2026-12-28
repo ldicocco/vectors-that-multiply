@@ -1,0 +1,8 @@
+steps: 8 and 7
+the same holes, up to a nanometer: true
+
+lines of code     motors   matrices
+equations             26         25
+mark                  24         36
+rim                   31         35
+after                 32         28

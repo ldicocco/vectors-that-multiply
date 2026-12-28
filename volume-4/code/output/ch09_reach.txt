@@ -1,0 +1,27 @@
+tool at 0.647 e1 + 0.404 e2 + 0.582 e3
+joint   axis                     velocity of the tool for 1 rad/s
+    1    0.000  0.000  1.000     -0.404  0.647  0.000
+    2   -0.479  0.878  0.000      0.160  0.087 -0.661
+    3   -0.479  0.878  0.000     -0.325 -0.178 -0.427
+    4    0.724  0.396 -0.565     -0.009  0.069  0.037
+    5   -0.116  0.877  0.466     -0.099 -0.014  0.002
+    6   -0.082  0.459 -0.885     -0.000  0.000  0.000
+
+found 98% of 1000 poses, in 11 steps on average
+
+search:     29    23    11    34    52   -17
+all ways to the same pose:
+            29    23    11    34    52   -17   true
+            29    23    11  -146   -52   163   true
+            29   112   169    56   148    57   true
+            29   112   169  -124  -148  -123   true
+          -151  -105   -17  -143   132    32   true
+          -151  -105   -17    37  -132  -148   true
+          -151   -40  -163  -150    62   -10   true
+          -151   -40  -163    30   -62   170   true
+
+bend of the wrist   fastest joint, to move the tool sideways with 0.1 m/s
+            45°        9.0° per second
+            15°       24.5° per second
+             5°       72.7° per second
+             1°      363.1° per second

@@ -38,6 +38,17 @@ impl Random {
         (self.next_u64() % 19) as i64 - 9
     }
 
+    /// A measuring error: normally distributed, with mean 0 and standard deviation 1.
+    pub fn normal(&mut self) -> f64 {
+        // The sum of twelve numbers comes close enough, and is the same on every computer.
+        (0..12).map(|_| self.between(-0.5, 0.5)).sum()
+    }
+
+    /// Three independent measuring errors, one for each axis.
+    pub fn normal3(&mut self) -> Vector3 {
+        Vector3::new(self.normal(), self.normal(), self.normal())
+    }
+
     /// A vector of the plane with components between -10 and 10.
     pub fn vector2(&mut self) -> Vector2 {
         Vector2::new(self.between(-10.0, 10.0), self.between(-10.0, 10.0))
@@ -67,5 +78,15 @@ mod tests {
             assert!((-9..=9).contains(&a.digit()));
             b.digit();
         }
+    }
+
+    #[test]
+    fn errors_have_mean_zero_and_deviation_one() {
+        let mut random = Random::new(8);
+        let errors: Vec<f64> = (0..100_000).map(|_| random.normal()).collect();
+        let mean = |power| {
+            errors.iter().map(|e| e.powi(power)).sum::<f64>() / errors.len() as f64
+        };
+        assert!(mean(1).abs() < 0.01 && (mean(2) - 1.0).abs() < 0.02);
     }
 }

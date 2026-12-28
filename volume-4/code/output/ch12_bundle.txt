@@ -1,0 +1,12 @@
+632 measured numbers, 228 unknowns
+
+step   typical error, in units of the expected one
+   0     764.9197
+   1      19.8434
+   2       1.3581
+   3       0.9758
+   4       0.9758
+   5       0.9758
+
+points:  error 0.0703 mm, expected 0.0964 mm
+cameras: error 0.0395°, expected 0.0729°

@@ -349,7 +349,7 @@ After 100,000 steps the error is still tiny, and one repair removes it.
 **Computer science.** You have seen the main uses already. The pose of a camera or a robot's
 hand is a motor. The step from one joint of an arm to the next is a motor, and the whole arm
 is a product of motors (Volume 4, Chapter 9). Two scans of the same object, taken from two
-positions, differ by a motor, and finding it is a problem in Volume 4, Chapter 12.
+positions, differ by a motor, and finding it is a problem in Volume 4, Chapter 10.
 
 **Physics.** Bivectors of `Pga3` describe more than positions. A moving rigid body has at
 every moment a rate $\Theta$, the logarithm of a tiny motion divided by the time. By the

@@ -1,0 +1,15 @@
+[package]
+name = "point-cloud-gpu"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Volume 4, Chapter 4 of Vectors That Multiply: a point cloud on the graphics card"
+publish = false
+
+[dependencies]
+bladeworks = { path = "../../bladeworks" }
+bytemuck = "1.25"
+pollster = "1"
+wgpu = "30"
+
+[workspace]

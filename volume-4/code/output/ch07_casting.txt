@@ -1,0 +1,15 @@
+cells    corners  triangles    mass in g
+   18       1002       2004        943.5
+   36       4516       9036       1086.4
+   72      18892      37788       1114.6
+  144      78094     156192       1121.0
+
+open edges:          0
+the areas cancel:    true
+curvature in turns:  -2, so 2 bores
+center of mass:      2.88 e1 + 0.48 e2 cm
+force on the shaft:  809 N
+principal moments, in g cm²:
+     4399  around 0.986 e1 + 0.164 e2
+    26930  around -0.164 e1 + 0.986 e2
+    29037  around 1.000 e3

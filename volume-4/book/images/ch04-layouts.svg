@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="198" viewBox="0 0 640 198" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="5.00" y="25.75" text-anchor="start" fill="#475569">points one after the other</text>
+<path d="M6.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="17.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₀</text>
+<path d="M31.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="42.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₀</text>
+<path d="M56.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="67.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₀</text>
+<path d="M81.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="92.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₁</text>
+<path d="M106.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="117.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₁</text>
+<path d="M131.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="142.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₁</text>
+<path d="M156.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="167.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₂</text>
+<path d="M181.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="192.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₂</text>
+<path d="M206.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="217.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₂</text>
+<path d="M231.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="242.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₃</text>
+<path d="M256.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="267.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₃</text>
+<path d="M281.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="292.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₃</text>
+<path d="M306.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="317.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₄</text>
+<path d="M331.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="342.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₄</text>
+<path d="M356.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="367.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₄</text>
+<path d="M381.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="392.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₅</text>
+<path d="M406.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="417.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₅</text>
+<path d="M431.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="442.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₅</text>
+<path d="M456.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="467.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₆</text>
+<path d="M481.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="492.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₆</text>
+<path d="M506.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="517.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₆</text>
+<path d="M531.25,37.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="542.50" y="53.25" text-anchor="middle" fill="#1d4ed8">𝑥₇</text>
+<path d="M556.25,37.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="567.50" y="53.25" text-anchor="middle" fill="#15803d">𝑦₇</text>
+<path d="M581.25,37.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="592.50" y="53.25" text-anchor="middle" fill="#c2410c">𝑧₇</text>
+<text x="5.00" y="90.75" text-anchor="start" fill="#475569">three rows</text>
+<path d="M6.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="17.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₀</text>
+<path d="M31.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="42.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₁</text>
+<path d="M56.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="67.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₂</text>
+<path d="M81.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="92.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₃</text>
+<path d="M106.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="117.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₄</text>
+<path d="M131.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="142.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₅</text>
+<path d="M156.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="167.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₆</text>
+<path d="M181.25,102.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="192.50" y="118.25" text-anchor="middle" fill="#1d4ed8">𝑥₇</text>
+<path d="M206.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="217.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₀</text>
+<path d="M231.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="242.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₁</text>
+<path d="M256.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="267.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₂</text>
+<path d="M281.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="292.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₃</text>
+<path d="M306.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="317.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₄</text>
+<path d="M331.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="342.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₅</text>
+<path d="M356.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="367.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₆</text>
+<path d="M381.25,102.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="392.50" y="118.25" text-anchor="middle" fill="#15803d">𝑦₇</text>
+<path d="M406.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="417.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₀</text>
+<path d="M431.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="442.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₁</text>
+<path d="M456.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="467.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₂</text>
+<path d="M481.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="492.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₃</text>
+<path d="M506.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="517.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₄</text>
+<path d="M531.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="542.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₅</text>
+<path d="M556.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="567.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₆</text>
+<path d="M581.25,102.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="592.50" y="118.25" text-anchor="middle" fill="#c2410c">𝑧₇</text>
+<text x="5.00" y="155.75" text-anchor="start" fill="#475569">blocks, here of four points</text>
+<path d="M6.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="17.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₀</text>
+<path d="M31.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="42.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₁</text>
+<path d="M56.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="67.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₂</text>
+<path d="M81.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="92.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₃</text>
+<path d="M106.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="117.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₀</text>
+<path d="M131.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="142.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₁</text>
+<path d="M156.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="167.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₂</text>
+<path d="M181.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="192.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₃</text>
+<path d="M206.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="217.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₀</text>
+<path d="M231.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="242.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₁</text>
+<path d="M256.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="267.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₂</text>
+<path d="M281.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="292.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₃</text>
+<path d="M306.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="317.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₄</text>
+<path d="M331.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="342.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₅</text>
+<path d="M356.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="367.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₆</text>
+<path d="M381.25,167.50h22.50v22.50h-22.50z" fill="#1d4ed8" fill-opacity="0.18"/>
+<text x="392.50" y="183.25" text-anchor="middle" fill="#1d4ed8">𝑥₇</text>
+<path d="M406.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="417.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₄</text>
+<path d="M431.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="442.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₅</text>
+<path d="M456.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="467.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₆</text>
+<path d="M481.25,167.50h22.50v22.50h-22.50z" fill="#15803d" fill-opacity="0.18"/>
+<text x="492.50" y="183.25" text-anchor="middle" fill="#15803d">𝑦₇</text>
+<path d="M506.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="517.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₄</text>
+<path d="M531.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="542.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₅</text>
+<path d="M556.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="567.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₆</text>
+<path d="M581.25,167.50h22.50v22.50h-22.50z" fill="#c2410c" fill-opacity="0.18"/>
+<text x="592.50" y="183.25" text-anchor="middle" fill="#c2410c">𝑧₇</text>
+</svg>

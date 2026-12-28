@@ -1,0 +1,7 @@
+error in degrees      typical   at the end
+directions only          9.64        17.44
+gyroscope only           7.13        10.80
+everything               0.80         1.53
+
+903 unknowns, 6 steps
+offset of the gyroscope: found, except for 0.162 degrees per second

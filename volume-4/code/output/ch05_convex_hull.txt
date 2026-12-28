@@ -1,0 +1,8 @@
+200 marks on a road, 100 roads       plain    exact
+corners of all fences                  947     1155
+corners that do not turn left            0        0
+marks outside of their fence           897        0
+roads with a wrong fence                93        0
+
+marks on a road:    12570 of 19800 signs were certain at once
+scattered marks:    9998 of 9998

@@ -1,0 +1,8 @@
+with the two bits:
+  bits 00, 10, 01, 11: [990, 989, 1011, 1010]
+  always the same arrow: true
+  length of the mean arrow: 1.00
+without the two bits:
+  bits 00, 10, 01, 11: [975, 1000, 998, 1027]
+  always the same arrow: false
+  length of the mean arrow: 0.01

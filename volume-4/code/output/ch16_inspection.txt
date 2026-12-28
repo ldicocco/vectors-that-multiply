@@ -1,0 +1,21 @@
+hole   place, off by     diameter, off by   verdict     (in mm)
+   1   0.000 ± 0.000      0.008 ± 0.003   Good
+   2   0.004 ± 0.008      0.013 ± 0.004   Good
+   3   0.029 ± 0.008      0.076 ± 0.003   Bad
+   4   0.150 ± 0.006      0.011 ± 0.004   Bad
+   5   0.037 ± 0.004      0.024 ± 0.004   Good
+   6   0.089 ± 0.007      0.012 ± 0.004   Open
+
+hole   true deviations   good   open   bad   in 100 runs
+   1   0.000     0.008    100      0     0
+   2   0.020     0.012    100      0     0
+   3   0.036     0.080      0      0   100
+   4   0.158     0.010      0      0   100
+   5   0.036     0.024    100      0     0
+   6   0.092     0.006      7     93     0
+
+errors of                typical error in µm: place   diameter
+the image                                      3.6        3.6
+the arm                                        1.7        0.9
+both                                           4.0        3.6
+both, arm believed                             7.2        3.5

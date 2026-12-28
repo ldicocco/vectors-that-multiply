@@ -1,0 +1,12 @@
+corner    join and meet       matrix
+(0, 0)    520.00  360.00    520.00  360.00
+(4, 0)    668.95  378.64    668.95  378.64
+(4, 3)    668.95  530.68    668.95  530.68
+(0, 3)    520.00  540.00    520.00  540.00
+
+the rows vanish at 1479.10 e1 + 480.00 e2
+the two images meet: true
+in this point:       true
+
+a point behind the camera: None
+join and meet alone:       Some(Vector3 { x: -0.2, y: -0.0, z: 1.0 })

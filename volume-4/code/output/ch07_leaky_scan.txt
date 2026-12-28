@@ -1,0 +1,5 @@
+missing   wrong by counting   wrong by winding   triangles or groups asked
+    0 %               2                  2            278 of 34808
+    1 %               9                  2            282 of 34449
+    5 %              56                  2            302 of 33037
+   20 %             225                  2            281 of 27872

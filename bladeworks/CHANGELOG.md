@@ -27,6 +27,14 @@ The first version, 0.1.0, is not published yet.
 - Static fields, field lines and the energy of a field: `fields`.
 - Spacetime: `spacetime`, with observers, boosts, momentum and travelers in a field.
 - Spin and two-state systems: `spinor`.
+- Planes, lines, points and motors as types of their own: `rigid`, with the traits `Meet`,
+  `Join` and `Movable`.
+- Other engines: `sparse` for large algebras, `symbolic` and `generated` for code that is
+  written by a program, `batch` for many points, `exact` for signs that are always right.
+- Cameras, rays, meshes, paths and robot arms: `camera`, `mesh`, `path`, `linkage`.
+- Fitting and optimization: `least_squares`, `fit`, `round`, `adjust`, `tape`.
+- Qubits and Pauli strings: `qubit`, `strings`.
+- `Scalar` for `f32`, and normally distributed random numbers.
 - Multivectors can be divided by a number, and `sum()` and `product()` work on iterators of
   them.
 - `dual::partials` and `dual::second_partials`.

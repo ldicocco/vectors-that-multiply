@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.6, ranksep=1.1, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", arrowsize=0.7, fontname="Helvetica", fontsize=11, fontcolor="#475569"];
+  x [label="x = 3\nslope 5", color="#1d4ed8", fillcolor="#dbeafe"];
+  y [label="y = 4\nslope 3", color="#1d4ed8", fillcolor="#dbeafe"];
+  p [label="x y = 12\nslope 1"];
+  s [label="x y + x = 15\nslope 1", color="#c2410c", fillcolor="#ffedd5"];
+  x -> p [label="4"];
+  y -> p [label="3"];
+  p -> s [label="1"];
+  x -> s [label="1"];
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="742" height="238" viewBox="0 0 742 238" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="140.00,45.50 413.00,45.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="455.00,45.50 483.00,45.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="129.50" y="50.00" text-anchor="end" fill="#475569">secret</text>
+<polyline points="140.00,115.50 175.00,115.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="217.00,115.50 343.00,115.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="385.00,115.50 483.00,115.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="129.50" y="120.00" text-anchor="end" fill="#475569">0</text>
+<polyline points="140.00,185.50 245.00,185.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287.00,185.50 560.00,185.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="602.00,185.50 630.00,185.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="672.00,185.50 700.00,185.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="129.50" y="190.00" text-anchor="end" fill="#475569">0</text>
+<polygon points="175.00,136.50 217.00,136.50 217.00,94.50 175.00,94.50" fill="#1d4ed8" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="196.00" y="120.00" text-anchor="middle" fill="#1d4ed8">H</text>
+<polyline points="266.00,115.50 266.00,164.50" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="266.00" cy="115.50" r="3" fill="#1d4ed8"/>
+<polygon points="245.00,206.50 287.00,206.50 287.00,164.50 245.00,164.50" fill="#1d4ed8" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="266.00" y="190.00" text-anchor="middle" fill="#1d4ed8">X</text>
+<polyline points="364.00,45.50 364.00,94.50" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="364.00" cy="45.50" r="3" fill="#1d4ed8"/>
+<polygon points="343.00,136.50 385.00,136.50 385.00,94.50 343.00,94.50" fill="#1d4ed8" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="364.00" y="120.00" text-anchor="middle" fill="#1d4ed8">X</text>
+<polygon points="413.00,66.50 455.00,66.50 455.00,24.50 413.00,24.50" fill="#1d4ed8" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="434.00" y="50.00" text-anchor="middle" fill="#1d4ed8">H</text>
+<polygon points="483.00,136.50 525.00,136.50 525.00,94.50 483.00,94.50" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="504.00" y="120.00" text-anchor="middle" fill="#c2410c">?</text>
+<polyline points="525.00,115.50 581.00,115.50" fill="none" stroke="#c2410c" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="581.00,115.50 581.00,164.50" fill="none" stroke="#c2410c" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="560.00,206.50 602.00,206.50 602.00,164.50 560.00,164.50" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="581.00" y="190.00" text-anchor="middle" fill="#c2410c">X</text>
+<polygon points="483.00,66.50 525.00,66.50 525.00,24.50 483.00,24.50" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="504.00" y="50.00" text-anchor="middle" fill="#c2410c">?</text>
+<polyline points="525.00,45.50 651.00,45.50" fill="none" stroke="#c2410c" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="651.00,45.50 651.00,164.50" fill="none" stroke="#c2410c" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="630.00,206.50 672.00,206.50 672.00,164.50 630.00,164.50" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="651.00" y="190.00" text-anchor="middle" fill="#c2410c">Z</text>
+<text x="707.00" y="190.00" text-anchor="start" fill="#475569">secret</text>
+</svg>

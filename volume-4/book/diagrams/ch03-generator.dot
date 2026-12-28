@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.45, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", arrowsize=0.7, fontname="Helvetica", fontsize=11, fontcolor="#475569"];
+  table  [label="table of blades"];
+  engine [label="sparse engine\nwith letters", color="#15803d", fillcolor="#dcfce7"];
+  forms  [label="formulas", color="#1d4ed8", fillcolor="#dbeafe"];
+  rust   [label="generated.rs", color="#c2410c", fillcolor="#ffedd5"];
+  dense  [label="dense engine\nwith whole numbers", color="#15803d", fillcolor="#dcfce7"];
+  test   [label="equal?", color="#7e22ce", fillcolor="#f3e8ff"];
+  table -> engine -> forms -> rust -> test;
+  table -> dense -> test;
+}

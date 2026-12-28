@@ -1,0 +1,16 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.5, ranksep=1.0, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", arrowsize=0.7, fontname="Helvetica", fontsize=11, fontcolor="#475569"];
+  plane [label="Plane\n4 numbers", color="#1d4ed8", fillcolor="#dbeafe"];
+  line  [label="Line\n6 numbers", color="#15803d", fillcolor="#dcfce7"];
+  point [label="Point\n4 numbers", color="#7e22ce", fillcolor="#f3e8ff"];
+  motor [label="Motor\n8 numbers", color="#c2410c", fillcolor="#ffedd5"];
+  plane -> line  [label="meet with a plane"];
+  line  -> point [label="meet with a plane"];
+  point -> line  [label="join with a point"];
+  line  -> plane [label="join with a point"];
+  motor -> motor [label="compose"];
+  line  -> motor [label="exp"];
+  motor -> line  [label="log"];
+}

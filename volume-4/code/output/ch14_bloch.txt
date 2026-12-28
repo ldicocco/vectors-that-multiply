@@ -1,0 +1,16 @@
+gate   arrow of the qubit         chance of 1
+H       1.000  0.000  0.000       0.500
+T       0.707  0.707  0.000       0.500
+S      -0.707  0.707  0.000       0.500
+H       0.000 -0.707 -0.707       0.854
+X       0.000  0.707  0.707       0.146
+from the two complex numbers: 0.854 and 0.146
+
+100 gates, one by one: 100 pulses
+merged: 2 pulses, wrong by less than 1e-9°: true
+
+too strong by   arrow after X   after X in three parts
+          0%        -1.00000          -1.00000
+          2%        -0.99803          -1.00000
+          5%        -0.98769          -0.99992
+         10%        -0.95106          -0.99880

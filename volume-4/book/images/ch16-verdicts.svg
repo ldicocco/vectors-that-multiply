@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="693" height="234" viewBox="0 0 693 234" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="427.00,189.00 427.00,17.50" fill="none" stroke="#c2410c" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="427.00" y="214.50" text-anchor="middle" fill="#c2410c">limit</text>
+<polyline points="112.00,189.00 112.00,17.50" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112.00" y="214.50" text-anchor="middle" fill="#475569">drawing</text>
+<polyline points="203.35,42.00 253.75,42.00" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="228.55" cy="42.00" r="3" fill="#15803d"/>
+<text x="94.50" y="46.50" text-anchor="end" fill="#475569">hole 5</text>
+<text x="665.00" y="46.50" text-anchor="start" fill="#15803d">good</text>
+<polyline points="348.25,101.50 436.45,101.50" fill="none" stroke="#475569" stroke-width="5" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="392.35" cy="101.50" r="3" fill="#475569"/>
+<text x="94.50" y="106.00" text-anchor="end" fill="#475569">hole 6</text>
+<text x="665.00" y="106.00" text-anchor="start" fill="#475569">open</text>
+<polyline points="546.70,161.00 622.30,161.00" fill="none" stroke="#c2410c" stroke-width="5" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="584.50" cy="161.00" r="3" fill="#c2410c"/>
+<text x="94.50" y="165.50" text-anchor="end" fill="#475569">hole 4</text>
+<text x="665.00" y="165.50" text-anchor="start" fill="#c2410c">bad</text>
+</svg>

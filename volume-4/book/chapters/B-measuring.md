@@ -55,8 +55,9 @@ below).
 ## Batches, warm-up and spread
 
 A single rotor product takes less time than reading the clock. So the clock is read before
-and after a *batch* of many calls, and the time is divided. This function does it; it is an
-illustration, not a part of the library:
+and after a *batch* of many calls, and the time is divided. This is the
+idea. The programs of this volume use a version that also finds a suitable number of calls,
+`measure` in `volume-4/code/src/timing.rs`:
 
 ```rust
 use std::hint::black_box;
@@ -153,7 +154,15 @@ print it:
 cargo rustc --release --lib -- --emit asm
 ```
 
-The file is written below `target/release/`, and it is long. Three habits make it readable:
+The file is written below `target/release/`, and it is long.
+
+> [!WARNING]
+> With `--emit asm`, the compiler puts the whole crate into a single unit. Without it, a
+> release build is divided into up to 16 of them, and may inline differently. So the file can
+> show a program that you have not measured. If it matters, disassemble the program itself,
+> with `objdump -d target/release/examples/<name>`.
+
+Three habits make such a listing readable:
 
 - mark the function under study `#[inline(never)]`, so that it exists as a unit of its own;
 - keep it small: one product, arguments by reference, the result by value;

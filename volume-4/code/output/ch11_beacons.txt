@@ -1,0 +1,8 @@
+error in cm            guess   level  height   predicted: level  height
+8 on the walls           7.8     1.6     3.2                1.6     3.1
+8 at the same height    none     1.6     2.2                1.6     2.2
+4 on the walls          10.7     2.5     7.5                2.5     7.4
+4 in a corner           24.8    15.9    11.0               16.1    10.6
+
+receiver: 3.5 m away from the truth
+clock: 5.95 ns away from the truth

@@ -1,0 +1,8 @@
+                 any two elements     two rotors
+                 numbers   times      numbers   times
+dense                  8      64            8      16
+sparse                 8      64            4      16
+matrix                 8      32            8      32
+typed                  –       –            4      16
+
+all results agree: true

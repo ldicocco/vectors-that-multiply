@@ -1,0 +1,7 @@
+for one item              pairs of blades   multiplications
+compose two motors                    256                48
+move a point                          512                68
+meet a line in a plane                256                12
+meet three spheres                   2048                50
+
+pairs of blades in the product of two motors: 48

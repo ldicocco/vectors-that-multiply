@@ -1,0 +1,15 @@
+error[E0277]: the trait bound `Plane: Meet<Motor>` is not satisfied
+ --> compile_fail/ch02_meet_a_motor.rs:8:26
+  |
+8 |     let mark = wall.meet(motor);
+  |                     ---- ^^^^^ the trait `Meet<Motor>` is not implemented for `Plane`
+  |                     |
+  |                     required by a bound introduced by this call
+  |
+help: `Plane` implements trait `Meet<Rhs>`
+ --> src/rigid.rs:187:0
+  |
+  = note: `Meet<Plane>`
+ ::: src/rigid.rs:198:0
+  |
+  = note: `Meet<Line>`

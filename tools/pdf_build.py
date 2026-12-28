@@ -125,8 +125,7 @@ def about_page(vol: Volume, date: str) -> str:
 
 Copyright © 2026 #book-author
 
-First edition, in progress, {date}. Chapters marked as sketches are plans of chapters
-that are not written yet.
+First edition, {date}.
 
 Every program shown in this volume is part of the course repository: the library in
 `bladeworks/`, this volume's examples in `volume-{vol.number}/code/`. Code excerpts are
@@ -151,7 +150,7 @@ def book_main(vol: Volume, entries: list[bb.Entry], typs: dict[str, Path]) -> Pa
     lines = [
         TEMPLATE_IMPORT,
         f"#show: book-doc.with(volume: {vol.number}, volume-title: {typst_str(vol.title)})",
-        f"#title-page({vol.number}, {typst_str(vol.title)}, right: [First edition, in progress · {date}])",
+        f"#title-page({vol.number}, {typst_str(vol.title)}, right: [First edition · {date}])",
         about_page(vol, date),
         "#toc()",
         "#set page(numbering: \"i\")",

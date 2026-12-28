@@ -82,6 +82,11 @@ impl Canvas {
         self.path([from, to], color, 1.4, "");
     }
 
+    /// A thick line, such as a link of a machine.
+    pub fn bar(&mut self, from: Vector2, to: Vector2, color: Color) {
+        self.path([from, to], color, 5.0, "");
+    }
+
     pub fn dashed(&mut self, from: Vector2, to: Vector2, color: Color) {
         self.path([from, to], color, 1.0, "4 3");
     }
@@ -125,6 +130,26 @@ impl Canvas {
         let points = self.points(corners);
         self.write(format_args!(
             r#"<polygon points="{points}" fill="{0}" fill-opacity="0.16" stroke="{0}" stroke-width="0.8" stroke-linejoin="round"/>"#,
+            color.hex()
+        ));
+    }
+
+    /// Many rectangles in one color, each from a lower left to an upper right corner.
+    pub fn cells(
+        &mut self,
+        cells: impl IntoIterator<Item = [Vector2; 2]>,
+        color: Color,
+        opacity: f64,
+    ) {
+        let cells = cells.into_iter().map(|[low, high]| {
+            let (low, high) = (self.place(low), self.place(high));
+            let [x, y] = [low.0, high.1];
+            let [width, height] = [high.0 - low.0, low.1 - high.1];
+            format!("M{x:.2},{y:.2}h{width:.2}v{height:.2}h-{width:.2}z")
+        });
+        let cells = cells.collect::<String>();
+        self.write(format_args!(
+            r#"<path d="{cells}" fill="{}" fill-opacity="{opacity}"/>"#,
             color.hex()
         ));
     }

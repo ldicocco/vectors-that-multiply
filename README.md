@@ -24,7 +24,7 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 | [1](volume-1/README.md) | The Algebra of Space | 23 chapters, 9 appendices | [PDF](volume-1/book/Vectors-That-Multiply-Volume-1.pdf) · [chapters](volume-1/README.md#contents) |
 | [2](volume-2/README.md) | Mechanics: Newton, Lagrange, Hamilton | 21 chapters, 3 appendices | [PDF](volume-2/book/Vectors-That-Multiply-Volume-2.pdf) · [chapters](volume-2/README.md#contents) |
 | [3](volume-3/README.md) | Fields, Spacetime and Quanta | 20 chapters, 2 appendices | [PDF](volume-3/book/Vectors-That-Multiply-Volume-3.pdf) · [chapters](volume-3/README.md#contents) |
-| [4](volume-4/README.md) | Geometric Computing | 0 of 16 chapters written, 2 appendices | [PDF](volume-4/book/Vectors-That-Multiply-Volume-4.pdf) · [chapters](volume-4/README.md#contents) |
+| [4](volume-4/README.md) | Geometric Computing | 16 chapters, 2 appendices | [PDF](volume-4/book/Vectors-That-Multiply-Volume-4.pdf) · [chapters](volume-4/README.md#contents) |
 <!-- volumes:end -->
 
 - **Volume 1, *The Algebra of Space*,** builds the algebra and the library: the plane, space
@@ -39,9 +39,7 @@ and is tested. The course also asks, and answers, where geometric algebra does *
 - **Volume 4, *Geometric Computing*,** turns to computer science: fast code, code generation,
   graphics, robotics, estimation, learning and qubits. It needs Volume 1 only.
 
-**Status: first edition, in progress.** Volumes 1 to 3 are complete. The chapters of
-Volume 4 are *sketches*: their opening, their sections and key formulas, their programs and
-their open questions. Sketches are marked as such on their first line.
+**Status: first edition.** All four volumes are complete.
 
 ## What you need to know
 
@@ -53,7 +51,8 @@ enough Rust to read structs, traits, generics and iterators. Volume 1's
 
 With [rustup](https://rustup.rs) installed, the right compiler is downloaded the first time
 you run Cargo here (`rust-toolchain.toml`). The library and the examples have no
-dependencies and build in seconds:
+dependencies and build in seconds. (Only the programs for the graphics card, in
+`volume-4/gpu/`, download other crates.)
 
 ```sh
 cd volume-1/code
@@ -86,6 +85,7 @@ volume-N/
     OUTLINE.md    the scope of every chapter
     Vectors-That-Multiply-Volume-N.pdf   generated: the whole volume
   code/           the volume's examples, rejected programs and output snapshots
+volume-4/gpu/     programs for the graphics card, a package of its own
 figures/          draws the geometric figures, with the library itself
 viewer/           interactive 3D views with Bevy, a package of its own
 tools/            build the books, verify the programs; AUTHORING.md has the conventions
@@ -108,7 +108,7 @@ Corrections are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-- **Code** (`bladeworks/`, `figures/`, `viewer/`, `tools/` and each volume's `code/`): under
+- **Code** (`bladeworks/`, `figures/`, `viewer/`, `tools/`, `volume-4/gpu/` and each volume's `code/`): under
   either the [MIT license](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your
   option.
 - **Books** (each volume's `book/`: text, diagrams, figures and the generated Markdown and

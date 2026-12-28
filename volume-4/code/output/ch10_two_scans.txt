@@ -1,0 +1,17 @@
+error in mm                         after 5 rounds       20       80
+start  5° wrong, points, 100% of pairs     4.18     3.88     3.88
+start  5° wrong, points,  70% of pairs     5.19     3.25     3.11
+start  5° wrong, planes, 100% of pairs     6.20     6.20     6.20
+start  5° wrong, planes,  70% of pairs     0.07     0.07     0.07
+start 20° wrong, points, 100% of pairs     9.35     4.31     4.04
+start 20° wrong, points,  70% of pairs    11.24     6.96     5.94
+start 20° wrong, planes, 100% of pairs     6.04     6.04     6.04
+start 20° wrong, planes,  70% of pairs     0.06     0.07     0.07
+start 40° wrong, points, 100% of pairs    17.03     4.75     4.00
+start 40° wrong, points,  70% of pairs    25.30    14.52    10.73
+start 40° wrong, planes, 100% of pairs     5.62     6.20     6.20
+start 40° wrong, planes,  70% of pairs     6.56     0.07     0.07
+start 80° wrong, points, 100% of pairs    72.52    32.91     4.04
+start 80° wrong, points,  70% of pairs    87.43   107.19   115.07
+start 80° wrong, planes, 100% of pairs    90.92   102.77   102.78
+start 80° wrong, planes,  70% of pairs    96.48    98.10    98.13

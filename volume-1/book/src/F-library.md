@@ -26,6 +26,10 @@ away: `cargo doc --open` in the directory `bladeworks/`.
 | `mechanics` | time steps, `Inertia`, `RigidBody` | Volume 2 |
 | `screws`, `lagrange`, `modes`, `phase`, `satellite` | mechanics with motors, Lagrangians, Hamiltonians | Volume 2 |
 | `grid`, `fields`, `spacetime`, `spinor` | fields on a grid, electromagnetism, relativity, spin | Volume 3 |
+| `rigid`, `camera`, `mesh`, `path`, `linkage` | planes, lines, points and motors as types; images, surfaces, robot arms | Volume 4 |
+| `fit`, `round`, `least_squares`, `adjust`, `tape` | poses, distances, and optimization | Volume 4 |
+| `sparse`, `symbolic`, `generated`, `batch`, `exact` | other engines: large, generated, fast, exact | Volume 4 |
+| `qubit`, `strings` | qubits, and rows of bits that multiply | Volume 4 |
 | `approx` | the trait `Approx`, the macro `assert_close!` | 2 |
 | `random` | `Random`: reproducible random numbers for tests | 2 |
 

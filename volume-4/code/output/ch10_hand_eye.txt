@@ -1,0 +1,6 @@
+tilt   poses   error of the mounting: in degrees   in mm
+  5°      10                            0.146        1.29
+ 15°      10                            0.053        0.43
+ 40°      10                            0.021        0.17
+ 40°       4                            0.036        0.31
+ 40°      40                            0.009        0.08

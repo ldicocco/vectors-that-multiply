@@ -54,7 +54,9 @@ viewer/                              interactive 3D views with Bevy, a workspace
 
 `volume-N/book/chapters/`, the PDFs, the images and the contents in the READMEs are generated.
 
-- `bladeworks` has **no dependencies**, and neither have the examples of Volumes 1 to 3.
+- `bladeworks` has **no dependencies**, and neither have the examples in
+  `volume-N/code/`. The programs for the graphics card are in a package of their own,
+  `volume-4/gpu/`.
 - **Only `viewer/` depends on Bevy.** No chapter needs the viewer to be understood: a view
   is an invitation ("turn it yourself"), never the only place where something is shown.
 - Later chapters extend the library; they do not rewrite what an earlier chapter shows. If

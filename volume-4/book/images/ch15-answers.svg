@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="347" viewBox="0 0 564 347" font-family="STIX Two Math, Cambria Math, serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="117.80" y="47.90" text-anchor="middle" fill="#475569">I</text>
+<text x="176.70" y="47.90" text-anchor="middle" fill="#475569">I</text>
+<polygon points="213.28,63.86 257.92,63.86 257.92,22.94 213.28,22.94" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="235.60" y="47.90" text-anchor="middle" fill="#c2410c">Y</text>
+<text x="294.50" y="47.90" text-anchor="middle" fill="#475569">I</text>
+<text x="353.40" y="47.90" text-anchor="middle" fill="#475569">I</text>
+<text x="80.60" y="47.90" text-anchor="end" fill="#c2410c">error</text>
+<text x="465.00" y="47.90" text-anchor="middle" fill="#475569">changed answer?</text>
+<text x="117.80" y="119.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="176.70" y="119.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<polygon points="213.28,135.16 257.92,135.16 257.92,94.24 213.28,94.24" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="235.60" y="119.20" text-anchor="middle" fill="#c2410c">Z</text>
+<text x="294.50" y="119.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="353.40" y="119.20" text-anchor="middle" fill="#cbd5e1">I</text>
+<text x="465.00" y="119.20" text-anchor="middle" fill="#c2410c">yes</text>
+<text x="80.60" y="119.20" text-anchor="end" fill="#475569">question 1</text>
+<text x="117.80" y="181.20" text-anchor="middle" fill="#cbd5e1">I</text>
+<text x="176.70" y="181.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<polygon points="213.28,197.16 257.92,197.16 257.92,156.24 213.28,156.24" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="235.60" y="181.20" text-anchor="middle" fill="#c2410c">Z</text>
+<text x="294.50" y="181.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<text x="353.40" y="181.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="465.00" y="181.20" text-anchor="middle" fill="#c2410c">yes</text>
+<text x="80.60" y="181.20" text-anchor="end" fill="#475569">question 2</text>
+<text x="117.80" y="243.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="176.70" y="243.20" text-anchor="middle" fill="#cbd5e1">I</text>
+<polygon points="213.28,259.16 257.92,259.16 257.92,218.24 213.28,218.24" fill="#c2410c" fill-opacity="0.16" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="235.60" y="243.20" text-anchor="middle" fill="#c2410c">X</text>
+<text x="294.50" y="243.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<text x="353.40" y="243.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<text x="465.00" y="243.20" text-anchor="middle" fill="#c2410c">yes</text>
+<text x="80.60" y="243.20" text-anchor="end" fill="#475569">question 3</text>
+<text x="117.80" y="305.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<text x="176.70" y="305.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="235.60" y="305.20" text-anchor="middle" fill="#cbd5e1">I</text>
+<text x="294.50" y="305.20" text-anchor="middle" fill="#1d4ed8">X</text>
+<text x="353.40" y="305.20" text-anchor="middle" fill="#1d4ed8">Z</text>
+<text x="465.00" y="305.20" text-anchor="middle" fill="#475569">no</text>
+<text x="80.60" y="305.20" text-anchor="end" fill="#475569">question 4</text>
+</svg>

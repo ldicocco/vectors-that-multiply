@@ -1,0 +1,12 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.9, ranksep=1.9, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", arrowsize=0.7, fontname="Helvetica", fontsize=11, fontcolor="#475569"];
+  camera; hand; table; board; part;
+  camera -> hand  [label="unknown, always the same\n ", color="#1d4ed8", fontcolor="#1d4ed8"];
+  hand   -> table [label="   reported,\n   with errors\n \n ", color="#c2410c", fontcolor="#c2410c"];
+  board  -> table [label="unknown\n ", dir=forward, color="#1d4ed8", fontcolor="#1d4ed8"];
+  part   -> table [label="unknown\n ", color="#1d4ed8", fontcolor="#1d4ed8"];
+  camera -> board [label="seen\n ", style=dashed, constraint=false];
+  camera -> part  [label="seen\n ", style=dashed, constraint=false];
+}

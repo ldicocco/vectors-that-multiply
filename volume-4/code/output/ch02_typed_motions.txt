@@ -1,0 +1,10 @@
+mark on the wall     20.0000 e1 + 9.5865 e2 + 2.0327 e3
+corner, off by       1.0214
+the engine agrees    true
+largest difference   below 1e-12
+
+bytes      typed   engine
+plane         32      128
+line          48      128
+point         32      128
+motor         64      128

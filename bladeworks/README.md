@@ -34,6 +34,22 @@ chapters that build it.
 | `fields` | electric and magnetic fields as one multivector | Volume 3, Chapters 4–5 |
 | `spacetime` | events, observers, boosts, momentum, and charges in a field | Volume 3, Chapters 8–12 |
 | `spinor` | spin, two-state systems, and the states of Dirac's electron | Volume 3, Chapters 13–15 |
+| `rigid` | planes, lines, points and motors as types of their own | Volume 4, Chapter 2 |
+| `sparse` | multivectors as lists of terms, for large algebras | Volume 4, Chapter 1 |
+| `symbolic`, `generated` | products as formulas, and the code made from them | Volume 4, Chapter 3 |
+| `batch` | many points at once | Volume 4, Chapter 4 |
+| `exact` | signs that are always right | Volume 4, Chapter 5 |
+| `camera` | cameras and rays | Volume 4, Chapter 6 |
+| `mesh` | triangle meshes: area, volume, curvature, inside and outside | Volume 4, Chapter 7 |
+| `path` | motions between poses, and along many of them | Volume 4, Chapter 8 |
+| `linkage` | robot arms | Volume 4, Chapter 9 |
+| `least_squares` | many equations with few unknowns | Volume 4, Chapters 9, 11, 12 |
+| `fit` | the best rotation or motion between measured things | Volume 4, Chapter 10 |
+| `round` | balls, distances and capsules | Volume 4, Chapter 11 |
+| `adjust` | many unknowns at once, step by step | Volume 4, Chapter 12 |
+| `tape` | slopes for many inputs, by walking backward | Volume 4, Chapter 13 |
+| `qubit` | gates and registers | Volume 4, Chapter 14 |
+| `strings` | Pauli strings, and states that they describe | Volume 4, Chapter 15 |
 | `approx`, `random` | support for tests and examples | Volume 1, Chapter 2 |
 
 ```rust
