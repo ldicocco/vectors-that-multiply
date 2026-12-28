@@ -51,12 +51,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Check with the rust-version of Cargo.toml
+      - name: Test with the rust-version of Cargo.toml
         working-directory: bladeworks
         run: |
           version=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
           rustup toolchain install "$version" --profile minimal
-          cargo "+$version" check
+          cargo "+$version" test
 
   book:
     name: Book
