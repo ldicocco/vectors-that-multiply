@@ -639,8 +639,8 @@ mod tests {
         // method.
         macro_rules! check {
             ($algebra:ty, $function:ident, $a:ident $b:ident $c:ident, $engine:expr) => {{
-                let (a, x) = numbers::<$algebra, _>(&mut random, $a);
-                let (b, y) = numbers::<$algebra, _>(&mut random, $b);
+                let (a, x): (_, Multivector<$algebra, i64>) = numbers(&mut random, $a);
+                let (b, y): (_, Multivector<$algebra, i64>) = numbers(&mut random, $b);
                 let result = generated::$function(&a, &b);
                 assert_eq!(from_layout::<$algebra, _>(&result, $c), $engine(x, y));
             }};

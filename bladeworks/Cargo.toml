@@ -10,8 +10,6 @@ repository = "https://github.com/ldicocco/vectors-that-multiply"
 readme = "README.md"
 keywords = ["geometric-algebra", "clifford", "rotor", "multivector", "physics"]
 categories = ["mathematics", "science"]
-# Not on crates.io while the first edition is being written.
-publish = false
 
 # No dependencies: the book builds everything it uses.
 [dependencies]

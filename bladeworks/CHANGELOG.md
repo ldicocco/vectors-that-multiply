@@ -3,9 +3,10 @@
 The changes that matter to users of `bladeworks`. While the version begins with 0, a change of
 its second number may break code that uses the library, and a change of the third may not.
 
-## Unreleased
+## 0.1.0 (2026-12-28)
 
-The first version, 0.1.0, is not published yet.
+The first version on crates.io. *Changed* lists what was different while the book was being
+written.
 
 ### Added
 
