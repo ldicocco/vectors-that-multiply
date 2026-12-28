@@ -446,10 +446,12 @@ Here is the list, with the places where the first attempt was wrong:
 8. **The name is free, and the metadata are complete:** description, license, repository,
    keywords.
 
-The last step would be `cargo publish --dry-run`, and then the same without the last word.
-We do not take it. The file `Cargo.toml` contains the line `publish = false`, which prevents
-it even by accident. While the book is being written, the library is a part of it, and
-changes with it.
+The last step is `cargo publish --dry-run`, and then the same without the last word. We did
+not take it for a long time. While the book was being written, the library was a part of it
+and changed with it. The line `publish = false` in the file `Cargo.toml` made sure that
+nobody published it by accident. When the first edition was complete, we removed the line.
+`bladeworks` 0.1.0 has been [on crates.io](https://crates.io/crates/bladeworks) since 28
+December 2026.
 
 This is a decision with consequences, because **a published version cannot be replaced**. If
 you find a mistake in version 0.1.0, you can publish 0.1.1. You can also *yank* the old
